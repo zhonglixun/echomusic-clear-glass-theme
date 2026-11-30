@@ -15,6 +15,28 @@ html.ql-theme-active {
   --ql-accent-4: #8a70c4;
   --ql-heart: #d94e68;
   --ql-star: #c69132;
+  --ql-on-primary: #ffffff;
+  --ql-field-bg: rgba(255, 255, 255, 0.46);
+  --ql-field-bg-hover: rgba(255, 255, 255, 0.6);
+  --ql-field-line: color-mix(in srgb, var(--ql-accent) 18%, transparent);
+  --ql-placeholder: color-mix(in srgb, var(--ql-text) 43%, transparent);
+  --ql-heart-idle: color-mix(in srgb, var(--ql-heart) 58%, var(--ql-muted));
+  --ql-mica-surface: rgba(250, 253, 252, 0.76);
+  --ql-mica-control: rgba(255, 255, 255, 0.56);
+  --ql-mica-border: color-mix(in srgb, var(--ql-accent) 14%, rgba(72, 103, 108, 0.12));
+  --ql-active-row-bg:
+    radial-gradient(
+      86% 175% at -8% 48%,
+      color-mix(in srgb, var(--ql-accent) 18%, rgba(255, 255, 255, 0.62)) 0%,
+      color-mix(in srgb, var(--ql-accent) 8%, rgba(255, 255, 255, 0.32)) 52%,
+      transparent 94%
+    ),
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--ql-accent-2) 7%, rgba(255, 255, 255, 0.28)) 48%,
+      color-mix(in srgb, var(--ql-accent-2) 5%, transparent) 100%
+    );
   --ql-accent-soft: color-mix(in srgb, var(--ql-accent) 15%, transparent);
   --ql-accent-haze: color-mix(in srgb, var(--ql-accent) 14%, transparent);
   --ql-text: #17363d;
@@ -30,7 +52,7 @@ html.ql-theme-active {
   --ql-glow-alpha: 0.62;
   --ql-shadow: 0 12px 36px rgba(54, 119, 128, 0.07);
   --ql-shadow-tight: 0 5px 16px rgba(54, 119, 128, 0.055);
-  --ql-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  --ql-sheen: 0 0 0 0 transparent;
 
   --radius-control: 10px;
   --radius-item: 11px;
@@ -48,7 +70,7 @@ html.ql-theme-active {
   --color-primary-hover: color-mix(in srgb, var(--ql-accent) 86%, #ffffff);
   --color-primary-pressed: var(--ql-accent-strong);
   --color-primary-light: var(--ql-accent-haze);
-  --color-on-primary: #ffffff;
+  --color-on-primary: var(--ql-on-primary);
   --color-focus-ring: var(--ql-accent);
   --color-brand: var(--ql-accent);
 
@@ -85,8 +107,29 @@ html.ql-theme-active.dark {
   --ql-accent-soft: color-mix(in srgb, var(--ql-accent) 18%, transparent);
   --ql-accent-haze: color-mix(in srgb, var(--ql-accent) 14%, transparent);
   --ql-text: #edfafa;
-  --ql-muted: #a5c2c6;
-  --ql-faint: #7f9ca1;
+  --ql-muted: #b3ced2;
+  --ql-faint: #91afb4;
+  --ql-on-primary: #06272e;
+  --ql-field-bg: rgba(255, 255, 255, 0.065);
+  --ql-field-bg-hover: rgba(255, 255, 255, 0.1);
+  --ql-field-line: color-mix(in srgb, var(--ql-accent) 18%, transparent);
+  --ql-placeholder: color-mix(in srgb, var(--ql-text) 54%, transparent);
+  --ql-heart-idle: color-mix(in srgb, var(--ql-heart) 62%, var(--ql-muted));
+  --ql-mica-surface: rgba(19, 42, 49, 0.84);
+  --ql-mica-control: rgba(255, 255, 255, 0.07);
+  --ql-mica-border: color-mix(in srgb, var(--ql-accent) 15%, rgba(255, 255, 255, 0.04));
+  --ql-active-row-bg:
+    radial-gradient(
+      40% 145% at 0% 50%,
+      color-mix(in srgb, var(--ql-accent) 18%, rgba(255, 255, 255, 0.04)) 0%,
+      transparent 78%
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--ql-accent-2) 11%, transparent) 0%,
+      rgba(255, 255, 255, 0.035) 58%,
+      transparent 100%
+    );
   --ql-line: color-mix(in srgb, var(--ql-accent) 20%, transparent);
   --ql-line-strong: color-mix(in srgb, var(--ql-accent) 34%, transparent);
   --ql-hairline: color-mix(in srgb, var(--ql-accent) 12%, transparent);
@@ -95,7 +138,7 @@ html.ql-theme-active.dark {
   --ql-surface-strong: 0.18;
   --ql-shadow: 0 14px 42px rgba(0, 8, 13, 0.22);
   --ql-shadow-tight: 0 6px 18px rgba(0, 8, 13, 0.16);
-  --ql-sheen: inset 0 1px 0 rgba(210, 255, 252, 0.08);
+  --ql-sheen: 0 0 0 0 transparent;
   --scrollbar-thumb-bg: rgba(190, 234, 233, 0.16);
   --scrollbar-thumb-bg-hover: rgba(190, 234, 233, 0.27);
   --scrollbar-thumb-bg-active: rgba(190, 234, 233, 0.36);
@@ -2246,6 +2289,348 @@ html.ql-theme-active.dark :is(
     .soft-secondary-action
   ):hover {
   background: var(--ql-hover-bg) !important;
+}
+
+/* ── 1.6.1 细节打磨 ───────────────────────────────────────────────────── */
+
+/*
+ * 主按钮的前景色必须随主题深浅切换：
+ * 浅色主题使用深色主题色按钮 + 白字，深色主题使用亮色按钮 + 深字。
+ */
+html.ql-theme-active :is(
+    .soft-accent-action,
+    .echo-button-primary,
+    .echo-button-soft-primary,
+    .echo-button-solid-primary,
+    .action-btn.primary,
+    .batch-action.primary,
+    .settings-action-primary,
+    .style-play-btn,
+    .marketplace-install-btn
+  ) {
+  color: var(--ql-on-primary) !important;
+}
+
+html.ql-theme-active :is(
+    .soft-accent-action,
+    .echo-button-primary,
+    .echo-button-soft-primary,
+    .echo-button-solid-primary,
+    .action-btn.primary,
+    .batch-action.primary,
+    .settings-action-primary,
+    .style-play-btn,
+    .marketplace-install-btn
+  ) :is(svg, .plugin-icon) {
+  color: currentColor !important;
+}
+
+html.ql-theme-active :is(
+    .soft-accent-action,
+    .echo-button-primary,
+    .echo-button-soft-primary,
+    .echo-button-solid-primary,
+    .action-btn.primary,
+    .batch-action.primary,
+    .settings-action-primary,
+    .style-play-btn,
+    .marketplace-install-btn
+  ):hover:not(:disabled) {
+  color: var(--ql-on-primary) !important;
+}
+
+html.ql-theme-active.dark :is(
+    .soft-accent-action,
+    .echo-button-primary,
+    .echo-button-soft-primary,
+    .action-btn.primary,
+    .batch-action.primary,
+    .settings-action-primary,
+    .style-play-btn,
+    .marketplace-install-btn
+  ):hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--ql-accent) 92%, #ffffff) !important;
+}
+
+html.ql-theme-active.dark :is(
+    .soft-accent-action,
+    .echo-button-primary,
+    .echo-button-soft-primary,
+    .action-btn.primary,
+    .batch-action.primary,
+    .settings-action-primary,
+    .style-play-btn,
+    .marketplace-install-btn
+  ):active:not(:disabled) {
+  color: var(--ql-on-primary) !important;
+  background-color: color-mix(in srgb, var(--ql-accent) 86%, #082a32) !important;
+}
+
+html.ql-theme-active.dark .echo-button-solid-primary {
+  color: var(--ql-on-primary) !important;
+  background:
+    linear-gradient(
+      135deg,
+      var(--ql-accent) 0%,
+      color-mix(in srgb, var(--ql-accent) 84%, #ffffff) 100%
+    ) !important;
+  border-color: color-mix(in srgb, var(--ql-accent) 46%, transparent) !important;
+}
+
+/* 输入框和选择器共用一套可读的雾面材质，避免深色模式出现浅灰实块。 */
+html.ql-theme-active :is(
+    .settings-input,
+    .echo-input,
+    .echo-input-control,
+    .echo-select-trigger,
+    .song-search-input,
+    .shortcut-input
+  ) {
+  border: 1px solid var(--ql-field-line) !important;
+  background-color: var(--ql-field-bg) !important;
+  background-image: none !important;
+  color: var(--ql-text) !important;
+  box-shadow: none !important;
+}
+
+html.ql-theme-active :is(
+    .settings-input,
+    .echo-input,
+    .echo-input-control,
+    .echo-select-trigger,
+    .song-search-input,
+    .shortcut-input
+  ):hover:not(:disabled) {
+  border-color: var(--ql-line-strong) !important;
+  background-color: var(--ql-field-bg-hover) !important;
+}
+
+html.ql-theme-active :is(
+    .settings-input,
+    .echo-input,
+    .echo-input-control,
+    .echo-select-trigger,
+    .song-search-input,
+    .shortcut-input
+  ):focus,
+html.ql-theme-active :is(.echo-input, .song-search-input, .shortcut-input):focus-within {
+  border-color: color-mix(in srgb, var(--ql-accent) 46%, transparent) !important;
+  background-color: var(--ql-field-bg-hover) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ql-accent) 11%, transparent) !important;
+}
+
+html.ql-theme-active :is(input, textarea)::placeholder {
+  color: var(--ql-placeholder) !important;
+  opacity: 1 !important;
+}
+
+/* 深色主题的选中卡降低双环亮度，强调色仍在，但不再抢过主题内容。 */
+html.ql-theme-active.dark .theme-select-card[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--ql-accent) 34%, var(--ql-line-strong)) !important;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ql-accent) 12%, transparent),
+    0 8px 22px rgba(2, 18, 23, 0.18) !important;
+}
+
+/* 抽屉底部操作与滚动内容留出呼吸空间。 */
+html.ql-theme-active .theme-editor {
+  padding-bottom: 16px !important;
+  scroll-padding-bottom: 68px;
+}
+
+html.ql-theme-active .theme-drawer-footer {
+  padding: 12px 18px 16px !important;
+  border-top-color: color-mix(in srgb, var(--ql-line) 62%, transparent) !important;
+}
+
+/* 插件卡内的小字号路径提升一级对比度。 */
+html.ql-theme-active .plugin-header-path {
+  color: var(--ql-muted) !important;
+  font-size: 11.5px !important;
+  letter-spacing: 0.01em;
+}
+
+/* 未收藏的爱心保留红色语义，但降低饱和度；真正收藏和悬停时恢复饱满红色。 */
+html.ql-theme-active .song-actions .song-action-favorite[aria-pressed='false'] svg,
+html.ql-theme-active .player-bar button[aria-label='收藏'] svg {
+  color: var(--ql-heart-idle) !important;
+}
+
+html.ql-theme-active .song-actions .song-action-favorite[aria-pressed='true'] svg,
+html.ql-theme-active .song-actions .song-action-favorite:hover svg,
+html.ql-theme-active .player-bar .playback-action.is-favorite svg,
+html.ql-theme-active .player-bar button[aria-label='取消收藏'] svg {
+  color: var(--ql-heart) !important;
+}
+
+/* 深色中给空状态一点低亮主题色雾，不新增卡片轮廓。 */
+html.ql-theme-active.dark :is(.history-empty, .free-listen-placeholder) {
+  background:
+    radial-gradient(
+      ellipse 34% 48% at 50% 44%,
+      color-mix(in srgb, var(--ql-accent) 5%, transparent),
+      transparent 74%
+    ) !important;
+  border-radius: 18px !important;
+}
+
+/* 免费听/播放历史中的图标封面为 SVG 渐变块，深色下压低亮度避免抢标题。 */
+html.ql-theme-active.dark .sliver-header-shell .cover-container img[src^='data:image/svg+xml'] {
+  filter: brightness(0.8) saturate(0.82);
+}
+
+/* 主内容直接与播放栏相接，避免中间露出一条像被裁掉的空带。 */
+html.ql-theme-active .main-workspace {
+  gap: 0 !important;
+}
+
+/*
+ * 原生列表在播放栏上方会直接裁掉半行。这里只淡出滚动视口最后 26px，
+ * 让未完整露出的歌曲自然消失在背景里；列表本身仍保留原生底部留白。
+ */
+html.ql-theme-active .scroll-area:has(.song-list-row) .scrollbar-wrap {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), transparent 100%);
+}
+
+/* 深色交互面统一使用低亮主题雾，避免任何操作突然变成浅灰色实块。 */
+html.ql-theme-active.dark .style-recommend-panel .song-card:hover {
+  border-color: var(--ql-line-strong) !important;
+  background: var(--ql-hover-bg) !important;
+}
+
+html.ql-theme-active.dark .song-actions .action-icon:hover {
+  color: var(--ql-text) !important;
+  background: var(--ql-hover-bg) !important;
+}
+
+html.ql-theme-active.dark .echo-button-ghost:hover:enabled,
+html.ql-theme-active.dark .echo-button-ghost:hover:not(:disabled) {
+  color: var(--ql-text) !important;
+  background: var(--ql-hover-bg) !important;
+}
+
+html.ql-theme-active.dark :is(.batch-row:not(.is-selected), .mini-queue-item):hover {
+  background: var(--ql-hover-bg) !important;
+}
+
+html.ql-theme-active.dark .feature-action {
+  border-color: var(--ql-line-strong) !important;
+  background: var(--ql-field-bg) !important;
+  color: var(--ql-accent-strong) !important;
+}
+
+html.ql-theme-active.dark .feature-action:hover {
+  background: var(--ql-field-bg-hover) !important;
+}
+
+/* 当前歌曲使用横向渐隐的主题雾带，不再绘制生硬的左侧色条。 */
+html.ql-theme-active .song-list-row.is-active {
+  border-radius: 12px !important;
+  background: var(--ql-active-row-bg) !important;
+  box-shadow: none !important;
+}
+
+html.ql-theme-active .song-list-row.is-active .song-title {
+  color: var(--ql-accent-strong) !important;
+}
+
+html.ql-theme-active .song-list-row.is-active :is(.song-artist, .song-album, .song-list-meta-link) {
+  color: color-mix(in srgb, var(--ql-accent-strong) 55%, var(--ql-muted)) !important;
+}
+
+/* 云母质感：低反差、无镜面高光，以柔和雾面和轻微透光区分层级。 */
+html.ql-theme-active .player-bar-container {
+  border-color: var(--ql-mica-border) !important;
+  background: var(--ql-mica-surface) !important;
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--ql-accent) 7%, transparent) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(106%);
+  backdrop-filter: blur(20px) saturate(106%);
+}
+
+html.ql-theme-active.dark .player-bar-container {
+  border-color: var(--ql-mica-border) !important;
+  background: var(--ql-mica-surface) !important;
+  box-shadow: 0 10px 28px rgba(0, 8, 13, 0.16) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(106%);
+  backdrop-filter: blur(20px) saturate(106%);
+}
+
+html.ql-theme-active .player-bar-container::before,
+html.ql-theme-active .player-bar-container::after {
+  display: none !important;
+}
+
+html.ql-theme-active :is(
+    .echo-button-secondary,
+    .echo-button-outline,
+    .soft-neutral-action,
+    .soft-secondary-action,
+    .action-btn.secondary
+  ) {
+  border-color: var(--ql-mica-border) !important;
+  background: var(--ql-mica-control) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+html.ql-theme-active .plugin-header .action-icon {
+  border-color: var(--ql-mica-border) !important;
+  background: var(--ql-mica-control) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+html.ql-theme-active .plugin-safe-mode-control {
+  border-color: var(--ql-mica-border) !important;
+  background: var(--ql-mica-control) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: blur(14px) saturate(106%);
+  backdrop-filter: blur(14px) saturate(106%);
+}
+
+html.ql-theme-active :is(
+    .home-feature-card,
+    .style-recommend-panel,
+    .card-container,
+    .plugin-card,
+    .ranking-card,
+    .mv-source-card,
+    .detail-section,
+    .comment-composer,
+    .settings-card,
+    .plugin-settings-section,
+    .login-panel-card,
+    .profile-archive-card,
+    .cloud-info-card
+  ) {
+  box-shadow: 0 9px 26px color-mix(in srgb, var(--ql-accent) 5%, transparent) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(106%);
+  backdrop-filter: blur(16px) saturate(106%);
+}
+
+html.ql-theme-active .plugin-card::before {
+  display: none !important;
+}
+
+html.ql-theme-active :is(
+    .drawer-panel,
+    .dialog-content,
+    .echo-popover-content,
+    .song-context-menu,
+    .theme-adjustments-drawer,
+    .titlebar-more-menu,
+    .tb-search-panel,
+    .tb-suggestions,
+    .search-suggestions-panel,
+    .sidebar-create-menu,
+    .toast-card
+  ) {
+  border-color: var(--ql-mica-border) !important;
+  background: var(--ql-mica-surface) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(106%);
+  backdrop-filter: blur(20px) saturate(106%);
 }
 
 /* ── 无障碍与窄窗 ─────────────────────────────────────────────────────── */
