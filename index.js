@@ -5,6 +5,7 @@ const DEFAULT_SETTINGS = {
   surface: 58,
   glow: 62,
   softShadow: true,
+  playerGlass: true,
   colorfulIcons: true,
   iconSidebar: true,
   iconShortcuts: true,
@@ -32,7 +33,7 @@ const PRESETS = [
     shell: '#ebf8f1',
     sidebar: '#f3fbf6',
     main: '#f8fcf9',
-    description: '更明显的薄荷绿空气感，清爽但不刺眼。',
+    description: '薄荷青背景与浅绿点缀。',
     gradient: layeredBackground(
       'radial-gradient(ellipse 155% 32% at 16% -10%, rgba(85,188,236,0.26) 0%, rgba(255,255,255,0.21) 43%, transparent 82%)',
       'radial-gradient(ellipse 118% 26% at 96% 4%, rgba(143,180,232,0.19) 0%, rgba(255,255,255,0.17) 45%, transparent 84%)',
@@ -58,7 +59,7 @@ const PRESETS = [
     shell: '#ecf3fe',
     sidebar: '#f4f9ff',
     main: '#f8fbff',
-    description: '真正的天青蓝背景与蓝色强调色，清爽干净，不偏青绿。',
+    description: '天青蓝背景与蓝色点缀。',
     gradient: layeredBackground(
       'radial-gradient(ellipse 155% 32% at 14% -10%, rgba(94,156,234,0.28) 0%, rgba(255,255,255,0.20) 43%, transparent 82%)',
       'radial-gradient(ellipse 122% 27% at 95% 2%, rgba(126,202,238,0.20) 0%, rgba(255,255,255,0.17) 45%, transparent 84%)',
@@ -137,6 +138,7 @@ function normalizeSettings(value) {
     surface: Math.min(82, Math.max(32, Number(input.surface) || DEFAULT_SETTINGS.surface)),
     glow: Math.min(100, Math.max(0, Number.isFinite(glow) ? glow : DEFAULT_SETTINGS.glow)),
     softShadow: input.softShadow !== false,
+    playerGlass: input.playerGlass !== false,
     colorfulIcons: input.colorfulIcons !== false,
     iconSidebar: input.iconSidebar !== false,
     iconShortcuts: input.iconShortcuts !== false,
@@ -156,6 +158,7 @@ function validateSettings(value) {
     value.glow >= 0 &&
     value.glow <= 100 &&
     typeof value.softShadow === 'boolean' &&
+    typeof value.playerGlass === 'boolean' &&
     typeof value.colorfulIcons === 'boolean' &&
     typeof value.iconSidebar === 'boolean' &&
     typeof value.iconShortcuts === 'boolean' &&
@@ -272,6 +275,11 @@ function createSettingsComponent(ctx, preset) {
           settingRow('氛围光感', '只影响背景柔光，不影响文字对比度。', slider('glow', 0, 100)),
           switchRow('柔和层次阴影', '关闭后界面更平、更干净。', 'softShadow'),
           switchRow(
+            '播放栏透光',
+            '开启后承接后方背景与两侧主题柔光；关闭后使用更实心的云母底色。',
+            'playerGlass',
+          ),
+          switchRow(
             '多彩图标点缀（总开关）',
             '只控制装饰性图标色；红心、星标等语义色始终保留。',
             'colorfulIcons',
@@ -339,10 +347,13 @@ function createBackdrop(ctx, preset) {
       const owner = {};
       let semanticObserver = null;
       let semanticFrame = 0;
+      let scrollPauseTimer = 0;
 
       const markSemanticIcons = () => {
         semanticFrame = 0;
-        document.querySelectorAll('#main-sidebar .sidebar-nav-item').forEach((item) => {
+        const sidebar = document.getElementById('main-sidebar');
+        if (!sidebar) return;
+        sidebar.querySelectorAll('.sidebar-nav-item').forEach((item) => {
           const label = item.querySelector('.sidebar-item-label')?.textContent?.trim() || '';
           let semantic = '';
           if (label === '我最喜爱') semantic = 'favorite';
@@ -359,6 +370,38 @@ function createBackdrop(ctx, preset) {
         semanticFrame = requestAnimationFrame(markSemanticIcons);
       };
 
+      const mutationAffectsSidebar = (record) => {
+        const target =
+          record.target instanceof Element ? record.target : record.target.parentElement;
+        if (target?.closest?.('#main-sidebar')) return true;
+
+        for (const node of record.addedNodes) {
+          if (!(node instanceof Element)) continue;
+          if (node.id === 'main-sidebar' || node.querySelector?.('#main-sidebar')) return true;
+        }
+        return false;
+      };
+
+      const setRootStyle = (name, value) => {
+        const next = String(value);
+        if (root.style.getPropertyValue(name) !== next) root.style.setProperty(name, next);
+      };
+
+      const syncVisibilityPause = () => {
+        root.classList.toggle('ql-theme-suspended', document.visibilityState === 'hidden');
+      };
+
+      const handleScrollPause = (event) => {
+        const target = event.target;
+        if (!(target instanceof Element) || !target.closest?.('.main-content')) return;
+        root.classList.add('ql-theme-scrolling');
+        if (scrollPauseTimer) clearTimeout(scrollPauseTimer);
+        scrollPauseTimer = window.setTimeout(() => {
+          scrollPauseTimer = 0;
+          root.classList.remove('ql-theme-scrolling');
+        }, 150);
+      };
+
       const apply = () => {
         const settings = normalizeSettings(theme.settings.value);
         const accent = String(theme.accentColor?.value || preset.accent);
@@ -367,24 +410,29 @@ function createBackdrop(ctx, preset) {
         root.classList.add(ACTIVE_CLASS);
         root.dataset.qlTint = preset.tint;
         root.dataset.qlShadow = settings.softShadow ? 'on' : 'off';
+        root.dataset.qlPlayer = settings.playerGlass ? 'glass' : 'solid';
         root.dataset.qlIcons = settings.colorfulIcons ? 'colorful' : 'native';
         root.dataset.qlIconSidebar = settings.colorfulIcons && settings.iconSidebar ? 'on' : 'off';
         root.dataset.qlIconShortcuts = settings.colorfulIcons && settings.iconShortcuts ? 'on' : 'off';
         root.dataset.qlIconTitlebar = settings.colorfulIcons && settings.iconTitlebar ? 'on' : 'off';
         root.dataset.qlIconPlayer = settings.colorfulIcons && settings.iconPlayer ? 'on' : 'off';
         root.dataset.qlIconContent = settings.colorfulIcons && settings.iconContent ? 'on' : 'off';
-        root.style.setProperty('--ql-accent', accent);
-        root.style.setProperty('--ql-accent-strong', isDark ? accent : preset.accentStrong);
-        root.style.setProperty('--ql-accent-2', isDark ? preset.darkAccent2 : preset.accent2);
-        root.style.setProperty('--ql-accent-3', isDark ? preset.darkAccent3 : preset.accent3);
-        root.style.setProperty('--ql-accent-4', isDark ? preset.darkAccent4 : preset.accent4);
-        root.style.setProperty('--ql-surface-alpha', (settings.surface / 100).toFixed(2));
-        root.style.setProperty('--ql-surface-soft', Math.max(0.14, settings.surface / 100 - 0.2).toFixed(2));
-        root.style.setProperty('--ql-surface-strong', Math.min(0.9, settings.surface / 100 + 0.18).toFixed(2));
-        root.style.setProperty('--ql-glow-alpha', (settings.glow / 100).toFixed(2));
+        setRootStyle('--ql-accent', accent);
+        setRootStyle('--ql-accent-strong', isDark ? accent : preset.accentStrong);
+        setRootStyle('--ql-accent-2', isDark ? preset.darkAccent2 : preset.accent2);
+        setRootStyle('--ql-accent-3', isDark ? preset.darkAccent3 : preset.accent3);
+        setRootStyle('--ql-accent-4', isDark ? preset.darkAccent4 : preset.accent4);
+        setRootStyle('--ql-surface-alpha', (settings.surface / 100).toFixed(2));
+        setRootStyle('--ql-surface-soft', Math.max(0.14, settings.surface / 100 - 0.2).toFixed(2));
+        setRootStyle('--ql-surface-strong', Math.min(0.9, settings.surface / 100 + 0.18).toFixed(2));
+        setRootStyle('--ql-glow-alpha', (settings.glow / 100).toFixed(2));
       };
 
       const clear = () => {
+        document.removeEventListener('visibilitychange', syncVisibilityPause);
+        document.removeEventListener('scroll', handleScrollPause, true);
+        if (scrollPauseTimer) clearTimeout(scrollPauseTimer);
+        scrollPauseTimer = 0;
         if (activeOwner !== owner) return;
         activeOwner = null;
         semanticObserver?.disconnect();
@@ -397,12 +445,15 @@ function createBackdrop(ctx, preset) {
         root.classList.remove(ACTIVE_CLASS);
         delete root.dataset.qlTint;
         delete root.dataset.qlShadow;
+        delete root.dataset.qlPlayer;
         delete root.dataset.qlIcons;
         delete root.dataset.qlIconSidebar;
         delete root.dataset.qlIconShortcuts;
         delete root.dataset.qlIconTitlebar;
         delete root.dataset.qlIconPlayer;
         delete root.dataset.qlIconContent;
+        root.classList.remove('ql-theme-suspended');
+        root.classList.remove('ql-theme-scrolling');
         [
           '--ql-accent',
           '--ql-accent-strong',
@@ -419,7 +470,12 @@ function createBackdrop(ctx, preset) {
       onMounted(() => {
         apply();
         markSemanticIcons();
-        semanticObserver = new MutationObserver(scheduleSemanticScan);
+        syncVisibilityPause();
+        document.addEventListener('visibilitychange', syncVisibilityPause);
+        document.addEventListener('scroll', handleScrollPause, { capture: true, passive: true });
+        semanticObserver = new MutationObserver((records) => {
+          if (records.some(mutationAffectsSidebar)) scheduleSemanticScan();
+        });
         semanticObserver.observe(document.body, { childList: true, subtree: true });
       });
       watch(

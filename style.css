@@ -22,6 +22,19 @@ html.ql-theme-active {
   --ql-placeholder: color-mix(in srgb, var(--ql-text) 43%, transparent);
   --ql-heart-idle: color-mix(in srgb, var(--ql-heart) 58%, var(--ql-muted));
   --ql-mica-surface: rgba(250, 253, 252, 0.76);
+  --ql-player-glass-bg:
+    linear-gradient(
+      180deg,
+      rgba(250, 253, 252, 0.24) 0%,
+      rgba(250, 253, 252, 0.44) 52%,
+      rgba(250, 253, 252, 0.58) 100%
+    );
+  --ql-player-solid-bg:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--ql-accent) 3%, #fbfdff) 0%,
+      color-mix(in srgb, var(--ql-accent) 8%, #f3f9fc) 100%
+    );
   --ql-mica-control: rgba(255, 255, 255, 0.56);
   --ql-mica-border: color-mix(in srgb, var(--ql-accent) 14%, rgba(72, 103, 108, 0.12));
   --ql-active-row-bg:
@@ -116,6 +129,19 @@ html.ql-theme-active.dark {
   --ql-placeholder: color-mix(in srgb, var(--ql-text) 54%, transparent);
   --ql-heart-idle: color-mix(in srgb, var(--ql-heart) 62%, var(--ql-muted));
   --ql-mica-surface: rgba(19, 42, 49, 0.84);
+  --ql-player-glass-bg:
+    linear-gradient(
+      180deg,
+      rgba(18, 40, 47, 0.38) 0%,
+      rgba(18, 40, 47, 0.56) 52%,
+      rgba(18, 40, 47, 0.68) 100%
+    );
+  --ql-player-solid-bg:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--ql-accent) 6%, #142b33) 0%,
+      color-mix(in srgb, var(--ql-accent) 10%, #0e2229) 100%
+    );
   --ql-mica-control: rgba(255, 255, 255, 0.07);
   --ql-mica-border: color-mix(in srgb, var(--ql-accent) 15%, rgba(255, 255, 255, 0.04));
   --ql-active-row-bg:
@@ -302,7 +328,6 @@ html.ql-theme-active .ql-halo {
   position: absolute;
   display: block;
   border-radius: 50%;
-  filter: blur(66px);
   opacity: var(--ql-glow-alpha);
   animation: ql-drift-a 35s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
   will-change: transform;
@@ -338,16 +363,13 @@ html.ql-theme-active .ql-halo-c {
   background:
     radial-gradient(ellipse 54% 76% at 34% 54%, color-mix(in srgb, var(--ql-accent) 18%, transparent) 0%, rgba(255, 255, 255, 0.12) 46%, transparent 81%),
     radial-gradient(ellipse 48% 70% at 74% 48%, color-mix(in srgb, var(--ql-accent-2) 10%, transparent) 0%, transparent 78%);
-  animation-duration: 47s;
-  animation-delay: -31s;
-  animation-direction: alternate-reverse;
+  animation: none;
 }
 
 html.ql-theme-active .ql-wash {
   position: absolute;
   display: block;
   border-radius: 46% 54% 58% 42% / 52% 43% 57% 48%;
-  filter: blur(84px);
   opacity: calc(var(--ql-glow-alpha) * 0.5);
   transform: rotate(-16deg);
   animation: ql-drift-b 39s cubic-bezier(0.4, 0.08, 0.6, 0.92) infinite alternate;
@@ -373,9 +395,7 @@ html.ql-theme-active .ql-wash-b {
     radial-gradient(ellipse 54% 76% at 32% 48%, color-mix(in srgb, var(--ql-accent-3) 11%, transparent) 0%, rgba(255, 255, 255, 0.1) 46%, transparent 81%),
     radial-gradient(ellipse 48% 70% at 76% 54%, color-mix(in srgb, var(--ql-accent) 11%, transparent) 0%, transparent 80%);
   transform: rotate(2deg);
-  animation-duration: 32s;
-  animation-delay: -11s;
-  animation-direction: alternate-reverse;
+  animation: none;
 }
 
 html.ql-theme-active.dark .ql-wash {
@@ -390,40 +410,30 @@ html.ql-theme-active .ql-sheen {
     radial-gradient(ellipse 104% 28% at 46% 46%, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.1) 52%, transparent 88%),
     radial-gradient(ellipse 78% 22% at 74% 63%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04) 48%, transparent 86%);
   opacity: 0.76;
-  animation: ql-breathe 27s ease-in-out infinite alternate;
-  will-change: transform;
+  animation: none;
 }
 
 @keyframes ql-drift-a {
   0% {
-    transform: translate3d(-1.8%, -1.2%, 0) scale(0.985) rotate(-1.4deg);
+    transform: translate3d(-1.8%, -1.2%, 0);
   }
   44% {
-    transform: translate3d(2.6%, 1.1%, 0) scale(1.035) rotate(0.8deg);
+    transform: translate3d(2.6%, 1.1%, 0);
   }
   100% {
-    transform: translate3d(1.2%, 2.4%, 0) scale(1.012) rotate(1.8deg);
+    transform: translate3d(1.2%, 2.4%, 0);
   }
 }
 
 @keyframes ql-drift-b {
   0% {
-    transform: translate3d(-2.2%, 1.2%, 0) scale(0.99) rotate(-1.2deg);
+    transform: translate3d(-2.2%, 1.2%, 0) rotate(-16deg);
   }
   48% {
-    transform: translate3d(2%, -1.4%, 0) scale(1.035) rotate(0.6deg);
+    transform: translate3d(2%, -1.4%, 0) rotate(-16deg);
   }
   100% {
-    transform: translate3d(3.4%, 0.5%, 0) scale(1.012) rotate(1.6deg);
-  }
-}
-
-@keyframes ql-breathe {
-  from {
-    transform: scale(0.985);
-  }
-  to {
-    transform: scale(1.025);
+    transform: translate3d(3.4%, 0.5%, 0) rotate(-16deg);
   }
 }
 
@@ -540,10 +550,10 @@ html.ql-theme-active .sidebar {
   border: 0;
   border-right: 1px solid var(--ql-line);
   border-radius: 0;
-  background: rgba(252, 254, 255, 0.34) !important;
+  background: rgba(252, 254, 255, 0.4) !important;
   box-shadow: none;
-  -webkit-backdrop-filter: blur(22px) saturate(128%);
-  backdrop-filter: blur(22px) saturate(128%);
+  -webkit-backdrop-filter: blur(10px) saturate(112%);
+  backdrop-filter: blur(10px) saturate(112%);
 }
 
 html.ql-theme-active .sidebar-decoration {
@@ -608,23 +618,6 @@ html.ql-theme-active .shortcut-add {
 html.ql-theme-active :is(.sidebar-nav-item, .sidebar-library-item, .sidebar-rail-item) {
   border-radius: 11px;
   color: var(--ql-muted);
-}
-
-html.ql-theme-active :is(.sidebar-nav-item, .sidebar-library-item, .sidebar-rail-item):hover {
-  color: var(--ql-text) !important;
-  background: color-mix(in srgb, var(--ql-accent) 14%, rgba(255, 255, 255, 0.24)) !important;
-}
-
-html.ql-theme-active :is(
-    .sidebar-nav-item.is-active,
-    .sidebar-library-item.is-active,
-    .sidebar-nav-item[aria-current='page'],
-    .sidebar-library-item[aria-current='page'],
-    .sidebar-rail-item.is-active
-  ) {
-  color: var(--ql-accent-strong) !important;
-  background: transparent !important;
-  box-shadow: none !important;
 }
 
 html.ql-theme-active :is(.sidebar-account-divider, .sidebar-playlist-divider, .sidebar-tab-divider) {
@@ -950,19 +943,6 @@ html.ql-theme-active .song-list-row {
   transition: background-color 150ms ease;
 }
 
-html.ql-theme-active .song-list-row:hover {
-  background: rgba(255, 255, 255, 0.4) !important;
-}
-
-html.ql-theme-active .song-list-row.is-active {
-  background: color-mix(in srgb, var(--ql-accent) 16%, transparent) !important;
-  box-shadow: inset 3px 0 0 var(--ql-accent) !important;
-}
-
-html.ql-theme-active .song-list-row.is-active .song-title {
-  color: var(--ql-accent-strong) !important;
-}
-
 html.ql-theme-active .song-list-row .cover-container,
 html.ql-theme-active .song-list-row img.cover-img {
   border-radius: 9px !important;
@@ -1185,10 +1165,6 @@ html.ql-theme-active .tb-suggest-item.is-active {
 html.ql-theme-active .player-bar-container {
   border: 1px solid rgba(255, 255, 255, 0.64) !important;
   border-radius: 20px !important;
-  background: rgba(249, 253, 255, 0.58) !important;
-  box-shadow: 0 14px 34px rgba(37, 93, 102, 0.11) !important;
-  -webkit-backdrop-filter: blur(26px) saturate(132%);
-  backdrop-filter: blur(26px) saturate(132%);
   overflow: hidden;
 }
 
@@ -1196,32 +1172,6 @@ html.ql-theme-active .player-bar {
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
-}
-
-html.ql-theme-active .player-bar-container::before {
-  opacity: 0.24 !important;
-  background:
-    radial-gradient(
-      240px circle at 12% 80%,
-      color-mix(in srgb, var(--ql-accent) 24%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      220px circle at 88% 22%,
-      color-mix(in srgb, var(--ql-accent) 16%, transparent),
-      transparent 72%
-    ) !important;
-  filter: blur(42px) !important;
-}
-
-html.ql-theme-active .player-bar-container::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  border-radius: inherit;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.84);
 }
 
 html.ql-theme-active .player-bar .player-song-info span:first-child {
@@ -1244,7 +1194,7 @@ html.ql-theme-active .echo-slider-thumb {
 /* ── 深色补齐 ─────────────────────────────────────────────────────────── */
 
 html.ql-theme-active.dark .sidebar {
-  background: rgba(10, 29, 35, 0.34) !important;
+  background: rgba(10, 29, 35, 0.38) !important;
   border-right-color: var(--ql-line);
 }
 
@@ -1298,12 +1248,6 @@ html.ql-theme-active.dark :is(
     .toast-card
   ) {
   background: rgba(18, 45, 52, 0.88) !important;
-}
-
-html.ql-theme-active.dark .player-bar-container {
-  background: rgba(18, 45, 52, 0.68) !important;
-  border-color: rgba(185, 240, 236, 0.12) !important;
-  box-shadow: 0 14px 38px rgba(0, 8, 13, 0.26) !important;
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
@@ -1487,23 +1431,6 @@ html.ql-theme-active .plugin-card {
   isolation: isolate;
 }
 
-html.ql-theme-active .plugin-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 16px;
-  right: 16px;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    color-mix(in srgb, var(--ql-accent) 55%, transparent),
-    color-mix(in srgb, var(--ql-accent-2) 42%, transparent),
-    transparent
-  );
-  pointer-events: none;
-}
-
 html.ql-theme-active .plugin-header {
   border-bottom-color: var(--ql-line) !important;
   background:
@@ -1627,13 +1554,6 @@ html.ql-theme-active .echo-button-solid-primary {
       color-mix(in srgb, var(--ql-accent-2) 34%, var(--ql-accent)),
       var(--ql-accent-strong)
     ) !important;
-}
-
-html.ql-theme-active .player-bar-container {
-  background:
-    radial-gradient(48% 180% at 4% 50%, color-mix(in srgb, var(--ql-accent) 10%, transparent), transparent 70%),
-    radial-gradient(38% 170% at 96% 50%, color-mix(in srgb, var(--ql-accent-2) 8%, transparent), transparent 72%),
-    rgba(249, 253, 255, 0.64) !important;
 }
 
 html.ql-theme-active.dark :is(
@@ -2485,12 +2405,24 @@ html.ql-theme-active .main-workspace {
 }
 
 /*
- * 原生列表在播放栏上方会直接裁掉半行。这里只淡出滚动视口最后 26px，
- * 让未完整露出的歌曲自然消失在背景里；列表本身仍保留原生底部留白。
+ * 原生列表在播放栏上方会直接裁掉半行。这里用静态覆盖层淡出最后 28px，
+ * 避免给整个滚动容器增加额外的 mask 合成层。
  */
-html.ql-theme-active .scroll-area:has(.song-list-row) .scrollbar-wrap {
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), transparent 100%);
+html.ql-theme-active .scroll-area:has(.song-list-row)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  height: 28px;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--ql-mica-surface) 70%, transparent) 62%,
+    var(--ql-mica-surface) 100%
+  );
 }
 
 /* 深色交互面统一使用低亮主题雾，避免任何操作突然变成浅灰色实块。 */
@@ -2542,18 +2474,24 @@ html.ql-theme-active .song-list-row.is-active :is(.song-artist, .song-album, .so
 /* 云母质感：低反差、无镜面高光，以柔和雾面和轻微透光区分层级。 */
 html.ql-theme-active .player-bar-container {
   border-color: var(--ql-mica-border) !important;
-  background: var(--ql-mica-surface) !important;
+  background: var(--ql-player-glass-bg) !important;
   box-shadow: 0 10px 28px color-mix(in srgb, var(--ql-accent) 7%, transparent) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(106%);
-  backdrop-filter: blur(20px) saturate(106%);
+  -webkit-backdrop-filter: blur(18px) saturate(112%);
+  backdrop-filter: blur(18px) saturate(112%);
 }
 
 html.ql-theme-active.dark .player-bar-container {
   border-color: var(--ql-mica-border) !important;
-  background: var(--ql-mica-surface) !important;
+  background: var(--ql-player-glass-bg) !important;
   box-shadow: 0 10px 28px rgba(0, 8, 13, 0.16) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(106%);
-  backdrop-filter: blur(20px) saturate(106%);
+  -webkit-backdrop-filter: blur(18px) saturate(112%);
+  backdrop-filter: blur(18px) saturate(112%);
+}
+
+html.ql-theme-active[data-ql-player='solid'] .player-bar-container {
+  background: var(--ql-player-solid-bg) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }
 
 html.ql-theme-active .player-bar-container::before,
@@ -2633,6 +2571,26 @@ html.ql-theme-active :is(
   backdrop-filter: blur(20px) saturate(106%);
 }
 
+/*
+ * 关闭态抽屉不可见，也不需要参与合成。这里只在关闭态移除模糊与阴影；
+ * 任意抽屉打开后仍沿用上面的原始材质，不影响可见效果或其他功能。
+ */
+html.ql-theme-active .drawer-panel:is(
+    [data-state='closed'],
+    [aria-hidden='true'],
+    [inert]
+  ) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+/* 窗口不可见或主动滚动时停止背景动画；恢复后继续原动画。 */
+html.ql-theme-active:is(.ql-theme-suspended, .ql-theme-scrolling)
+  :is(.ql-halo, .ql-wash, .ql-sheen) {
+  animation-play-state: paused !important;
+}
+
 /* ── 无障碍与窄窗 ─────────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
@@ -2647,10 +2605,6 @@ html.ql-theme-active :is(
 }
 
 @media (max-width: 900px) {
-  html.ql-theme-active .ql-halo {
-    filter: blur(54px);
-  }
-
   html.ql-theme-active .home-feature-card {
     border-radius: 14px !important;
   }
