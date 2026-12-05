@@ -56,6 +56,7 @@ test("registers exactly the two public themes", async () => {
     assert.ok(theme.variants.light);
     assert.ok(theme.variants.dark);
     assert.equal(theme.settings.validate(theme.settings.defaults), true);
+    assert.equal(theme.settings.defaults.performanceMode, false);
   }
 });
 
@@ -102,5 +103,10 @@ test("critical CSS contracts remain active", () => {
   assert.match(css, /button\.action-icon\.playback-action\[aria-expanded='true'\]/);
   assert.match(css, /\.lyric-page-tool-btn/);
   assert.match(css, /border-radius:\s*50%\s*!important/);
+  assert.match(css, /html\.ql-theme-active\[data-ql-perf='on'\]/);
+  assert.match(css, /backdrop-filter:\s*none\s*!important/);
+  assert.match(css, /--ql-elevation-2:/);
+  assert.match(css, /\.feature-icon\.gradient-primary/);
+  assert.match(css, /data-ql-shadow='off'/);
 });
 

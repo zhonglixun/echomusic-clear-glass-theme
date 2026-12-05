@@ -1,11 +1,22 @@
 const PLUGIN_ID = 'clear-glass-theme';
 const ACTIVE_CLASS = 'ql-theme-active';
+const RANKING_SHORTCUT_ICON = `
+  <g data-ql-ranking-glyph="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+    <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+    <path d="M4 22h16"/>
+    <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+    <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+    <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+  </g>
+`;
 
 const DEFAULT_SETTINGS = {
   surface: 58,
   glow: 62,
   softShadow: true,
   playerGlass: true,
+  performanceMode: false,
   colorfulIcons: true,
   iconSidebar: true,
   iconShortcuts: true,
@@ -139,6 +150,7 @@ function normalizeSettings(value) {
     glow: Math.min(100, Math.max(0, Number.isFinite(glow) ? glow : DEFAULT_SETTINGS.glow)),
     softShadow: input.softShadow !== false,
     playerGlass: input.playerGlass !== false,
+    performanceMode: input.performanceMode === true,
     colorfulIcons: input.colorfulIcons !== false,
     iconSidebar: input.iconSidebar !== false,
     iconShortcuts: input.iconShortcuts !== false,
@@ -159,6 +171,7 @@ function validateSettings(value) {
     value.glow <= 100 &&
     typeof value.softShadow === 'boolean' &&
     typeof value.playerGlass === 'boolean' &&
+    typeof value.performanceMode === 'boolean' &&
     typeof value.colorfulIcons === 'boolean' &&
     typeof value.iconSidebar === 'boolean' &&
     typeof value.iconShortcuts === 'boolean' &&
@@ -271,9 +284,18 @@ function createSettingsComponent(ctx, preset) {
 
       return () =>
         h('div', { ref: rootRef, style: 'display:grid;gap:16px;padding:4px 0 8px' }, [
+          switchRow(
+            '性能模式',
+            '一键关闭背景呼吸、装饰光团、大范围毛玻璃、卡片阴影和播放栏透光；默认关闭。',
+            'performanceMode',
+          ),
           settingRow('面板雾白度', '提高后卡片更实，降低后更通透。', slider('surface', 32, 82)),
           settingRow('氛围光感', '只影响背景柔光，不影响文字对比度。', slider('glow', 0, 100)),
-          switchRow('柔和层次阴影', '关闭后界面更平、更干净。', 'softShadow'),
+          switchRow(
+            '卡片立体阴影',
+            '只为独立卡片、封面与真实浮层添加克制的双层投影；关闭后恢复平面材质。',
+            'softShadow',
+          ),
           switchRow(
             '播放栏透光',
             '开启后承接后方背景与两侧主题柔光；关闭后使用更实心的云母底色。',
@@ -300,8 +322,8 @@ function createSettingsComponent(ctx, preset) {
                 true,
               ),
               switchRow(
-                '侧栏 · 常用功能卡片',
-                '快捷卡中的功能图标与「＋」添加按钮；自定义入口保留原生色。',
+                '侧栏 · 常用功能',
+                '「常用功能」列表中的功能图标与「＋」添加入口；自定义入口保留原生色。',
                 'iconShortcuts',
                 !current().colorfulIcons,
                 true,
@@ -363,6 +385,17 @@ function createBackdrop(ctx, preset) {
           if (semantic) item.dataset.qlSemantic = semantic;
           else delete item.dataset.qlSemantic;
         });
+
+        const rankingIcon = sidebar.querySelector(
+          '.shortcut-card[data-shortcut-key="ranking"] .shortcut-icon',
+        );
+        if (rankingIcon && !rankingIcon.querySelector('[data-ql-ranking-glyph="true"]')) {
+          if (!rankingIcon.dataset.qlRankingOriginal) {
+            rankingIcon.dataset.qlRankingOriginal = rankingIcon.innerHTML;
+          }
+          rankingIcon.innerHTML = RANKING_SHORTCUT_ICON;
+          rankingIcon.dataset.qlRankingIcon = 'true';
+        }
       };
 
       const scheduleSemanticScan = () => {
@@ -409,8 +442,9 @@ function createBackdrop(ctx, preset) {
         activeOwner = owner;
         root.classList.add(ACTIVE_CLASS);
         root.dataset.qlTint = preset.tint;
-        root.dataset.qlShadow = settings.softShadow ? 'on' : 'off';
-        root.dataset.qlPlayer = settings.playerGlass ? 'glass' : 'solid';
+        root.dataset.qlPerf = settings.performanceMode ? 'on' : 'off';
+        root.dataset.qlShadow = settings.softShadow && !settings.performanceMode ? 'on' : 'off';
+        root.dataset.qlPlayer = settings.playerGlass && !settings.performanceMode ? 'glass' : 'solid';
         root.dataset.qlIcons = settings.colorfulIcons ? 'colorful' : 'native';
         root.dataset.qlIconSidebar = settings.colorfulIcons && settings.iconSidebar ? 'on' : 'off';
         root.dataset.qlIconShortcuts = settings.colorfulIcons && settings.iconShortcuts ? 'on' : 'off';
@@ -425,7 +459,7 @@ function createBackdrop(ctx, preset) {
         setRootStyle('--ql-surface-alpha', (settings.surface / 100).toFixed(2));
         setRootStyle('--ql-surface-soft', Math.max(0.14, settings.surface / 100 - 0.2).toFixed(2));
         setRootStyle('--ql-surface-strong', Math.min(0.9, settings.surface / 100 + 0.18).toFixed(2));
-        setRootStyle('--ql-glow-alpha', (settings.glow / 100).toFixed(2));
+        setRootStyle('--ql-glow-alpha', (settings.performanceMode ? 0 : settings.glow / 100).toFixed(2));
       };
 
       const clear = () => {
@@ -442,8 +476,14 @@ function createBackdrop(ctx, preset) {
         document.querySelectorAll('#main-sidebar [data-ql-semantic]').forEach((item) => {
           delete item.dataset.qlSemantic;
         });
+        document.querySelectorAll('#main-sidebar [data-ql-ranking-icon="true"]').forEach((icon) => {
+          if (icon.dataset.qlRankingOriginal) icon.innerHTML = icon.dataset.qlRankingOriginal;
+          delete icon.dataset.qlRankingOriginal;
+          delete icon.dataset.qlRankingIcon;
+        });
         root.classList.remove(ACTIVE_CLASS);
         delete root.dataset.qlTint;
+        delete root.dataset.qlPerf;
         delete root.dataset.qlShadow;
         delete root.dataset.qlPlayer;
         delete root.dataset.qlIcons;

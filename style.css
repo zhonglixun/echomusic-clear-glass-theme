@@ -58,6 +58,7 @@ html.ql-theme-active {
   --ql-line: color-mix(in srgb, var(--ql-accent) 20%, transparent);
   --ql-line-strong: color-mix(in srgb, var(--ql-accent) 32%, transparent);
   --ql-hairline: color-mix(in srgb, var(--ql-accent) 12%, transparent);
+  --ql-card-edge: color-mix(in srgb, var(--ql-accent) 10%, rgba(53, 88, 96, 0.12));
 
   --ql-surface-alpha: 0.58;
   --ql-surface-soft: 0.4;
@@ -65,6 +66,15 @@ html.ql-theme-active {
   --ql-glow-alpha: 0.62;
   --ql-shadow: 0 12px 36px rgba(54, 119, 128, 0.07);
   --ql-shadow-tight: 0 5px 16px rgba(54, 119, 128, 0.055);
+  --ql-elevation-1:
+    0 1px 2px color-mix(in srgb, var(--ql-accent) 3%, rgba(33, 67, 76, 0.09)),
+    0 6px 15px color-mix(in srgb, var(--ql-accent) 2%, rgba(33, 67, 76, 0.055));
+  --ql-elevation-2:
+    0 1px 2px color-mix(in srgb, var(--ql-accent) 4%, rgba(33, 67, 76, 0.11)),
+    0 12px 26px color-mix(in srgb, var(--ql-accent) 2%, rgba(33, 67, 76, 0.07));
+  --ql-elevation-3:
+    0 2px 6px color-mix(in srgb, var(--ql-accent) 3%, rgba(27, 57, 65, 0.11)),
+    0 22px 48px color-mix(in srgb, var(--ql-accent) 2%, rgba(27, 57, 65, 0.09));
   --ql-sheen: 0 0 0 0 transparent;
 
   --radius-control: 10px;
@@ -103,11 +113,6 @@ html.ql-theme-active {
   --scrollbar-thumb-bg: rgba(53, 125, 134, 0.16);
   --scrollbar-thumb-bg-hover: rgba(53, 125, 134, 0.27);
   --scrollbar-thumb-bg-active: rgba(53, 125, 134, 0.36);
-}
-
-html.ql-theme-active[data-ql-shadow='off'] {
-  --ql-shadow: none;
-  --ql-shadow-tight: none;
 }
 
 html.ql-theme-active.dark {
@@ -159,17 +164,35 @@ html.ql-theme-active.dark {
   --ql-line: color-mix(in srgb, var(--ql-accent) 20%, transparent);
   --ql-line-strong: color-mix(in srgb, var(--ql-accent) 34%, transparent);
   --ql-hairline: color-mix(in srgb, var(--ql-accent) 12%, transparent);
+  --ql-card-edge: color-mix(in srgb, var(--ql-accent) 14%, rgba(255, 255, 255, 0.06));
   --ql-surface-alpha: 0.12;
   --ql-surface-soft: 0.08;
   --ql-surface-strong: 0.18;
   --ql-shadow: 0 14px 42px rgba(0, 8, 13, 0.22);
   --ql-shadow-tight: 0 6px 18px rgba(0, 8, 13, 0.16);
+  --ql-elevation-1:
+    0 1px 2px rgba(0, 8, 13, 0.24),
+    0 6px 16px rgba(0, 8, 13, 0.13);
+  --ql-elevation-2:
+    0 1px 3px rgba(0, 8, 13, 0.28),
+    0 12px 26px rgba(0, 8, 13, 0.17);
+  --ql-elevation-3:
+    0 2px 7px rgba(0, 8, 13, 0.3),
+    0 22px 48px rgba(0, 8, 13, 0.22);
   --ql-sheen: 0 0 0 0 transparent;
   --scrollbar-thumb-bg: rgba(190, 234, 233, 0.16);
   --scrollbar-thumb-bg-hover: rgba(190, 234, 233, 0.27);
   --scrollbar-thumb-bg-active: rgba(190, 234, 233, 0.36);
   --control-thumb-bg: #eafffd;
   --content-selected-bg: color-mix(in srgb, var(--ql-accent) 20%, transparent);
+}
+
+html.ql-theme-active[data-ql-shadow='off'] {
+  --ql-shadow: 0 0 0 0 transparent;
+  --ql-shadow-tight: 0 0 0 0 transparent;
+  --ql-elevation-1: 0 0 0 0 transparent;
+  --ql-elevation-2: 0 0 0 0 transparent;
+  --ql-elevation-3: 0 0 0 0 transparent;
 }
 
 /* ── 全局 ─────────────────────────────────────────────────────────────── */
@@ -255,7 +278,7 @@ html.ql-theme-active[data-ql-tint='sky'] .theme-background-base {
     linear-gradient(177deg, #c6e2fa 0%, #d9ecfc 12%, #eef7fe 30%, #fbfdff 48%, #f5f7ff 64%, #e9efff 82%, #edf2ff 100%) !important;
 }
 
-/* 快捷卡使用固定功能色：每张卡都有独立颜色，拖动换位后不变。 */
+/* 快捷入口使用固定功能色：每个入口都有独立颜色，拖动换位后不变。 */
 html.ql-theme-active[data-ql-tint='mint'] {
   --ql-icon-home: #3f9d86;
   --ql-icon-explore: #4b8fc8;
@@ -263,7 +286,7 @@ html.ql-theme-active[data-ql-tint='mint'] {
   --ql-icon-discover-flow: #7e79c8;
   --ql-icon-personal-fm: #c3748d;
   --ql-icon-recommend: #be735a;
-  --ql-icon-ranking: #6d79c4;
+  --ql-icon-ranking: #d99a16;
   --ql-icon-purchased: #609a70;
   --ql-icon-listen-together: #9678bb;
 }
@@ -275,7 +298,7 @@ html.ql-theme-active[data-ql-tint='sky'] {
   --ql-icon-discover-flow: #8879d0;
   --ql-icon-personal-fm: #c6768d;
   --ql-icon-recommend: #bd7361;
-  --ql-icon-ranking: #7a73d1;
+  --ql-icon-ranking: #d99a16;
   --ql-icon-purchased: #7089c2;
   --ql-icon-listen-together: #987cc5;
 }
@@ -287,7 +310,7 @@ html.ql-theme-active.dark[data-ql-tint='mint'] {
   --ql-icon-discover-flow: #b6b1f0;
   --ql-icon-personal-fm: #efaec1;
   --ql-icon-recommend: #f0b79d;
-  --ql-icon-ranking: #beb6f5;
+  --ql-icon-ranking: #ffd36a;
   --ql-icon-purchased: #9bcba7;
   --ql-icon-listen-together: #cbb3ee;
 }
@@ -299,7 +322,7 @@ html.ql-theme-active.dark[data-ql-tint='sky'] {
   --ql-icon-discover-flow: #b9adf2;
   --ql-icon-personal-fm: #efafc1;
   --ql-icon-recommend: #f0b9a7;
-  --ql-icon-ranking: #c3b9f5;
+  --ql-icon-ranking: #ffd36a;
   --ql-icon-purchased: #adbee8;
   --ql-icon-listen-together: #cbb4ed;
 }
@@ -576,9 +599,7 @@ html.ql-theme-active .sidebar.is-rail {
   border-right-color: var(--ql-hairline);
 }
 
-html.ql-theme-active .user-info-card,
-html.ql-theme-active .shortcut-card,
-html.ql-theme-active .shortcut-add {
+html.ql-theme-active .user-info-card {
   border: 1px solid var(--ql-line) !important;
   border-radius: 14px !important;
   background: rgb(255 255 255 / var(--ql-surface-alpha)) !important;
@@ -589,30 +610,9 @@ html.ql-theme-active .shortcut-add {
     transform 180ms ease;
 }
 
-html.ql-theme-active .user-info-card:hover,
-html.ql-theme-active .shortcut-card:hover,
-html.ql-theme-active .shortcut-add:hover {
+html.ql-theme-active .user-info-card:hover {
   border-color: var(--ql-line-strong) !important;
   background: rgb(255 255 255 / var(--ql-surface-strong)) !important;
-}
-
-html.ql-theme-active .shortcut-card.prism-tile-active,
-html.ql-theme-active .shortcut-card.is-active,
-html.ql-theme-active .shortcut-card[aria-current='page'] {
-  border-color: color-mix(in srgb, var(--ql-accent) 34%, transparent) !important;
-  background: linear-gradient(
-    145deg,
-    color-mix(in srgb, var(--ql-accent) 17%, #ffffff),
-    color-mix(in srgb, var(--ql-accent) 8%, #ffffff)
-  ) !important;
-  box-shadow: none !important;
-}
-
-html.ql-theme-active .shortcut-add {
-  border-style: dashed !important;
-  border-color: color-mix(in srgb, var(--ql-accent) 38%, transparent) !important;
-  background: color-mix(in srgb, var(--ql-accent) 9%, transparent) !important;
-  color: var(--ql-accent-strong) !important;
 }
 
 html.ql-theme-active :is(.sidebar-nav-item, .sidebar-library-item, .sidebar-rail-item) {
@@ -713,6 +713,59 @@ html.ql-theme-active .feature-icon {
   box-shadow: 0 7px 18px color-mix(in srgb, var(--ql-accent) 18%, transparent) !important;
 }
 
+/*
+ * 每日推荐本身已经渲染的是当日数量，直接用宿主文本构成日历主体，
+ * 不再复制一份数值，因此上游数字变化时会自动同步。
+ */
+html.ql-theme-active .home-feature-card .feature-icon.gradient-primary {
+  position: relative;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  padding-top: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.62) !important;
+  border-radius: 14px !important;
+  color: #ffffff !important;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--ql-accent) 86%, #ffffff),
+    color-mix(in srgb, var(--ql-accent) 66%, #ffffff)
+  ) !important;
+  box-shadow: 0 7px 18px color-mix(in srgb, var(--ql-accent) 18%, transparent) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums;
+  line-height: 1 !important;
+}
+
+html.ql-theme-active .home-feature-card .feature-icon.gradient-primary::before {
+  position: absolute;
+  inset: 7px;
+  box-sizing: border-box;
+  border: 2px solid rgba(255, 255, 255, 0.96);
+  border-radius: 4px;
+  background: linear-gradient(
+    to bottom,
+    transparent 5px,
+    rgba(255, 255, 255, 0.96) 5px,
+    rgba(255, 255, 255, 0.96) 7px,
+    transparent 7px
+  );
+  content: '';
+}
+
+html.ql-theme-active .home-feature-card .feature-icon.gradient-primary::after {
+  position: absolute;
+  top: 4px;
+  right: 12px;
+  left: 12px;
+  height: 7px;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.96)) left / 2px 7px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.96)) right / 2px 7px no-repeat;
+  content: '';
+}
+
 html.ql-theme-active .feature-title {
   color: var(--ql-text);
 }
@@ -773,15 +826,43 @@ html.ql-theme-active .style-tag-btn.active {
   background: color-mix(in srgb, var(--ql-accent) 16%, transparent) !important;
 }
 
+/*
+ * 风格推荐卡位于虚拟网格中，不能修改 margin/padding/尺寸。
+ * 视觉内缩完全由绝对定位伪元素完成，卡片的布局盒保持不变。
+ */
 html.ql-theme-active .style-recommend-panel .song-card {
-  border: 1px solid transparent !important;
-  border-radius: 13px !important;
+  position: relative;
+  isolation: isolate;
+  border-color: transparent !important;
   background: transparent !important;
 }
 
-html.ql-theme-active .style-recommend-panel .song-card:hover {
-  border-color: var(--ql-line) !important;
-  background: rgba(255, 255, 255, 0.38) !important;
+html.ql-theme-active .style-recommend-panel .song-card::before {
+  position: absolute;
+  inset: 1px 3px;
+  z-index: -1;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  content: '';
+  pointer-events: none;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+html.ql-theme-active .style-recommend-panel .song-card:hover::before {
+  border-color: var(--ql-line);
+  background: rgba(255, 255, 255, 0.38);
+}
+
+html.ql-theme-active .style-recommend-panel .song-card:active::before {
+  background: var(--ql-pressed-bg);
+}
+
+html.ql-theme-active.dark .style-recommend-panel .song-card:hover::before {
+  border-color: var(--ql-line-strong);
+  background: var(--ql-hover-bg);
 }
 
 html.ql-theme-active :is(.card-container, .ranking-card, .mv-source-card, .plugin-card, .detail-section, .comment-composer) {
@@ -1209,8 +1290,6 @@ html.ql-theme-active.dark .sidebar-decoration {
 }
 
 html.ql-theme-active.dark .user-info-card,
-html.ql-theme-active.dark .shortcut-card,
-html.ql-theme-active.dark .shortcut-add,
 html.ql-theme-active.dark .home-feature-card,
 html.ql-theme-active.dark .style-recommend-panel,
 html.ql-theme-active.dark :is(.card-container, .ranking-card, .mv-source-card, .plugin-card, .detail-section, .comment-composer) {
@@ -1218,9 +1297,6 @@ html.ql-theme-active.dark :is(.card-container, .ranking-card, .mv-source-card, .
   border-color: var(--ql-line) !important;
 }
 
-html.ql-theme-active.dark .shortcut-card.prism-tile-active,
-html.ql-theme-active.dark .shortcut-card.is-active,
-html.ql-theme-active.dark .shortcut-card[aria-current='page'],
 html.ql-theme-active.dark .style-tag-btn.active,
 html.ql-theme-active.dark .song-list-row.is-active {
   background: color-mix(in srgb, var(--ql-accent) 18%, transparent) !important;
@@ -1362,16 +1438,7 @@ html.ql-theme-active :is(
     inset 0 1px 0 rgba(255, 255, 255, 0.58) !important;
 }
 
-html.ql-theme-active .shortcut-grid > .shortcut-card:nth-child(2n) {
-  --ql-card-wash-a: color-mix(in srgb, var(--ql-accent-2) 9%, transparent);
-  --ql-card-wash-b: transparent;
-}
-
-html.ql-theme-active .shortcut-grid > .shortcut-card:nth-child(3n) {
-  --ql-card-wash-a: color-mix(in srgb, var(--ql-accent-3) 6%, transparent);
-}
-
-/* 快捷卡按稳定功能 key 配色，拖动换位后颜色不变。 */
+/* 快捷入口按稳定功能 key 配色，拖动换位后颜色不变。 */
 html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] .shortcut-card[data-shortcut-key='home'] {
   --ql-shortcut-icon: var(--ql-icon-home);
 }
@@ -1422,8 +1489,8 @@ html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] :is(
   color: var(--ql-shortcut-icon, var(--ql-accent)) !important;
 }
 
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] .shortcut-add svg {
-  color: var(--ql-accent-2) !important;
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] :is(.shortcut-add, .shortcut-add-btn) svg {
+  color: var(--ql-accent) !important;
 }
 
 html.ql-theme-active .plugin-card {
@@ -1705,38 +1772,122 @@ html.ql-theme-active :is(
   color: var(--ql-accent-strong) !important;
 }
 
-/* 侧栏功能卡与快捷卡：点击前、悬停、按下、选中 */
-html.ql-theme-active :is(.shortcut-card, .shortcut-add, .user-info-card) {
+/*
+ * 新版侧栏「常用功能」是导航列表，不再是独立卡片网格。
+ * 它直接复用下方音乐菜单的未选中、悬停和选中状态，不单独设计
+ * 背景色场。当前项只改变文字颜色。
+ */
+html.ql-theme-active .shortcut-list {
+  gap: 2px !important;
+}
+
+html.ql-theme-active .shortcut-card {
+  color: var(--ql-muted) !important;
+  border: 0 !important;
+  border-radius: 11px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transition:
+    color 200ms ease,
+    background-color 200ms ease !important;
+}
+
+html.ql-theme-active .shortcut-card .shortcut-activate {
+  gap: 14px !important;
+  border-radius: inherit !important;
+}
+
+html.ql-theme-active .shortcut-card .shortcut-label {
+  color: inherit !important;
+  font-weight: 400 !important;
+}
+
+html.ql-theme-active .shortcut-card:hover {
+  color: var(--ql-text) !important;
+  background: color-mix(in srgb, var(--ql-accent) 14%, rgba(255, 255, 255, 0.24)) !important;
+}
+
+html.ql-theme-active .shortcut-card:active {
+  color: var(--ql-accent-strong) !important;
+  background: color-mix(in srgb, var(--ql-accent) 20%, rgba(255, 255, 255, 0.14)) !important;
+}
+
+html.ql-theme-active .shortcut-card.is-active,
+html.ql-theme-active .shortcut-card:has(.shortcut-activate[aria-current='page']) {
+  color: var(--ql-accent-strong) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.ql-theme-active .shortcut-card.is-active .shortcut-label,
+html.ql-theme-active .shortcut-card:has(.shortcut-activate[aria-current='page']) .shortcut-label {
+  font-weight: 600 !important;
+}
+
+html.ql-theme-active .shortcut-card .shortcut-activate:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--ql-accent) 68%, transparent) !important;
+  outline-offset: -2px !important;
+}
+
+html.ql-theme-active .shortcut-card .shortcut-remove {
+  z-index: 2;
+  border: 0 !important;
+  border-radius: 8px !important;
+  color: var(--ql-muted) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.ql-theme-active .shortcut-card .shortcut-remove:hover {
+  color: var(--ql-accent-strong) !important;
+  background: color-mix(in srgb, var(--ql-accent) 9%, transparent) !important;
+}
+
+html.ql-theme-active .shortcut-add-btn {
+  border: 0 !important;
+  color: var(--ql-muted) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.ql-theme-active .shortcut-add-btn:hover {
+  color: var(--ql-accent-strong) !important;
+  background: color-mix(in srgb, var(--ql-accent) 8%, transparent) !important;
+}
+
+html.ql-theme-active .shortcut-header-toggle {
+  color: var(--ql-muted) !important;
+}
+
+html.ql-theme-active .shortcut-header-toggle:hover {
   color: var(--ql-text) !important;
 }
 
-html.ql-theme-active :is(.shortcut-card, .shortcut-add, .user-info-card):hover {
+html.ql-theme-active .shortcut-add {
+  border: 0 !important;
+  color: var(--ql-muted) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.ql-theme-active .shortcut-add:hover {
+  color: var(--ql-accent-strong) !important;
+  background: color-mix(in srgb, var(--ql-accent) 9%, transparent) !important;
+}
+
+html.ql-theme-active .user-info-card {
+  color: var(--ql-text) !important;
+}
+
+html.ql-theme-active .user-info-card:hover {
   border-color: var(--ql-selected-line) !important;
   background:
     radial-gradient(100% 130% at 0% 0%, color-mix(in srgb, var(--ql-accent) 8%, transparent), transparent 58%),
     var(--ql-neutral-hover) !important;
 }
 
-html.ql-theme-active :is(.shortcut-card, .shortcut-add, .user-info-card):active {
+html.ql-theme-active .user-info-card:active {
   background: var(--ql-pressed-bg) !important;
-}
-
-html.ql-theme-active :is(
-    .shortcut-card.prism-tile-active,
-    .shortcut-card.is-active,
-    .shortcut-card[aria-current='page']
-  ) {
-  color: var(--ql-accent-strong) !important;
-  border-color: var(--ql-selected-line) !important;
-  background:
-    linear-gradient(
-      145deg,
-      color-mix(in srgb, var(--ql-accent) 18%, rgba(255, 255, 255, 0.62)),
-      color-mix(in srgb, var(--ql-accent-2) 8%, rgba(255, 255, 255, 0.48))
-    ) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.76),
-    inset 0 0 0 1px var(--ql-selected-line) !important;
 }
 
 /* Tab：未选中中性、悬停正文色、选中主色下划线 */
@@ -2039,9 +2190,9 @@ html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-player='on'] .player
   background: transparent !important;
 }
 
-html.ql-theme-active[data-ql-icons='native'] .shortcut-grid > .shortcut-card .shortcut-icon,
-html.ql-theme-active[data-ql-icons='native'] .shortcut-add .shortcut-icon,
-html.ql-theme-active[data-ql-icons='native'] .shortcut-add svg {
+html.ql-theme-active[data-ql-icons='native'] .shortcut-card .shortcut-icon,
+html.ql-theme-active[data-ql-icons='native'] :is(.shortcut-add, .shortcut-add-btn) .shortcut-icon,
+html.ql-theme-active[data-ql-icons='native'] :is(.shortcut-add, .shortcut-add-btn) svg {
   color: var(--ql-text) !important;
 }
 
@@ -2185,8 +2336,6 @@ html.ql-theme-active.dark {
 }
 
 html.ql-theme-active.dark :is(
-    .shortcut-card,
-    .shortcut-add,
     .user-info-card,
     .theme-select-card,
     .echo-button-secondary,
@@ -2199,8 +2348,6 @@ html.ql-theme-active.dark :is(
 }
 
 html.ql-theme-active.dark :is(
-    .shortcut-card,
-    .shortcut-add,
     .user-info-card,
     .theme-select-card,
     .echo-button-secondary,
@@ -2425,12 +2572,6 @@ html.ql-theme-active .scroll-area:has(.song-list-row)::after {
   );
 }
 
-/* 深色交互面统一使用低亮主题雾，避免任何操作突然变成浅灰色实块。 */
-html.ql-theme-active.dark .style-recommend-panel .song-card:hover {
-  border-color: var(--ql-line-strong) !important;
-  background: var(--ql-hover-bg) !important;
-}
-
 html.ql-theme-active.dark .song-actions .action-icon:hover {
   color: var(--ql-text) !important;
   background: var(--ql-hover-bg) !important;
@@ -2608,4 +2749,194 @@ html.ql-theme-active:is(.ql-theme-suspended, .ql-theme-scrolling)
   html.ql-theme-active .home-feature-card {
     border-radius: 14px !important;
   }
+}
+
+/* ── 选择性卡片立体阴影 ─────────────────────────────────────────────────── */
+
+/*
+ * 阴影只用于“独立对象”和“真实悬浮层”。
+ * 导航、列表行、标签、徽章、输入框、评论条目和卡片内部的子分组不参与，
+ * 避免把整个界面铺成一层层浮起的卡片。
+ */
+html.ql-theme-active :is(
+    .style-recommend-panel,
+    .card-container,
+    .ranking-card,
+    .mv-source-card,
+    .detail-section,
+    .comment-composer,
+    .settings-card,
+    .plugin-settings-section,
+    .login-panel-card,
+    .profile-archive-card,
+    .cloud-info-card
+  ) {
+  box-shadow: var(--ql-elevation-1) !important;
+  border-color: var(--ql-card-edge) !important;
+}
+
+html.ql-theme-active :is(
+    .home-feature-card,
+    .plugin-card,
+    .theme-select-card,
+    .user-info-card,
+    .player-bar-container,
+    .sliver-header-shell .cover-container,
+    .sliver-header-root .cover-container
+  ) {
+  box-shadow: var(--ql-elevation-2) !important;
+}
+
+html.ql-theme-active :is(
+    .home-feature-card,
+    .plugin-card,
+    .user-info-card,
+    .player-bar-container,
+    .sliver-header-shell .cover-container,
+    .sliver-header-root .cover-container
+  ) {
+  border-color: var(--ql-card-edge) !important;
+}
+
+html.ql-theme-active :is(
+    .drawer-panel,
+    .dialog-content,
+    .echo-popover-content,
+    .song-context-menu,
+    .theme-adjustments-drawer,
+    .titlebar-more-menu,
+    .tb-search-panel,
+    .tb-suggestions,
+    .search-suggestions-panel,
+    .sidebar-create-menu,
+    .toast-card
+  ) {
+  box-shadow: var(--ql-elevation-3) !important;
+}
+
+html.ql-theme-active[data-ql-shadow='off'] :is(
+    .home-feature-card,
+    .style-recommend-panel,
+    .card-container,
+    .plugin-card,
+    .ranking-card,
+    .mv-source-card,
+    .detail-section,
+    .comment-composer,
+    .settings-card,
+    .plugin-settings-section,
+    .login-panel-card,
+    .profile-archive-card,
+    .cloud-info-card,
+    .theme-select-card,
+    .user-info-card,
+    .player-bar-container,
+    .sliver-header-shell .cover-container,
+    .sliver-header-root .cover-container,
+    .drawer-panel,
+    .dialog-content,
+    .echo-popover-content,
+    .song-context-menu,
+    .theme-adjustments-drawer,
+    .titlebar-more-menu,
+    .tb-search-panel,
+    .tb-suggestions,
+    .search-suggestions-panel,
+    .sidebar-create-menu,
+    .toast-card
+  ) {
+  box-shadow: none !important;
+}
+
+html.ql-theme-active .drawer-panel:is(
+    [data-state='closed'],
+    [aria-hidden='true'],
+    [inert]
+  ) {
+  box-shadow: none !important;
+}
+
+/* ── 性能模式 ───────────────────────────────────────────────────────────── */
+
+/*
+ * 性能模式是视觉层的总覆盖，不修改用户原有的雾白度、光感、阴影和
+ * 播放栏设置。关闭后可原样恢复，适合低功耗设备或滚动明显掉帧的环境。
+ */
+html.ql-theme-active[data-ql-perf='on'] {
+  --ql-shadow: 0 0 0 0 transparent;
+  --ql-shadow-tight: 0 0 0 0 transparent;
+  --ql-elevation-1: 0 0 0 0 transparent;
+  --ql-elevation-2: 0 0 0 0 transparent;
+  --ql-elevation-3: 0 0 0 0 transparent;
+  --ql-sheen: 0 0 0 0 transparent;
+}
+
+/* 装饰层与呼吸动画完全退出合成。 */
+html.ql-theme-active[data-ql-perf='on'] :is(.ql-atmosphere, .ql-halo, .ql-wash, .ql-sheen) {
+  display: none !important;
+  animation: none !important;
+  will-change: auto !important;
+}
+
+/* 大范围毛玻璃是本主题最重的一项合成开销，性能模式下全量停用。 */
+html.ql-theme-active[data-ql-perf='on'] *,
+html.ql-theme-active[data-ql-perf='on'] *::before,
+html.ql-theme-active[data-ql-perf='on'] *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* 无模糊后略微提高侧栏底色，避免滚动内容穿透影响文字。 */
+html.ql-theme-active[data-ql-perf='on'] .sidebar {
+  background: rgba(249, 253, 252, 0.72) !important;
+}
+
+html.ql-theme-active.dark[data-ql-perf='on'] .sidebar {
+  background: rgba(10, 29, 35, 0.76) !important;
+}
+
+/* 移除大卡片、浮层和播放栏的外层柔光阴影。 */
+html.ql-theme-active[data-ql-perf='on'] :is(
+    .home-feature-card,
+    .style-recommend-panel,
+    .card-container,
+    .plugin-card,
+    .ranking-card,
+    .mv-source-card,
+    .detail-section,
+    .comment-composer,
+    .settings-card,
+    .plugin-settings-section,
+    .login-panel-card,
+    .profile-archive-card,
+    .cloud-info-card,
+    .theme-select-card,
+    .user-info-card,
+    .sliver-header-shell .cover-container,
+    .sliver-header-root .cover-container,
+    .drawer-panel,
+    .dialog-content,
+    .echo-popover-content,
+    .song-context-menu,
+    .theme-adjustments-drawer,
+    .titlebar-more-menu,
+    .tb-search-panel,
+    .tb-suggestions,
+    .search-suggestions-panel,
+    .sidebar-create-menu,
+    .toast-card,
+    .player-bar-container
+  ) {
+  box-shadow: none !important;
+}
+
+/* 首页卡片右上角的独立模糊装饰也不再绘制。 */
+html.ql-theme-active[data-ql-perf='on'] .home-feature-card::after {
+  display: none !important;
+  filter: none !important;
+}
+
+html.ql-theme-active[data-ql-perf='on'] .home-feature-card {
+  transform: none !important;
+  transition: none !important;
 }
