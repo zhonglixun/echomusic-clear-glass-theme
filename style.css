@@ -29,9 +29,9 @@ html.ql-theme-active {
   --ql-player-glass-bg:
     linear-gradient(
       180deg,
-      rgba(250, 253, 252, 0.24) 0%,
-      rgba(250, 253, 252, 0.44) 52%,
-      rgba(250, 253, 252, 0.58) 100%
+      rgba(255, 255, 255, 0.58) 0%,
+      rgba(255, 255, 255, 0.68) 52%,
+      rgba(255, 255, 255, 0.76) 100%
     );
   --ql-player-solid-bg:
     linear-gradient(
@@ -62,23 +62,26 @@ html.ql-theme-active {
   --ql-line: color-mix(in srgb, var(--ql-accent) 20%, transparent);
   --ql-line-strong: color-mix(in srgb, var(--ql-accent) 32%, transparent);
   --ql-hairline: color-mix(in srgb, var(--ql-accent) 12%, transparent);
-  --ql-card-edge: color-mix(in srgb, var(--ql-accent) 10%, rgba(53, 88, 96, 0.12));
+  --ql-card-edge: color-mix(in srgb, var(--ql-text) 3%, transparent);
+  --ql-card-edge-hover: color-mix(in srgb, var(--ql-text) 6%, transparent);
+  --ql-card-fill: rgba(255, 255, 255, 0.965);
+  --ql-card-fill-hover: rgba(255, 255, 255, 0.985);
 
   --ql-surface-alpha: 0.58;
   --ql-surface-soft: 0.4;
   --ql-surface-strong: 0.76;
   --ql-glow-alpha: 0.62;
-  --ql-shadow: 0 12px 36px rgba(54, 119, 128, 0.07);
-  --ql-shadow-tight: 0 5px 16px rgba(54, 119, 128, 0.055);
+  --ql-shadow: 0 12px 32px rgba(20, 41, 46, 0.065);
+  --ql-shadow-tight: 0 5px 16px rgba(20, 41, 46, 0.05);
   --ql-elevation-1:
-    0 1px 2px color-mix(in srgb, var(--ql-accent) 3%, rgba(33, 67, 76, 0.09)),
-    0 6px 15px color-mix(in srgb, var(--ql-accent) 2%, rgba(33, 67, 76, 0.055));
+    0 1px 2px rgba(20, 41, 46, 0.055),
+    0 8px 20px rgba(20, 41, 46, 0.05);
   --ql-elevation-2:
-    0 1px 2px color-mix(in srgb, var(--ql-accent) 4%, rgba(33, 67, 76, 0.11)),
-    0 12px 26px color-mix(in srgb, var(--ql-accent) 2%, rgba(33, 67, 76, 0.07));
+    0 1px 2px rgba(18, 38, 44, 0.07),
+    0 12px 28px rgba(18, 38, 44, 0.075);
   --ql-elevation-3:
-    0 2px 6px color-mix(in srgb, var(--ql-accent) 3%, rgba(27, 57, 65, 0.11)),
-    0 22px 48px color-mix(in srgb, var(--ql-accent) 2%, rgba(27, 57, 65, 0.09));
+    0 2px 6px rgba(13, 30, 36, 0.09),
+    0 24px 56px rgba(13, 30, 36, 0.12);
 
   --radius-control: 10px;
   --radius-item: 11px;
@@ -141,9 +144,8 @@ html.ql-theme-active.dark {
   --ql-player-glass-bg:
     linear-gradient(
       180deg,
-      rgba(18, 40, 47, 0.38) 0%,
-      rgba(18, 40, 47, 0.56) 52%,
-      rgba(18, 40, 47, 0.68) 100%
+      color-mix(in srgb, var(--ql-accent) 11%, rgba(24, 33, 40, 0.92)) 0%,
+      color-mix(in srgb, var(--ql-accent) 5%, rgba(19, 28, 35, 0.96)) 100%
     );
   --ql-player-solid-bg:
     linear-gradient(
@@ -168,21 +170,24 @@ html.ql-theme-active.dark {
   --ql-line: color-mix(in srgb, var(--ql-accent) 20%, transparent);
   --ql-line-strong: color-mix(in srgb, var(--ql-accent) 34%, transparent);
   --ql-hairline: color-mix(in srgb, var(--ql-accent) 12%, transparent);
-  --ql-card-edge: color-mix(in srgb, var(--ql-accent) 14%, rgba(255, 255, 255, 0.06));
+  --ql-card-edge: color-mix(in srgb, var(--ql-text) 7%, transparent);
+  --ql-card-edge-hover: color-mix(in srgb, var(--ql-text) 11%, transparent);
+  --ql-card-fill: rgba(22, 43, 50, 0.965);
+  --ql-card-fill-hover: rgba(25, 48, 56, 0.985);
   --ql-surface-alpha: 0.12;
   --ql-surface-soft: 0.08;
   --ql-surface-strong: 0.18;
-  --ql-shadow: 0 14px 42px rgba(0, 8, 13, 0.22);
-  --ql-shadow-tight: 0 6px 18px rgba(0, 8, 13, 0.16);
+  --ql-shadow: 0 14px 36px rgba(0, 8, 12, 0.2);
+  --ql-shadow-tight: 0 6px 18px rgba(0, 8, 12, 0.15);
   --ql-elevation-1:
-    0 1px 2px rgba(0, 8, 13, 0.24),
-    0 6px 16px rgba(0, 8, 13, 0.13);
+    0 1px 2px rgba(0, 8, 12, 0.25),
+    0 8px 22px rgba(0, 8, 12, 0.14);
   --ql-elevation-2:
-    0 1px 3px rgba(0, 8, 13, 0.28),
-    0 12px 26px rgba(0, 8, 13, 0.17);
+    0 1px 3px rgba(0, 8, 12, 0.3),
+    0 12px 30px rgba(0, 8, 12, 0.2);
   --ql-elevation-3:
-    0 2px 7px rgba(0, 8, 13, 0.3),
-    0 22px 48px rgba(0, 8, 13, 0.22);
+    0 2px 7px rgba(0, 8, 12, 0.34),
+    0 24px 56px rgba(0, 8, 12, 0.28);
   --scrollbar-thumb-bg: rgba(190, 234, 233, 0.16);
   --scrollbar-thumb-bg-hover: rgba(190, 234, 233, 0.27);
   --scrollbar-thumb-bg-active: rgba(190, 234, 233, 0.36);
@@ -1159,9 +1164,9 @@ html.ql-theme-active .tb-suggest-item.is-active {
 /* ── 播放条 ───────────────────────────────────────────────────────────── */
 
 html.ql-theme-active .player-bar-container {
-  border: 1px solid rgba(255, 255, 255, 0.64) !important;
-  border-radius: 20px !important;
-  overflow: hidden;
+  border: 0 !important;
+  border-radius: inherit !important;
+  overflow: visible !important;
 }
 
 html.ql-theme-active .player-bar {
@@ -2476,21 +2481,19 @@ html.ql-theme-active .song-list-row.is-active :is(.song-artist, .song-album, .so
   color: color-mix(in srgb, var(--ql-accent-strong) 55%, var(--ql-muted)) !important;
 }
 
-/* 云母质感：低反差、无镜面高光，以柔和雾面和轻微透光区分层级。 */
+/* 播控栏只保留自身一层奶白材质，不叠加外框、阴影或第二层背景。 */
 html.ql-theme-active .player-bar-container {
-  border-color: var(--ql-mica-border) !important;
   background: var(--ql-player-glass-bg) !important;
-  box-shadow: 0 10px 28px color-mix(in srgb, var(--ql-accent) 7%, transparent) !important;
-  -webkit-backdrop-filter: var(--ql-blur-md);
-  backdrop-filter: var(--ql-blur-md);
+  box-shadow: none !important;
+  -webkit-backdrop-filter: var(--ql-blur-sm);
+  backdrop-filter: var(--ql-blur-sm);
 }
 
 html.ql-theme-active.dark .player-bar-container {
-  border-color: var(--ql-mica-border) !important;
   background: var(--ql-player-glass-bg) !important;
-  box-shadow: 0 10px 28px rgba(0, 8, 13, 0.16) !important;
-  -webkit-backdrop-filter: var(--ql-blur-md);
-  backdrop-filter: var(--ql-blur-md);
+  box-shadow: none !important;
+  -webkit-backdrop-filter: var(--ql-blur-sm);
+  backdrop-filter: var(--ql-blur-sm);
 }
 
 html.ql-theme-active[data-ql-player='solid'] .player-bar-container {
@@ -2587,6 +2590,212 @@ html.ql-theme-active .drawer-panel:is(
   }
 }
 
+/* ── V3 卡片材质 ────────────────────────────────────────────────────────── */
+
+/*
+ * 背景继续保留主题色场；内容层分为四种稳定材质：
+ * 1. 内容卡：近实色哑光面，负责承载内容；
+ * 2. 功能卡：实色面 + 内部局部柔光，允许比普通卡多一层氛围；
+ * 3. 控制面：轻透膜，负责搜索、标签和可点击小控件；
+ * 4. 浮层：继续使用玻璃与更高一级的阴影。
+ *
+ * 它们共享同一套中性受光方向、圆角和阴影色，而不是共享同一个外观。
+ */
+
+/* 内容卡：安静、平整、接近纯白，只负责把内容从背景上托起。 */
+html.ql-theme-active :is(
+    .style-recommend-panel,
+    .card-container,
+    .ranking-card,
+    .mv-source-card,
+    .detail-section,
+    .comment-composer,
+    .settings-card,
+    .plugin-settings-section,
+    .login-panel-card,
+    .profile-archive-card,
+    .cloud-info-card
+  ) {
+  border: 1px solid transparent !important;
+  border-radius: 18px !important;
+  background: var(--ql-card-fill) !important;
+  background-image: none !important;
+  box-shadow: var(--ql-elevation-1) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease !important;
+}
+
+html.ql-theme-active .style-recommend-panel {
+  border-radius: 20px !important;
+}
+
+/* 可点击的封面卡只在悬停时改变纸面明度，不改变受光方向。 */
+html.ql-theme-active :is(.card-container, .ranking-card, .mv-source-card):hover {
+  border-color: var(--ql-card-edge) !important;
+  background: var(--ql-card-fill-hover) !important;
+  box-shadow: var(--ql-elevation-2) !important;
+  transform: none !important;
+}
+
+/* 首页功能卡：保留卡内柔光，它比普通内容卡多一层氛围。 */
+html.ql-theme-active .home-feature-card {
+  border: 1px solid transparent !important;
+  border-radius: 20px !important;
+  background-color: var(--ql-card-fill) !important;
+  background-image:
+    radial-gradient(115% 135% at 0% 0%, var(--ql-card-wash-a), transparent 56%),
+    radial-gradient(105% 125% at 100% 100%, var(--ql-card-wash-b), transparent 60%) !important;
+  box-shadow: var(--ql-elevation-1) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease !important;
+}
+
+html.ql-theme-active .home-feature-card:hover {
+  border-color: var(--ql-card-edge-hover) !important;
+  background-color: var(--ql-card-fill-hover) !important;
+  background-image:
+    radial-gradient(115% 135% at 0% 0%, var(--ql-card-wash-a), transparent 56%),
+    radial-gradient(105% 125% at 100% 100%, var(--ql-card-wash-b), transparent 60%) !important;
+  box-shadow: var(--ql-elevation-2) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* 插件卡是内容卡里更“独立”的一档，拥有更高的抬升，但仍不使用彩色阴影。 */
+html.ql-theme-active .plugin-card {
+  border: 1px solid transparent !important;
+  border-radius: 18px !important;
+  background: var(--ql-card-fill) !important;
+  background-image: none !important;
+  box-shadow: var(--ql-elevation-2) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html.ql-theme-active .plugin-card:hover {
+  border-color: var(--ql-card-edge) !important;
+  background-color: var(--ql-card-fill-hover) !important;
+  box-shadow: var(--ql-elevation-2) !important;
+  transform: none !important;
+}
+
+/* 账号卡是侧栏里的独立实体，体量更小，阴影与圆角也收一档。 */
+html.ql-theme-active .user-info-card {
+  border: 1px solid transparent !important;
+  border-radius: 15px !important;
+  background: var(--ql-card-fill) !important;
+  background-image: none !important;
+  box-shadow: var(--ql-elevation-1) !important;
+}
+
+html.ql-theme-active .user-info-card:hover {
+  border-color: var(--ql-card-edge) !important;
+  background-color: var(--ql-card-fill-hover) !important;
+  box-shadow: var(--ql-elevation-1) !important;
+  transform: none !important;
+}
+
+/* 主题选择卡属于设置内容，不需要和首页大卡抢层次。 */
+html.ql-theme-active .theme-select-card {
+  border: 1px solid transparent !important;
+  border-radius: 16px !important;
+  background: var(--ql-card-fill) !important;
+  background-image: none !important;
+  box-shadow: var(--ql-elevation-1) !important;
+}
+
+html.ql-theme-active .theme-select-card:hover {
+  border-color: var(--ql-card-edge) !important;
+  background: var(--ql-card-fill-hover) !important;
+  box-shadow: var(--ql-elevation-1) !important;
+  transform: none !important;
+}
+
+html.ql-theme-active .theme-select-card[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--ql-accent) 40%, transparent) !important;
+  background: color-mix(in srgb, var(--ql-accent) 3%, var(--ql-card-fill)) !important;
+  box-shadow: var(--ql-elevation-1) !important;
+}
+
+/* 深色沿用同一层级，只把纸面换成中性炭青，不额外叠一层彩色渐变。 */
+html.ql-theme-active.dark :is(
+    .style-recommend-panel,
+    .card-container,
+    .plugin-card,
+    .home-feature-card,
+    .ranking-card,
+    .mv-source-card,
+    .detail-section,
+    .comment-composer,
+    .settings-card,
+    .plugin-settings-section,
+    .login-panel-card,
+    .profile-archive-card,
+    .cloud-info-card,
+    .theme-select-card,
+    .user-info-card
+  ) {
+  border-color: var(--ql-card-edge) !important;
+  background: var(--ql-card-fill) !important;
+  background-image: none !important;
+}
+
+html.ql-theme-active.dark .home-feature-card {
+  background-image:
+    radial-gradient(115% 135% at 0% 0%, var(--ql-card-wash-a), transparent 56%),
+    radial-gradient(105% 125% at 100% 100%, var(--ql-card-wash-b), transparent 60%) !important;
+}
+
+html.ql-theme-active.dark .home-feature-card:hover {
+  border-color: var(--ql-card-edge-hover) !important;
+  background-color: var(--ql-card-fill-hover) !important;
+  background-image:
+    radial-gradient(115% 135% at 0% 0%, var(--ql-card-wash-a), transparent 56%),
+    radial-gradient(105% 125% at 100% 100%, var(--ql-card-wash-b), transparent 60%) !important;
+  box-shadow: var(--ql-elevation-2) !important;
+  transform: translateY(-1px) !important;
+}
+
+html.ql-theme-active.dark :is(
+    .style-recommend-panel,
+    .card-container,
+    .ranking-card,
+    .mv-source-card,
+    .detail-section,
+    .comment-composer,
+    .settings-card,
+    .plugin-settings-section,
+    .login-panel-card,
+    .profile-archive-card,
+    .cloud-info-card,
+    .theme-select-card,
+    .user-info-card
+  ) {
+  box-shadow: var(--ql-elevation-1) !important;
+}
+
+html.ql-theme-active.dark .plugin-card {
+  box-shadow: var(--ql-elevation-2) !important;
+}
+
+html.ql-theme-active.dark .home-feature-card {
+  box-shadow: var(--ql-elevation-1) !important;
+}
+
+html.ql-theme-active .plugin-header {
+  border-bottom-color: var(--ql-hairline) !important;
+  background: transparent !important;
+}
+
 /* ── 选择性卡片立体阴影 ─────────────────────────────────────────────────── */
 
 /*
@@ -2605,18 +2814,16 @@ html.ql-theme-active :is(
     .plugin-settings-section,
     .login-panel-card,
     .profile-archive-card,
-    .cloud-info-card
+    .cloud-info-card,
+    .theme-select-card,
+    .user-info-card
   ) {
   box-shadow: var(--ql-elevation-1) !important;
   border-color: var(--ql-card-edge) !important;
 }
 
 html.ql-theme-active :is(
-    .home-feature-card,
     .plugin-card,
-    .theme-select-card,
-    .user-info-card,
-    .player-bar-container,
     .sliver-header-shell .cover-container,
     .sliver-header-root .cover-container
   ) {
@@ -2627,7 +2834,6 @@ html.ql-theme-active :is(
     .home-feature-card,
     .plugin-card,
     .user-info-card,
-    .player-bar-container,
     .sliver-header-shell .cover-container,
     .sliver-header-root .cover-container
   ) {

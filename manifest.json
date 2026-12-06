@@ -1,8 +1,8 @@
 {
   "id": "clear-glass-theme",
-  "name": "晴岚 · 清透主题",
-  "version": "1.7.0",
-  "description": "在「主题中心 → 主题」选择薄荷/晴空；「外观调整」可调卡片立体阴影、性能模式、播放栏透光、透明度与分区图标点缀。",
+  "name": "晴岚 · 双色清透主题",
+  "version": "1.8.0",
+  "description": "薄荷绿 / 晴空蓝 × 浅色 / 深色，四套清透主题。主题中心一键切换；外观调整可微调阴影、透明度、播放栏与图标点缀。",
   "author": "zhonglixun",
   "icon": "icon.svg",
   "main": "index.js",
