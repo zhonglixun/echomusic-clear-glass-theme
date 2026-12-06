@@ -9,6 +9,7 @@ const source = JSON.parse(
   await readFile(new URL("../echo-plugins.json", import.meta.url), "utf8"),
 );
 const css = await readFile(new URL("../style.css", import.meta.url), "utf8");
+const script = await readFile(new URL("../index.js", import.meta.url), "utf8");
 
 const mockVue = {
   defineComponent: (value) => value,
@@ -108,5 +109,10 @@ test("critical CSS contracts remain active", () => {
   assert.match(css, /--ql-elevation-2:/);
   assert.match(css, /\.feature-icon\.gradient-primary/);
   assert.match(css, /data-ql-shadow='off'/);
+  assert.match(css, /--ql-blur-sm:/);
+  assert.doesNotMatch(css, /data-ql-perf='on'\]\s*\*/);
+  assert.doesNotMatch(css, /@keyframes ql-drift/);
+  assert.match(script, /semanticObserver\.observe\(sidebar/);
+  assert.doesNotMatch(script, /addEventListener\('scroll'/);
 });
 

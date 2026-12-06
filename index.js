@@ -11,6 +11,184 @@ const RANKING_SHORTCUT_ICON = `
   </g>
 `;
 
+const UPDATE_NOTES = {
+  '1.7.0': {
+    title: '晴岚 · 1.7.0',
+    summary: '性能架构重构完成，界面继续保持原有清透层次。',
+    repo: 'https://github.com/zhonglixun/echomusic-clear-glass-theme',
+    items: [
+      '卡片毛玻璃改为轻量云母材质，滚动明显更轻。',
+      '背景保留柔和色场，但移除了持续动画与全屏装饰层。',
+      '性能模式、卡片立体阴影和分区图标点缀继续保留。',
+      '常用功能对齐侧栏状态，排行榜与每日推荐图标继续优化。',
+    ],
+  },
+};
+
+const UPDATE_NOTICE_CSS = `
+  .qle-update-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483000;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: color-mix(in srgb, var(--ql-text, #17363d) 13%, transparent);
+  }
+
+  .qle-update-dialog {
+    position: relative;
+    width: min(430px, calc(100vw - 40px));
+    box-sizing: border-box;
+    padding: 24px 24px 20px;
+    border: 1px solid var(--ql-card-edge, rgba(63, 99, 108, 0.18));
+    border-radius: 20px;
+    background: var(--ql-update-surface, #fbfdfc);
+    color: var(--ql-text, #17363d);
+    box-shadow: var(--ql-elevation-3, 0 22px 48px rgba(25, 58, 66, 0.18));
+    font-family: inherit;
+  }
+
+  .qle-update-kicker {
+    margin-bottom: 6px;
+    color: var(--ql-accent-strong, #2d60a8);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .qle-update-title {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .qle-update-summary {
+    margin: 8px 0 16px;
+    color: var(--ql-muted, #587177);
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .qle-update-list {
+    display: grid;
+    gap: 9px;
+    margin: 0 0 20px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .qle-update-item {
+    position: relative;
+    padding-left: 16px;
+    color: var(--ql-text, #17363d);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .qle-update-item::before {
+    position: absolute;
+    top: 0.62em;
+    left: 0;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--ql-accent, #4c87d8);
+    content: '';
+  }
+
+  .qle-update-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .qle-update-feedback {
+    min-width: 0;
+    margin: 0;
+    color: var(--ql-muted, #587177);
+    font-size: 11px;
+    line-height: 1.55;
+  }
+
+  .qle-update-actions {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 8px;
+  }
+
+  .qle-update-repo {
+    display: inline-flex;
+    min-width: 76px;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px;
+    border: 1px solid var(--ql-card-edge, rgba(63, 99, 108, 0.18));
+    border-radius: 999px;
+    color: var(--ql-text, #17363d);
+    background: transparent;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition:
+      color 150ms ease,
+      background-color 150ms ease,
+      border-color 150ms ease;
+  }
+
+  .qle-update-repo:hover {
+    border-color: var(--ql-selected-line, rgba(76, 135, 216, 0.34));
+    background: color-mix(in srgb, var(--ql-accent, #4c87d8) 8%, transparent);
+  }
+
+  .qle-update-confirm {
+    min-width: 92px;
+    padding: 9px 18px;
+    border: 0;
+    border-radius: 999px;
+    color: var(--ql-on-primary, #ffffff);
+    background: var(--ql-accent, #4c87d8);
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background-color 150ms ease;
+  }
+
+  .qle-update-confirm:hover {
+    background: var(--ql-accent-strong, #2d60a8);
+  }
+
+  .qle-update-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: grid;
+    width: 28px;
+    height: 28px;
+    place-items: center;
+    border: 0;
+    border-radius: 8px;
+    color: var(--ql-muted, #587177);
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+    font-size: 17px;
+  }
+
+  .qle-update-close:hover {
+    color: var(--ql-text, #17363d);
+    background: color-mix(in srgb, var(--ql-accent, #4c87d8) 9%, transparent);
+  }
+`;
+
+let updateNoticeTimer = 0;
+let updateNoticeDispose = null;
+let updateNoticeCssDispose = null;
+
 const DEFAULT_SETTINGS = {
   surface: 58,
   glow: 62,
@@ -286,7 +464,7 @@ function createSettingsComponent(ctx, preset) {
         h('div', { ref: rootRef, style: 'display:grid;gap:16px;padding:4px 0 8px' }, [
           switchRow(
             '性能模式',
-            '一键关闭背景呼吸、装饰光团、大范围毛玻璃、卡片阴影和播放栏透光；默认关闭。',
+            '一键关闭残留毛玻璃、装饰光层、卡片阴影和播放栏透光；默认关闭。',
             'performanceMode',
           ),
           settingRow('面板雾白度', '提高后卡片更实，降低后更通透。', slider('surface', 32, 82)),
@@ -368,8 +546,8 @@ function createBackdrop(ctx, preset) {
       const root = document.documentElement;
       const owner = {};
       let semanticObserver = null;
+      let sidebarMountObserver = null;
       let semanticFrame = 0;
-      let scrollPauseTimer = 0;
 
       const markSemanticIcons = () => {
         semanticFrame = 0;
@@ -403,36 +581,34 @@ function createBackdrop(ctx, preset) {
         semanticFrame = requestAnimationFrame(markSemanticIcons);
       };
 
-      const mutationAffectsSidebar = (record) => {
-        const target =
-          record.target instanceof Element ? record.target : record.target.parentElement;
-        if (target?.closest?.('#main-sidebar')) return true;
-
-        for (const node of record.addedNodes) {
-          if (!(node instanceof Element)) continue;
-          if (node.id === 'main-sidebar' || node.querySelector?.('#main-sidebar')) return true;
-        }
-        return false;
-      };
-
       const setRootStyle = (name, value) => {
         const next = String(value);
         if (root.style.getPropertyValue(name) !== next) root.style.setProperty(name, next);
       };
 
-      const syncVisibilityPause = () => {
-        root.classList.toggle('ql-theme-suspended', document.visibilityState === 'hidden');
+      const observeSidebar = () => {
+        const sidebar = document.getElementById('main-sidebar');
+        if (!sidebar) return false;
+        semanticObserver?.disconnect();
+        semanticObserver = new MutationObserver(scheduleSemanticScan);
+        semanticObserver.observe(sidebar, {
+          childList: true,
+          subtree: true,
+          characterData: true,
+        });
+        scheduleSemanticScan();
+        return true;
       };
 
-      const handleScrollPause = (event) => {
-        const target = event.target;
-        if (!(target instanceof Element) || !target.closest?.('.main-content')) return;
-        root.classList.add('ql-theme-scrolling');
-        if (scrollPauseTimer) clearTimeout(scrollPauseTimer);
-        scrollPauseTimer = window.setTimeout(() => {
-          scrollPauseTimer = 0;
-          root.classList.remove('ql-theme-scrolling');
-        }, 150);
+      const ensureSidebarObserver = () => {
+        if (observeSidebar()) return;
+        sidebarMountObserver?.disconnect();
+        sidebarMountObserver = new MutationObserver(() => {
+          if (!observeSidebar()) return;
+          sidebarMountObserver?.disconnect();
+          sidebarMountObserver = null;
+        });
+        sidebarMountObserver.observe(document.body, { childList: true, subtree: true });
       };
 
       const apply = () => {
@@ -463,16 +639,14 @@ function createBackdrop(ctx, preset) {
       };
 
       const clear = () => {
-        document.removeEventListener('visibilitychange', syncVisibilityPause);
-        document.removeEventListener('scroll', handleScrollPause, true);
-        if (scrollPauseTimer) clearTimeout(scrollPauseTimer);
-        scrollPauseTimer = 0;
-        if (activeOwner !== owner) return;
-        activeOwner = null;
         semanticObserver?.disconnect();
         semanticObserver = null;
+        sidebarMountObserver?.disconnect();
+        sidebarMountObserver = null;
         if (semanticFrame) cancelAnimationFrame(semanticFrame);
         semanticFrame = 0;
+        if (activeOwner !== owner) return;
+        activeOwner = null;
         document.querySelectorAll('#main-sidebar [data-ql-semantic]').forEach((item) => {
           delete item.dataset.qlSemantic;
         });
@@ -492,8 +666,6 @@ function createBackdrop(ctx, preset) {
         delete root.dataset.qlIconTitlebar;
         delete root.dataset.qlIconPlayer;
         delete root.dataset.qlIconContent;
-        root.classList.remove('ql-theme-suspended');
-        root.classList.remove('ql-theme-scrolling');
         [
           '--ql-accent',
           '--ql-accent-strong',
@@ -510,13 +682,7 @@ function createBackdrop(ctx, preset) {
       onMounted(() => {
         apply();
         markSemanticIcons();
-        syncVisibilityPause();
-        document.addEventListener('visibilitychange', syncVisibilityPause);
-        document.addEventListener('scroll', handleScrollPause, { capture: true, passive: true });
-        semanticObserver = new MutationObserver((records) => {
-          if (records.some(mutationAffectsSidebar)) scheduleSemanticScan();
-        });
-        semanticObserver.observe(document.body, { childList: true, subtree: true });
+        ensureSidebarObserver();
       });
       watch(
         () =>
@@ -547,15 +713,167 @@ function createBackdrop(ctx, preset) {
           },
           [
             h('i', { class: 'ql-halo ql-halo-a' }),
-            h('i', { class: 'ql-halo ql-halo-b' }),
-            h('i', { class: 'ql-halo ql-halo-c' }),
             h('i', { class: 'ql-wash ql-wash-a' }),
-            h('i', { class: 'ql-wash ql-wash-b' }),
-            h('i', { class: 'ql-sheen' }),
           ],
         );
     },
   });
+}
+
+function compareVersions(left, right) {
+  const a = String(left).split('.').map((part) => Number.parseInt(part, 10) || 0);
+  const b = String(right).split('.').map((part) => Number.parseInt(part, 10) || 0);
+  const length = Math.max(a.length, b.length);
+  for (let index = 0; index < length; index += 1) {
+    const delta = (a[index] || 0) - (b[index] || 0);
+    if (delta !== 0) return delta > 0 ? 1 : -1;
+  }
+  return 0;
+}
+
+function createUpdateNotice(ctx, note) {
+  const { defineComponent, h, onBeforeUnmount, onMounted, ref } = ctx.vue;
+
+  return defineComponent({
+    name: 'QinglanUpdateNotice',
+    setup() {
+      const open = ref(true);
+
+      const close = () => {
+        open.value = false;
+        updateNoticeDispose?.();
+        updateNoticeDispose = null;
+        updateNoticeCssDispose?.();
+        updateNoticeCssDispose = null;
+      };
+
+      const handleKeydown = (event) => {
+        if (event.key === 'Escape') close();
+      };
+
+      onMounted(() => document.addEventListener('keydown', handleKeydown));
+      onBeforeUnmount(() => document.removeEventListener('keydown', handleKeydown));
+
+      return () => {
+        if (!open.value) return null;
+        return h(
+          'div',
+          {
+            class: 'qle-update-overlay',
+            onClick: (event) => {
+              if (event.target === event.currentTarget) close();
+            },
+          },
+          [
+            h(
+              'section',
+              {
+                class: 'qle-update-dialog',
+                role: 'dialog',
+                'aria-modal': 'true',
+                'aria-labelledby': 'qle-update-title',
+                onClick: (event) => event.stopPropagation(),
+              },
+              [
+                h(
+                  'button',
+                  {
+                    type: 'button',
+                    class: 'qle-update-close',
+                    'aria-label': '关闭更新说明',
+                    onClick: close,
+                  },
+                  '×',
+                ),
+                h('div', { class: 'qle-update-kicker' }, 'UPDATE NOTES'),
+                h('h2', { id: 'qle-update-title', class: 'qle-update-title' }, note.title),
+                h('p', { class: 'qle-update-summary' }, note.summary),
+                h(
+                  'ul',
+                  { class: 'qle-update-list' },
+                  note.items.map((item) => h('li', { class: 'qle-update-item' }, item)),
+                ),
+                h(
+                  'div',
+                  { class: 'qle-update-footer' },
+                  [
+                    h(
+                      'p',
+                      { class: 'qle-update-feedback' },
+                      '遇到问题或有建议，欢迎到仓库反馈。',
+                    ),
+                    h(
+                      'div',
+                      { class: 'qle-update-actions' },
+                      [
+                        h(
+                          'a',
+                          {
+                            class: 'qle-update-repo',
+                            href: note.repo,
+                            target: '_blank',
+                            rel: 'noopener noreferrer',
+                          },
+                          '仓库',
+                        ),
+                        h(
+                          'button',
+                          {
+                            type: 'button',
+                            class: 'qle-update-confirm',
+                            autofocus: '',
+                            onClick: close,
+                          },
+                          '知道了',
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ],
+        );
+      };
+    },
+  });
+}
+
+async function showUpdateNotice(ctx, note) {
+  const version = String(ctx.manifest?.version || '').trim();
+  if (!version || !ctx.vue || !ctx.ui?.teleport || !ctx.css?.inject) return;
+
+  const previous = await ctx.storage.get('lastSeenVersion');
+  if (previous === version) return;
+  if (previous && compareVersions(version, String(previous)) <= 0) {
+    await ctx.storage.set('lastSeenVersion', version);
+    return;
+  }
+
+  updateNoticeCssDispose?.();
+  updateNoticeDispose?.();
+  updateNoticeCssDispose = ctx.css.inject(UPDATE_NOTICE_CSS, {
+    id: 'clear-glass-theme-update-notice',
+  });
+  updateNoticeDispose = ctx.ui.teleport(createUpdateNotice(ctx, note), {
+    id: 'clear-glass-theme-update-notice-root',
+  });
+  await ctx.storage.set('lastSeenVersion', version);
+}
+
+function scheduleUpdateNotice(ctx) {
+  if (!ctx.storage?.get || !ctx.storage?.set || !ctx.ui?.teleport || !ctx.css?.inject) return;
+  const version = String(ctx.manifest?.version || '').trim();
+  const note = UPDATE_NOTES[version];
+  if (!note) return;
+
+  if (updateNoticeTimer) window.clearTimeout(updateNoticeTimer);
+  updateNoticeTimer = window.setTimeout(() => {
+    updateNoticeTimer = 0;
+    showUpdateNotice(ctx, note).catch((error) => {
+      console.warn(`[${PLUGIN_ID}] 更新说明展示失败`, error);
+    });
+  }, 900);
 }
 
 export function activate(ctx) {
@@ -580,6 +898,14 @@ export function activate(ctx) {
   console.info(
     `[${PLUGIN_ID}] 已注册两款主题，请在「主题中心」中选择：${PRESETS.map((item) => item.title).join(' / ')}`,
   );
+  scheduleUpdateNotice(ctx);
 }
 
-export function deactivate() {}
+export function deactivate() {
+  if (updateNoticeTimer) window.clearTimeout(updateNoticeTimer);
+  updateNoticeTimer = 0;
+  updateNoticeDispose?.();
+  updateNoticeDispose = null;
+  updateNoticeCssDispose?.();
+  updateNoticeCssDispose = null;
+}
