@@ -11,7 +11,31 @@ const RANKING_SHORTCUT_ICON = `
   </g>
 `;
 
+const SHORTCUT_ICON_KEY_BY_LABEL = {
+  '为您推荐': 'home',
+  '探索发现': 'explore',
+  '免费听': 'free-listen',
+  '刷歌': 'discover-flow',
+  '私人 FM': 'personal-fm',
+  '每日推荐': 'recommend',
+  '排行榜': 'ranking',
+  '已购音乐': 'purchased',
+  '一起听': 'listen-together',
+};
+
 const UPDATE_NOTES = {
+  '1.8.1': {
+    title: '晴岚 · 1.8.1',
+    summary: '晴空深色与入口图标完成统一，背景恢复更干净的轻盈呼吸。',
+    repo: 'https://github.com/zhonglixun/echomusic-clear-glass-theme',
+    items: [
+      '晴空深色改用独立蓝灰中性色：背景、侧栏、卡片、浮层与播控栏不再残留薄荷青。',
+      '首页排行榜卡将 TOP 文本替换为与侧栏一致的奖杯图标，同一功能保持统一识别。',
+      '背景收掉重叠云斑和乳白中间层，只以单层合成透明度恢复低开销呼吸。',
+      '补齐更多应用、添加快捷入口、侧栏布局面板与折叠窄轨中的重复图标配色，并同步设置说明。',
+      '排行榜金色提亮，浅色首页 TOP 方块同步调整。',
+    ],
+  },
   '1.8.0': {
     title: '晴岚 · 1.8.0',
     summary: '性能架构重构与材质体系重做合并发布，界面更轻、更清晰。',
@@ -225,6 +249,22 @@ const PRESETS = [
     shell: '#ebf8f1',
     sidebar: '#f3fbf6',
     main: '#f8fcf9',
+    darkShell: '#0d2027',
+    darkSidebar: '#112830',
+    darkMain: '#132d35',
+    darkCard: '#17343c',
+    darkElevated: '#193940',
+    darkPlayer: '#142e36',
+    darkText: '#eefafa',
+    darkSecondary: '#a8c4c8',
+    darkBorder: '#29464d',
+    darkFloatingBackground: '#152f37',
+    darkFloatingCard: '#1a3941',
+    darkFloatingText: '#effafa',
+    darkFloatingSecondary: '#a8c4c8',
+    darkFloatingBorder: '#2c4b52',
+    darkGradient:
+      'linear-gradient(135deg, #0a1c22 0%, #102830 42%, #122b36 72%, #0b1c24 100%)',
     description: '薄荷青背景与浅绿点缀。',
     gradient: layeredBackground(
       'radial-gradient(ellipse 155% 32% at 16% -10%, rgba(85,188,236,0.26) 0%, rgba(255,255,255,0.21) 43%, transparent 82%)',
@@ -251,6 +291,22 @@ const PRESETS = [
     shell: '#ecf3fe',
     sidebar: '#f4f9ff',
     main: '#f8fbff',
+    darkShell: '#0c1726',
+    darkSidebar: '#101c2e',
+    darkMain: '#132238',
+    darkCard: '#18283f',
+    darkElevated: '#1b2d47',
+    darkPlayer: '#16263b',
+    darkText: '#eef5ff',
+    darkSecondary: '#afc1d9',
+    darkBorder: '#2b425e',
+    darkFloatingBackground: '#16263b',
+    darkFloatingCard: '#1a2c45',
+    darkFloatingText: '#eff6ff',
+    darkFloatingSecondary: '#afc1d9',
+    darkFloatingBorder: '#2d4563',
+    darkGradient:
+      'linear-gradient(135deg, #0a1422 0%, #0f1d30 42%, #14243b 72%, #0c1828 100%)',
     description: '天青蓝背景与蓝色点缀。',
     gradient: layeredBackground(
       'radial-gradient(ellipse 155% 32% at 14% -10%, rgba(94,156,234,0.28) 0%, rgba(255,255,255,0.20) 43%, transparent 82%)',
@@ -297,27 +353,24 @@ function buildTheme(preset) {
       dark: {
         accent: preset.darkAccent,
         tokens: {
-          shell: '#0d2027',
-          sidebar: '#112830',
-          main: '#132d35',
-          card: '#17343c',
-          elevated: '#193940',
-          player: '#142e36',
-          text: '#eefafa',
-          secondary: '#a8c4c8',
-          border: '#29464d',
+          shell: preset.darkShell,
+          sidebar: preset.darkSidebar,
+          main: preset.darkMain,
+          card: preset.darkCard,
+          elevated: preset.darkElevated,
+          player: preset.darkPlayer,
+          text: preset.darkText,
+          secondary: preset.darkSecondary,
+          border: preset.darkBorder,
         },
         floating: {
-          background: '#152f37',
-          card: '#1a3941',
-          text: '#effafa',
-          secondary: '#a8c4c8',
-          border: '#2c4b52',
+          background: preset.darkFloatingBackground,
+          card: preset.darkFloatingCard,
+          text: preset.darkFloatingText,
+          secondary: preset.darkFloatingSecondary,
+          border: preset.darkFloatingBorder,
         },
-        background: {
-          gradient:
-            'linear-gradient(135deg, #0a1c22 0%, #102830 42%, #122b36 72%, #0b1c24 100%)',
-        },
+        background: { gradient: preset.darkGradient },
       },
     },
   };
@@ -484,7 +537,7 @@ function createSettingsComponent(ctx, preset) {
           ),
           switchRow(
             '多彩图标点缀（总开关）',
-            '只控制装饰性图标色；红心、星标等语义色始终保留。',
+            '只控制指定区域内导航与入口图标的装饰色；实际收藏红心、星标等状态色始终保留。',
             'colorfulIcons',
           ),
           h(
@@ -497,21 +550,21 @@ function createSettingsComponent(ctx, preset) {
               h('span', { style: 'font-size:10px;font-weight:600;letter-spacing:.08em;opacity:.48' }, '分区控制'),
               switchRow(
                 '侧栏 · 音乐菜单与歌单',
-                '「音乐菜单」中的导航图标，以及歌单标题旁的刷新、添加和排序按钮。',
+                '「音乐菜单」、侧边栏布局面板和折叠窄轨中的对应图标，以及歌单标题旁的刷新、添加和排序按钮。',
                 'iconSidebar',
                 !current().colorfulIcons,
                 true,
               ),
               switchRow(
                 '侧栏 · 常用功能',
-                '「常用功能」列表中的功能图标与「＋」添加入口；自定义入口保留原生色。',
+                '「常用功能」列表与「添加快捷入口」面板中的功能图标及「＋」添加入口；自定义入口保留原生色。',
                 'iconShortcuts',
                 !current().colorfulIcons,
                 true,
               ),
               switchRow(
                 '标题栏 · 顶部工具',
-                '顶部工具栏中的「听歌识曲」与搜索框放大镜。',
+                '顶部工具栏与「更多应用」菜单中的功能图标，以及搜索框放大镜；固定到顶栏后保持同一颜色。',
                 'iconTitlebar',
                 !current().colorfulIcons,
                 true,
@@ -552,31 +605,59 @@ function createBackdrop(ctx, preset) {
       let sidebarMountObserver = null;
       let semanticFrame = 0;
 
+      const replaceRankingGlyph = (icon) => {
+        if (!icon || icon.querySelector('[data-ql-ranking-glyph="true"]')) return;
+        if (!icon.dataset.qlRankingOriginal) {
+          icon.dataset.qlRankingOriginal = icon.innerHTML;
+        }
+        icon.innerHTML = RANKING_SHORTCUT_ICON;
+        icon.dataset.qlRankingIcon = 'true';
+      };
+
       const markSemanticIcons = () => {
         semanticFrame = 0;
         const sidebar = document.getElementById('main-sidebar');
-        if (!sidebar) return;
-        sidebar.querySelectorAll('.sidebar-nav-item').forEach((item) => {
-          const label = item.querySelector('.sidebar-item-label')?.textContent?.trim() || '';
-          let semantic = '';
-          if (label === '我最喜爱') semantic = 'favorite';
-          else if (label === '播放历史') semantic = 'history';
-          else if (label === '私人 FM') semantic = 'radio';
-          else if (label === '音乐云盘') semantic = 'cloud';
-          if (semantic) item.dataset.qlSemantic = semantic;
-          else delete item.dataset.qlSemantic;
+        if (sidebar) {
+          sidebar.querySelectorAll('.sidebar-nav-item').forEach((item) => {
+            const label = item.querySelector('.sidebar-item-label')?.textContent?.trim() || '';
+            let semantic = '';
+            if (label === '我最喜爱') semantic = 'favorite';
+            else if (label === '播放历史') semantic = 'history';
+            else if (label === '私人 FM') semantic = 'radio';
+            else if (label === '音乐云盘') semantic = 'cloud';
+            if (semantic) item.dataset.qlSemantic = semantic;
+            else delete item.dataset.qlSemantic;
+          });
+
+          sidebar.querySelectorAll('.sidebar-rail-item').forEach((item) => {
+            const label =
+              item.getAttribute('aria-label')?.trim() ||
+              item.getAttribute('title')?.trim() ||
+              '';
+            let semantic = '';
+            if (label === '我最喜爱') semantic = 'favorite';
+            else if (label === '播放历史') semantic = 'history';
+            else if (label === '私人 FM') semantic = 'radio';
+            else if (label === '音乐云盘') semantic = 'cloud';
+            if (semantic) item.dataset.qlSemantic = semantic;
+            else delete item.dataset.qlSemantic;
+          });
+
+          sidebar
+            .querySelectorAll('.shortcut-card[data-shortcut-key="ranking"] .shortcut-icon')
+            .forEach(replaceRankingGlyph);
+        }
+
+        document.querySelectorAll('.shortcut-candidates button').forEach((button) => {
+          const label = button.querySelector('span')?.textContent?.trim() || '';
+          const key = SHORTCUT_ICON_KEY_BY_LABEL[label];
+          if (key) button.dataset.qlShortcutKey = key;
+          else delete button.dataset.qlShortcutKey;
         });
 
-        const rankingIcon = sidebar.querySelector(
-          '.shortcut-card[data-shortcut-key="ranking"] .shortcut-icon',
-        );
-        if (rankingIcon && !rankingIcon.querySelector('[data-ql-ranking-glyph="true"]')) {
-          if (!rankingIcon.dataset.qlRankingOriginal) {
-            rankingIcon.dataset.qlRankingOriginal = rankingIcon.innerHTML;
-          }
-          rankingIcon.innerHTML = RANKING_SHORTCUT_ICON;
-          rankingIcon.dataset.qlRankingIcon = 'true';
-        }
+        document
+          .querySelectorAll('.shortcut-candidates button[data-ql-shortcut-key="ranking"] > svg:first-child')
+          .forEach(replaceRankingGlyph);
       };
 
       const scheduleSemanticScan = () => {
@@ -614,6 +695,14 @@ function createBackdrop(ctx, preset) {
         sidebarMountObserver.observe(document.body, { childList: true, subtree: true });
       };
 
+      const handleShortcutDialogClick = (event) => {
+        const target = event.target instanceof Element ? event.target : null;
+        if (!target) return;
+        if (target.closest('button[aria-label="添加快捷入口"], .shortcut-candidates button')) {
+          scheduleSemanticScan();
+        }
+      };
+
       const apply = () => {
         const settings = normalizeSettings(theme.settings.value);
         const accent = String(theme.accentColor?.value || preset.accent);
@@ -646,6 +735,7 @@ function createBackdrop(ctx, preset) {
         semanticObserver = null;
         sidebarMountObserver?.disconnect();
         sidebarMountObserver = null;
+        document.removeEventListener('click', handleShortcutDialogClick, true);
         if (semanticFrame) cancelAnimationFrame(semanticFrame);
         semanticFrame = 0;
         if (activeOwner !== owner) return;
@@ -653,7 +743,10 @@ function createBackdrop(ctx, preset) {
         document.querySelectorAll('#main-sidebar [data-ql-semantic]').forEach((item) => {
           delete item.dataset.qlSemantic;
         });
-        document.querySelectorAll('#main-sidebar [data-ql-ranking-icon="true"]').forEach((icon) => {
+        document.querySelectorAll('.shortcut-candidates [data-ql-shortcut-key]').forEach((item) => {
+          delete item.dataset.qlShortcutKey;
+        });
+        document.querySelectorAll('[data-ql-ranking-icon="true"]').forEach((icon) => {
           if (icon.dataset.qlRankingOriginal) icon.innerHTML = icon.dataset.qlRankingOriginal;
           delete icon.dataset.qlRankingOriginal;
           delete icon.dataset.qlRankingIcon;
@@ -686,6 +779,7 @@ function createBackdrop(ctx, preset) {
         apply();
         markSemanticIcons();
         ensureSidebarObserver();
+        document.addEventListener('click', handleShortcutDialogClick, true);
       });
       watch(
         () =>

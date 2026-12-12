@@ -264,26 +264,57 @@ html.ql-theme-active .theme-background-base {
 }
 
 html.ql-theme-active[data-ql-tint='mint'] .theme-background-base {
-  background-color: #f3fbf7 !important;
+  background-color: #f4fbf8 !important;
   background-image:
-    radial-gradient(ellipse 155% 32% at 16% -10%, rgba(85, 188, 236, 0.26) 0%, rgba(255, 255, 255, 0.21) 43%, transparent 82%),
-    radial-gradient(ellipse 118% 26% at 96% 4%, rgba(143, 180, 232, 0.19) 0%, rgba(255, 255, 255, 0.17) 45%, transparent 84%),
-    radial-gradient(ellipse 146% 34% at 33% 110%, rgba(96, 225, 183, 0.28) 0%, rgba(255, 255, 255, 0.16) 44%, transparent 84%),
-    radial-gradient(ellipse 96% 24% at 102% 92%, rgba(245, 188, 161, 0.11) 0%, rgba(255, 255, 255, 0.12) 42%, transparent 86%),
-    radial-gradient(ellipse 138% 32% at 55% 47%, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.11) 52%, transparent 88%),
-    linear-gradient(177deg, #c6e8f8 0%, #d9f0fb 12%, #edf8fc 30%, #fbfdfd 48%, #f4fcf8 64%, #e6f9ef 82%, #eafbf3 100%) !important;
+    radial-gradient(
+      ellipse 150% 46% at 8% -16%,
+      rgba(85, 188, 236, 0.2) 0%,
+      rgba(85, 188, 236, 0.1) 34%,
+      rgba(85, 188, 236, 0) 76%
+    ),
+    radial-gradient(
+      ellipse 132% 44% at 30% 112%,
+      rgba(96, 225, 183, 0.2) 0%,
+      rgba(96, 225, 183, 0.08) 42%,
+      rgba(96, 225, 183, 0) 82%
+    ),
+    linear-gradient(
+      177deg,
+      #ceeaf8 0%,
+      #e2f2fa 16%,
+      #f1f9fb 34%,
+      #fbfdfd 52%,
+      #f5fcf8 68%,
+      #eaf9f1 86%,
+      #eefbf5 100%
+    ) !important;
 }
 
 html.ql-theme-active[data-ql-tint='sky'] .theme-background-base {
-  background-color: #f3f8ff !important;
+  background-color: #f4f8ff !important;
   background-image:
-    radial-gradient(ellipse 155% 32% at 14% -10%, rgba(94, 156, 234, 0.28) 0%, rgba(255, 255, 255, 0.2) 43%, transparent 82%),
-    radial-gradient(ellipse 122% 27% at 95% 2%, rgba(126, 202, 238, 0.2) 0%, rgba(255, 255, 255, 0.17) 45%, transparent 84%),
-    radial-gradient(ellipse 146% 34% at 31% 110%, rgba(125, 158, 232, 0.22) 0%, rgba(255, 255, 255, 0.17) 44%, transparent 84%),
-    radial-gradient(ellipse 102% 25% at 103% 90%, rgba(199, 176, 236, 0.16) 0%, rgba(255, 255, 255, 0.12) 43%, transparent 86%),
-    radial-gradient(ellipse 96% 22% at 84% 105%, rgba(245, 185, 165, 0.1) 0%, rgba(255, 255, 255, 0.11) 42%, transparent 88%),
-    radial-gradient(ellipse 140% 32% at 56% 47%, rgba(255, 255, 255, 0.31) 0%, rgba(255, 255, 255, 0.11) 52%, transparent 88%),
-    linear-gradient(177deg, #c6e2fa 0%, #d9ecfc 12%, #eef7fe 30%, #fbfdff 48%, #f5f7ff 64%, #e9efff 82%, #edf2ff 100%) !important;
+    radial-gradient(
+      ellipse 150% 46% at 8% -16%,
+      rgba(94, 156, 234, 0.22) 0%,
+      rgba(94, 156, 234, 0.1) 34%,
+      rgba(94, 156, 234, 0) 76%
+    ),
+    radial-gradient(
+      ellipse 132% 44% at 30% 112%,
+      rgba(125, 158, 232, 0.17) 0%,
+      rgba(125, 158, 232, 0.07) 42%,
+      rgba(125, 158, 232, 0) 82%
+    ),
+    linear-gradient(
+      177deg,
+      #d0e6fa 0%,
+      #e2effc 16%,
+      #f2f9fe 34%,
+      #fcfdff 52%,
+      #f4f7ff 68%,
+      #eaf1ff 86%,
+      #eef2ff 100%
+    ) !important;
 }
 
 /* 快捷入口使用固定功能色：每个入口都有独立颜色，拖动换位后不变。 */
@@ -293,8 +324,8 @@ html.ql-theme-active[data-ql-tint='mint'] {
   --ql-icon-free-listen: #3c919f;
   --ql-icon-discover-flow: #7e79c8;
   --ql-icon-personal-fm: #c3748d;
-  --ql-icon-recommend: #be735a;
-  --ql-icon-ranking: #d99a16;
+  --ql-icon-recommend: #2f9c84;
+  --ql-icon-ranking: #eeae14;
   --ql-icon-purchased: #609a70;
   --ql-icon-listen-together: #9678bb;
 }
@@ -305,8 +336,8 @@ html.ql-theme-active[data-ql-tint='sky'] {
   --ql-icon-free-listen: #3f88b4;
   --ql-icon-discover-flow: #8879d0;
   --ql-icon-personal-fm: #c6768d;
-  --ql-icon-recommend: #bd7361;
-  --ql-icon-ranking: #d99a16;
+  --ql-icon-recommend: #4c87d8;
+  --ql-icon-ranking: #eeae14;
   --ql-icon-purchased: #7089c2;
   --ql-icon-listen-together: #987cc5;
 }
@@ -317,7 +348,7 @@ html.ql-theme-active.dark[data-ql-tint='mint'] {
   --ql-icon-free-listen: #8fd7df;
   --ql-icon-discover-flow: #b6b1f0;
   --ql-icon-personal-fm: #efaec1;
-  --ql-icon-recommend: #f0b79d;
+  --ql-icon-recommend: #82dec5;
   --ql-icon-ranking: #ffd36a;
   --ql-icon-purchased: #9bcba7;
   --ql-icon-listen-together: #cbb3ee;
@@ -329,7 +360,7 @@ html.ql-theme-active.dark[data-ql-tint='sky'] {
   --ql-icon-free-listen: #95caea;
   --ql-icon-discover-flow: #b9adf2;
   --ql-icon-personal-fm: #efafc1;
-  --ql-icon-recommend: #f0b9a7;
+  --ql-icon-recommend: #82b8f4;
   --ql-icon-ranking: #ffd36a;
   --ql-icon-purchased: #adbee8;
   --ql-icon-listen-together: #cbb4ed;
@@ -351,51 +382,64 @@ html.ql-theme-active .theme-background-base::after {
 
 /* 背景装饰只负责光感，不承载任何信息。 */
 html.ql-theme-active .ql-atmosphere {
-  opacity: 1;
   z-index: 0;
+  animation: ql-atmosphere-breathe 32s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
 }
 
 html.ql-theme-active .ql-halo {
   position: absolute;
   display: block;
   border-radius: 50%;
-  opacity: var(--ql-glow-alpha);
+  opacity: calc(var(--ql-glow-alpha) * 0.5);
 }
 
 html.ql-theme-active .ql-halo-a {
-  top: -24%;
-  left: -18%;
-  width: 136vw;
-  height: 42vh;
-  background:
-    radial-gradient(ellipse 56% 76% at 30% 56%, color-mix(in srgb, var(--ql-accent-2) 20%, transparent) 0%, rgba(255, 255, 255, 0.1) 44%, transparent 79%),
-    radial-gradient(ellipse 54% 70% at 73% 48%, color-mix(in srgb, var(--ql-accent) 14%, transparent) 0%, transparent 78%);
+  top: -28%;
+  left: -24%;
+  width: 142vw;
+  height: 44vh;
+  background: radial-gradient(
+    ellipse 62% 82% at 30% 56%,
+    color-mix(in srgb, var(--ql-accent-2) 12%, transparent) 0%,
+    transparent 79%
+  );
 }
 
 html.ql-theme-active .ql-wash {
   position: absolute;
   display: block;
   border-radius: 46% 54% 58% 42% / 52% 43% 57% 48%;
-  opacity: calc(var(--ql-glow-alpha) * 0.5);
+  opacity: calc(var(--ql-glow-alpha) * 0.28);
   transform: rotate(-16deg);
 }
 
 html.ql-theme-active .ql-wash-a {
-  top: 29%;
-  left: 5%;
-  width: 112vw;
-  height: 20vh;
-  background:
-    radial-gradient(ellipse 50% 76% at 32% 48%, color-mix(in srgb, var(--ql-accent-2) 12%, transparent) 0%, rgba(255, 255, 255, 0.12) 47%, transparent 82%),
-    radial-gradient(ellipse 48% 72% at 74% 56%, color-mix(in srgb, var(--ql-accent-4) 8%, transparent) 0%, transparent 80%);
+  top: 34%;
+  left: 10%;
+  width: 118vw;
+  height: 18vh;
+  background: radial-gradient(
+    ellipse 52% 78% at 34% 48%,
+    color-mix(in srgb, var(--ql-accent-4) 8%, transparent) 0%,
+    transparent 81%
+  );
 }
 
 html.ql-theme-active.dark .ql-wash {
-  opacity: calc(var(--ql-glow-alpha) * 0.3);
+  opacity: calc(var(--ql-glow-alpha) * 0.24);
 }
 
 html.ql-theme-active.dark .ql-halo {
-  opacity: calc(var(--ql-glow-alpha) * 0.56);
+  opacity: calc(var(--ql-glow-alpha) * 0.44);
+}
+
+@keyframes ql-atmosphere-breathe {
+  from {
+    opacity: 0.86;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 /* ── 外壳与标题栏 ─────────────────────────────────────────────────────── */
@@ -633,6 +677,26 @@ html.ql-theme-active .feature-icon {
   ) !important;
   color: #ffffff !important;
   box-shadow: 0 7px 18px color-mix(in srgb, var(--ql-accent) 18%, transparent) !important;
+}
+
+/*
+ * 首页排行榜卡与侧栏排行榜使用同一枚奖杯语义图标。
+ * 用 mask 绘制而不是替换宿主节点，组件重新渲染后也不会退回 TOP 文本。
+ */
+html.ql-theme-active .home-feature-card .feature-icon.gradient-secondary {
+  position: relative;
+  font-size: 0 !important;
+  color: transparent !important;
+  letter-spacing: 0 !important;
+}
+
+html.ql-theme-active .home-feature-card .feature-icon.gradient-secondary::before {
+  position: absolute;
+  inset: 9px;
+  background: #ffffff !important;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9H4.5a2.5 2.5 0 0 1 0-5H6'/%3E%3Cpath d='M18 9h1.5a2.5 2.5 0 0 0 0-5H18'/%3E%3Cpath d='M4 22h16'/%3E%3Cpath d='M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22'/%3E%3Cpath d='M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22'/%3E%3Cpath d='M18 2H6v7a6 6 0 0 0 12 0V2Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9H4.5a2.5 2.5 0 0 1 0-5H6'/%3E%3Cpath d='M18 9h1.5a2.5 2.5 0 0 0 0-5H18'/%3E%3Cpath d='M4 22h16'/%3E%3Cpath d='M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22'/%3E%3Cpath d='M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22'/%3E%3Cpath d='M18 2H6v7a6 6 0 0 0 12 0V2Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  content: '';
 }
 
 /*
@@ -1330,6 +1394,14 @@ html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .home-
   box-shadow: 0 7px 18px color-mix(in srgb, var(--ql-icon-ranking) 17%, transparent) !important;
 }
 
+html.ql-theme-active:not(.dark)[data-ql-icons='colorful'][data-ql-icon-content='on'] .home-feature-card .feature-icon.gradient-secondary {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--ql-icon-ranking) 94%, #ffffff),
+    color-mix(in srgb, var(--ql-icon-ranking) 78%, #ffffff)
+  ) !important;
+}
+
 html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .home-feature-card:has(.feature-icon.gradient-secondary) .feature-action {
   color: var(--ql-icon-ranking) !important;
 }
@@ -1353,39 +1425,66 @@ html.ql-theme-active :is(
 }
 
 /* 快捷入口按稳定功能 key 配色，拖动换位后颜色不变。 */
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] .shortcut-card[data-shortcut-key='home'] {
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] :is(
+  .shortcut-card[data-shortcut-key='home'],
+  .shortcut-candidates button[data-ql-shortcut-key='home']
+) {
   --ql-shortcut-icon: var(--ql-icon-home);
 }
 
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] .shortcut-card[data-shortcut-key='explore'] {
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] :is(
+  .shortcut-card[data-shortcut-key='explore'],
+  .shortcut-candidates button[data-ql-shortcut-key='explore']
+) {
   --ql-shortcut-icon: var(--ql-icon-explore);
 }
 
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] .shortcut-card[data-shortcut-key='free-listen'] {
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] :is(
+  .shortcut-card[data-shortcut-key='free-listen'],
+  .shortcut-candidates button[data-ql-shortcut-key='free-listen']
+) {
   --ql-shortcut-icon: var(--ql-icon-free-listen);
 }
 
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] .shortcut-card[data-shortcut-key='discover-flow'] {
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] :is(
+  .shortcut-card[data-shortcut-key='discover-flow'],
+  .shortcut-candidates button[data-ql-shortcut-key='discover-flow']
+) {
   --ql-shortcut-icon: var(--ql-icon-discover-flow);
 }
 
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] .shortcut-card[data-shortcut-key='personal-fm'] {
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] :is(
+  .shortcut-card[data-shortcut-key='personal-fm'],
+  .shortcut-candidates button[data-ql-shortcut-key='personal-fm']
+) {
   --ql-shortcut-icon: var(--ql-icon-personal-fm);
 }
 
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] .shortcut-card[data-shortcut-key='recommend'] {
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] :is(
+  .shortcut-card[data-shortcut-key='recommend'],
+  .shortcut-candidates button[data-ql-shortcut-key='recommend']
+) {
   --ql-shortcut-icon: var(--ql-icon-recommend);
 }
 
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] .shortcut-card[data-shortcut-key='ranking'] {
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] :is(
+  .shortcut-card[data-shortcut-key='ranking'],
+  .shortcut-candidates button[data-ql-shortcut-key='ranking']
+) {
   --ql-shortcut-icon: var(--ql-icon-ranking);
 }
 
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] .shortcut-card[data-shortcut-key='purchased'] {
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] :is(
+  .shortcut-card[data-shortcut-key='purchased'],
+  .shortcut-candidates button[data-ql-shortcut-key='purchased']
+) {
   --ql-shortcut-icon: var(--ql-icon-purchased);
 }
 
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] .shortcut-card[data-shortcut-key='listen-together'] {
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] :is(
+  .shortcut-card[data-shortcut-key='listen-together'],
+  .shortcut-candidates button[data-ql-shortcut-key='listen-together']
+) {
   --ql-shortcut-icon: var(--ql-icon-listen-together);
 }
 
@@ -1400,6 +1499,10 @@ html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] :is(
     .shortcut-card[data-shortcut-key='purchased'],
     .shortcut-card[data-shortcut-key='listen-together']
   ) .shortcut-icon {
+  color: var(--ql-shortcut-icon, var(--ql-accent)) !important;
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] .shortcut-candidates button[data-ql-shortcut-key] > svg:first-child {
   color: var(--ql-shortcut-icon, var(--ql-accent)) !important;
 }
 
@@ -2090,17 +2193,40 @@ html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-titlebar='on'] .titl
 /* 其余导航按稳定语义定色，不按位置轮换。 */
 html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-sidebar='on'] .sidebar-nav-item[data-ql-semantic='favorite'] svg,
 html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-sidebar='on'] .sidebar-nav-item[data-ql-semantic='favorite'].is-active svg,
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-sidebar='on'] .sidebar-nav-item[data-ql-semantic='favorite'][aria-current='page'] svg {
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-sidebar='on'] .sidebar-nav-item[data-ql-semantic='favorite'][aria-current='page'] svg,
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-sidebar='on'] .sidebar-rail-item[data-ql-semantic='favorite'] svg {
   color: var(--ql-heart) !important;
 }
 
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-sidebar='on'] .sidebar-nav-item[data-ql-semantic='history'] svg {
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-sidebar='on'] :is(
+    .sidebar-nav-item[data-ql-semantic='history'],
+    .sidebar-rail-item[data-ql-semantic='history']
+  ) svg {
   color: var(--ql-accent-3) !important;
 }
 
 html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-sidebar='on'] .sidebar-nav-item[data-ql-semantic='radio'] svg,
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-sidebar='on'] .sidebar-nav-item[data-ql-semantic='cloud'] svg {
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-sidebar='on'] .sidebar-nav-item[data-ql-semantic='cloud'] svg,
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-sidebar='on'] .sidebar-rail-item[data-ql-semantic='radio'] svg,
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-sidebar='on'] .sidebar-rail-item[data-ql-semantic='cloud'] svg {
   color: var(--ql-accent-2) !important;
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-sidebar='on'] .sidebar-layout-item-row[data-sidebar-item-key='favorites'] .sidebar-layout-item-handle svg {
+  color: var(--ql-heart) !important;
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-sidebar='on'] :is(
+    .sidebar-layout-item-row[data-sidebar-item-key='cloud'],
+    .sidebar-layout-item-row[data-sidebar-item-key='radio'],
+    .sidebar-layout-item-row[data-sidebar-item-key='fm'],
+    .sidebar-layout-item-row[data-sidebar-item-key='personal-fm']
+  ) .sidebar-layout-item-handle svg {
+  color: var(--ql-accent-2) !important;
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-sidebar='on'] .sidebar-layout-item-row[data-sidebar-item-key='history'] .sidebar-layout-item-handle svg {
+  color: var(--ql-accent-3) !important;
 }
 
 html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-sidebar='on'] .sidebar-playlist-header button[aria-label='刷新歌单'] svg {
@@ -2127,6 +2253,48 @@ html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-titlebar='on'] :is(
     [data-titlebar-key='recognize'].titlebar-action
   ) :is(svg, .plugin-icon) {
   color: var(--ql-accent-2) !important;
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-titlebar='on'] :is(
+    .titlebar-action[data-titlebar-key*='"recognize"'],
+    .titlebar-more-row[data-titlebar-key*='"recognize"'] .titlebar-more-item .titlebar-drag-handle
+  ) svg {
+  color: var(--ql-accent-2) !important;
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-titlebar='on'] :is(
+    .titlebar-action[data-titlebar-key*='"tasks"'],
+    .titlebar-more-row[data-titlebar-key*='"tasks"'] .titlebar-more-item .titlebar-drag-handle
+  ) svg {
+  color: var(--ql-icon-personal-fm) !important;
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-titlebar='on'] :is(
+    .titlebar-action[data-titlebar-key*='"free-listen"'],
+    .titlebar-more-row[data-titlebar-key*='"free-listen"'] .titlebar-more-item .titlebar-drag-handle
+  ) svg {
+  color: var(--ql-icon-free-listen) !important;
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-titlebar='on'] :is(
+    .titlebar-action[data-titlebar-key*='"listen-together"'],
+    .titlebar-more-row[data-titlebar-key*='"listen-together"'] .titlebar-more-item .titlebar-drag-handle
+  ) svg {
+  color: var(--ql-icon-listen-together) !important;
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-titlebar='on'] :is(
+    .titlebar-action[data-titlebar-key*='"discover-flow"'],
+    .titlebar-more-row[data-titlebar-key*='"discover-flow"'] .titlebar-more-item .titlebar-drag-handle
+  ) svg {
+  color: var(--ql-icon-discover-flow) !important;
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-titlebar='on'] :is(
+    .titlebar-action[data-titlebar-key*='"plugin-management"'],
+    .titlebar-more-row[data-titlebar-key*='"plugin-management"'] .titlebar-more-item .titlebar-drag-handle
+  ) svg {
+  color: var(--ql-icon-purchased) !important;
 }
 
 html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-titlebar='on'] .tb-search-icon {
@@ -2974,4 +3142,122 @@ html.ql-theme-active[data-ql-perf='on'] .home-feature-card::after {
 html.ql-theme-active[data-ql-perf='on'] .home-feature-card {
   transform: none !important;
   transition: none !important;
+}
+
+/* ── 晴空深色：独立蓝灰中性层 ────────────────────────────────────────── */
+
+/*
+ * 薄荷与晴空共用一套界面骨架，但深色底色不能共用青绿色系统。
+ * 这里只替换晴空的暗部中性色、边框、播放栏和浮层，不触碰强调色与图标色。
+ */
+html.ql-theme-active.dark[data-ql-tint='sky'] {
+  --ql-text: #eef5ff;
+  --ql-muted: #b2c5dd;
+  --ql-faint: #8da5c1;
+  --ql-on-primary: #07182c;
+  --ql-mica-surface: rgba(19, 33, 51, 0.84);
+  --ql-update-surface: #142338;
+  --ql-player-glass-bg:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--ql-accent) 10%, rgba(24, 37, 56, 0.92)) 0%,
+      color-mix(in srgb, var(--ql-accent) 4%, rgba(17, 28, 45, 0.96)) 100%
+    );
+  --ql-player-solid-bg:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--ql-accent) 6%, #15243a) 0%,
+      color-mix(in srgb, var(--ql-accent) 10%, #101c2f) 100%
+    );
+  --ql-card-fill: rgba(23, 38, 59, 0.965);
+  --ql-card-fill-hover: rgba(27, 44, 68, 0.985);
+  --scrollbar-thumb-bg: rgba(174, 201, 236, 0.16);
+  --scrollbar-thumb-bg-hover: rgba(174, 201, 236, 0.27);
+  --scrollbar-thumb-bg-active: rgba(174, 201, 236, 0.36);
+  --control-thumb-bg: #edf5ff;
+}
+
+html.ql-theme-active.dark[data-ql-tint='sky'] .theme-background-base {
+  background-color: #0c1726 !important;
+  background-image:
+    radial-gradient(
+      42% 52% at 2% 2%,
+      color-mix(in srgb, var(--ql-accent) 22%, transparent) 0%,
+      transparent 68%
+    ),
+    radial-gradient(
+      38% 46% at 56% -6%,
+      color-mix(in srgb, var(--ql-accent-2) 16%, transparent) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      44% 48% at 102% 78%,
+      color-mix(in srgb, var(--ql-accent-3) 12%, transparent) 0%,
+      transparent 70%
+    ),
+    linear-gradient(
+      135deg,
+      #0a1422 0%,
+      #0f1d30 44%,
+      #14243b 74%,
+      #0c1828 100%
+    ) !important;
+}
+
+html.ql-theme-active.dark[data-ql-tint='sky'] .theme-background-image {
+  background-image: none !important;
+}
+
+html.ql-theme-active.dark[data-ql-tint='sky'] .sidebar {
+  background: rgba(12, 23, 38, 0.4) !important;
+}
+
+html.ql-theme-active.dark[data-ql-tint='sky'] .sidebar-decoration {
+  background:
+    linear-gradient(180deg, rgba(32, 53, 82, 0.24), rgba(13, 25, 41, 0.08)),
+    radial-gradient(
+      100% 56% at 0% 0%,
+      color-mix(in srgb, var(--ql-accent) 10%, transparent),
+      transparent 72%
+    ) !important;
+}
+
+html.ql-theme-active.dark[data-ql-tint='sky'] :is(
+    .titlebar-more-menu,
+    .tb-search-panel,
+    .tb-suggestions,
+    .search-suggestions-panel,
+    .sidebar-create-menu,
+    .toast-card
+  ) {
+  background: rgba(19, 32, 50, 0.9) !important;
+}
+
+html.ql-theme-active.dark[data-ql-tint='sky'] :is(
+    .drawer-panel,
+    .dialog-content,
+    .echo-popover-content,
+    .song-context-menu,
+    .theme-adjustments-drawer,
+    .titlebar-more-menu,
+    .tb-search-panel,
+    .toast-card
+  ) {
+  border-color: rgba(191, 211, 244, 0.12) !important;
+  background:
+    radial-gradient(
+      120% 110% at 0% 0%,
+      color-mix(in srgb, var(--ql-accent) 10%, transparent),
+      transparent 52%
+    ),
+    radial-gradient(
+      105% 100% at 100% 100%,
+      color-mix(in srgb, var(--ql-accent-2) 7%, transparent),
+      transparent 58%
+    ),
+    rgba(19, 33, 51, 0.92) !important;
+}
+
+html.ql-theme-active.dark[data-ql-tint='sky'][data-ql-perf='on'] .sidebar {
+  background: rgba(11, 22, 36, 0.76) !important;
 }

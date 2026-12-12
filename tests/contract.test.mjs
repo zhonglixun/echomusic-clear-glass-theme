@@ -59,6 +59,13 @@ test("registers exactly the two public themes", async () => {
     assert.equal(theme.settings.validate(theme.settings.defaults), true);
     assert.equal(theme.settings.defaults.performanceMode, false);
   }
+  const [mint, sky] = registrations;
+  assert.notEqual(mint.variants.dark.tokens.shell, sky.variants.dark.tokens.shell);
+  assert.notEqual(
+    mint.variants.dark.background.gradient,
+    sky.variants.dark.background.gradient,
+  );
+  assert.match(sky.variants.dark.background.gradient, /#0a1422/);
 });
 
 test("shortcut palette keeps nine unique functional colors", () => {
@@ -108,11 +115,28 @@ test("critical CSS contracts remain active", () => {
   assert.match(css, /backdrop-filter:\s*none\s*!important/);
   assert.match(css, /--ql-elevation-2:/);
   assert.match(css, /\.feature-icon\.gradient-primary/);
+  assert.match(css, /\.feature-icon\.gradient-secondary::before/);
+  assert.match(css, /\.dark\[data-ql-tint='sky'\] \.theme-background-base/);
+  assert.match(css, /\.dark\[data-ql-tint='sky'\] \.theme-background-image/);
   assert.match(css, /data-ql-shadow='off'/);
   assert.match(css, /--ql-blur-sm:/);
   assert.doesNotMatch(css, /data-ql-perf='on'\]\s*\*/);
   assert.doesNotMatch(css, /@keyframes ql-drift/);
   assert.match(script, /semanticObserver\.observe\(sidebar/);
   assert.doesNotMatch(script, /addEventListener\('scroll'/);
+});
+
+test("semantic icon colors cover repeated sidebar surfaces", () => {
+  assert.match(script, /SHORTCUT_ICON_KEY_BY_LABEL/);
+  assert.match(script, /\.shortcut-candidates button/);
+  assert.match(script, /\.sidebar-rail-item/);
+  assert.match(script, /添加快捷入口.*面板中的功能图标/);
+  assert.match(script, /折叠窄轨/);
+  assert.match(css, /\.shortcut-candidates button\[data-ql-shortcut-key\]/);
+  assert.match(css, /\.sidebar-layout-item-row\[data-sidebar-item-key='favorites'\]/);
+  assert.match(css, /\.sidebar-rail-item\[data-ql-semantic='favorite'\]/);
+  assert.match(css, /data-titlebar-key\*='"tasks"'/);
+  assert.match(css, /titlebar-more-row\[data-titlebar-key\*='"free-listen"'\]/);
+  assert.match(script, /更多应用.*固定到顶栏/);
 });
 
