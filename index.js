@@ -12,8 +12,13 @@ const RANKING_SHORTCUT_ICON = `
 `;
 
 const SHORTCUT_ICON_KEY_BY_LABEL = {
+  '歌曲推荐': 'home',
   '为您推荐': 'home',
+  '推荐歌单': 'explore',
   '探索发现': 'explore',
+  '分类歌单': 'playlist-categories',
+  '新歌速递': 'new-song',
+  '歌手推荐': 'artist-recommendations',
   '免费听': 'free-listen',
   '刷歌': 'discover-flow',
   '私人 FM': 'personal-fm',
@@ -23,7 +28,37 @@ const SHORTCUT_ICON_KEY_BY_LABEL = {
   '一起听': 'listen-together',
 };
 
+const DISCOVERY_CARD_KEY_BY_TITLE = {
+  '私人 FM': 'fm',
+  '每日推荐': 'daily',
+  '私人专属好歌': '3001',
+  '风格推荐': 'style',
+  '新歌速递': 'new',
+  '喜欢这首歌的 TA 也喜欢': '3014',
+  '潮流尝鲜': '3005',
+  '小众宝藏佳作': '3004',
+  'VIP 专属推荐': '3006',
+  '曲风盲盒·随机心动': '3103',
+  '喜欢「…」的 TA 也喜欢': '3102',
+  '概念免费听': '3107',
+  '概念 er 新推': '3101',
+};
+
 const UPDATE_NOTES = {
+  '1.9.0': {
+    title: '晴岚 · 1.9.0',
+    summary: '适配 EchoMusic 2.3.4 新版界面，并重做首页私人 FM 与推荐面板图标体系。',
+    repo: 'https://github.com/zhonglixun/echomusic-clear-glass-theme',
+    items: [
+      '适配 EchoMusic 2.3.4 新版首页推荐面板、推荐歌单分组、管理推荐与添加到弹窗，以及侧栏新增入口。',
+      '首页私人 FM 重做为主题柔光卡与渐变唱片，补充半透层次、主题播放控制、音频柱与当前曲目旋转状态。',
+      '当前播放的 FM 唱片会随播放状态匀速旋转，暂停时停在当前角度。',
+      '推荐面板与「管理推荐」补齐功能语义图标，新增歌曲推荐、推荐歌单、分类歌单、新歌速递、歌手推荐、已购音乐和私人 FM 配色。',
+      '更多应用、添加快捷入口、侧栏布局面板、折叠窄轨与固定顶栏图标保持同一功能同色。',
+      '清理「添加到」弹窗中播放队列的异常虚线外壳，统一队列与歌单的普通、悬停和选中状态。',
+      '同步新版进度条、提示浮层、内容面板与推荐歌曲行材质，修正新版界面的状态衔接。',
+    ],
+  },
   '1.8.1': {
     title: '晴岚 · 1.8.1',
     summary: '晴空深色与入口图标完成统一，背景恢复更干净的轻盈呼吸。',
@@ -625,6 +660,7 @@ function createBackdrop(ctx, preset) {
             else if (label === '播放历史') semantic = 'history';
             else if (label === '私人 FM') semantic = 'radio';
             else if (label === '音乐云盘') semantic = 'cloud';
+            else if (label === '已购音乐') semantic = 'purchased';
             if (semantic) item.dataset.qlSemantic = semantic;
             else delete item.dataset.qlSemantic;
           });
@@ -639,6 +675,7 @@ function createBackdrop(ctx, preset) {
             else if (label === '播放历史') semantic = 'history';
             else if (label === '私人 FM') semantic = 'radio';
             else if (label === '音乐云盘') semantic = 'cloud';
+            else if (label === '已购音乐') semantic = 'purchased';
             if (semantic) item.dataset.qlSemantic = semantic;
             else delete item.dataset.qlSemantic;
           });
@@ -649,7 +686,16 @@ function createBackdrop(ctx, preset) {
         }
 
         document.querySelectorAll('.shortcut-candidates button').forEach((button) => {
-          const label = button.querySelector('span')?.textContent?.trim() || '';
+          const ariaLabel = button.getAttribute('aria-label')?.trim() || '';
+          const label =
+            ariaLabel
+              .replace(/^(?:添加|移除|至少保留一个入口：)/, '')
+              .trim() ||
+            Array.from(button.querySelector('span')?.childNodes || [])
+              .filter((node) => node.nodeType === Node.TEXT_NODE)
+              .map((node) => node.textContent || '')
+              .join('')
+              .trim();
           const key = SHORTCUT_ICON_KEY_BY_LABEL[label];
           if (key) button.dataset.qlShortcutKey = key;
           else delete button.dataset.qlShortcutKey;
@@ -658,6 +704,22 @@ function createBackdrop(ctx, preset) {
         document
           .querySelectorAll('.shortcut-candidates button[data-ql-shortcut-key="ranking"] > svg:first-child')
           .forEach(replaceRankingGlyph);
+
+        document.querySelectorAll('.dialog-content [data-card-key]').forEach((row) => {
+          const key = row.dataset.cardKey;
+          if (key) row.dataset.qlCardKey = key;
+        });
+        document
+          .querySelectorAll('.dialog-content button[aria-label^="添加"], .dialog-content button[aria-label^="移除"]')
+          .forEach((button) => {
+            const label = (button.getAttribute('aria-label') || '')
+              .replace(/^(?:添加|移除)/, '')
+              .trim();
+            const key = DISCOVERY_CARD_KEY_BY_TITLE[label];
+            if (!key) return;
+            const row = button.closest('[data-card-key]') || button.parentElement;
+            if (row) row.dataset.qlCardKey = key;
+          });
       };
 
       const scheduleSemanticScan = () => {
@@ -698,7 +760,11 @@ function createBackdrop(ctx, preset) {
       const handleShortcutDialogClick = (event) => {
         const target = event.target instanceof Element ? event.target : null;
         if (!target) return;
-        if (target.closest('button[aria-label="添加快捷入口"], .shortcut-candidates button')) {
+        if (
+          target.closest(
+            'button[aria-label="添加快捷入口"], .shortcut-candidates button, button[aria-label="管理推荐"], .dialog-content',
+          )
+        ) {
           scheduleSemanticScan();
         }
       };
@@ -745,6 +811,9 @@ function createBackdrop(ctx, preset) {
         });
         document.querySelectorAll('.shortcut-candidates [data-ql-shortcut-key]').forEach((item) => {
           delete item.dataset.qlShortcutKey;
+        });
+        document.querySelectorAll('.dialog-content [data-ql-card-key]').forEach((item) => {
+          delete item.dataset.qlCardKey;
         });
         document.querySelectorAll('[data-ql-ranking-icon="true"]').forEach((icon) => {
           if (icon.dataset.qlRankingOriginal) icon.innerHTML = icon.dataset.qlRankingOriginal;

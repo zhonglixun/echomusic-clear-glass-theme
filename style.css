@@ -328,6 +328,9 @@ html.ql-theme-active[data-ql-tint='mint'] {
   --ql-icon-ranking: #eeae14;
   --ql-icon-purchased: #609a70;
   --ql-icon-listen-together: #9678bb;
+  --ql-icon-playlist-categories: #7b72c8;
+  --ql-icon-new-song: #c47a58;
+  --ql-icon-artist-recommendations: #4d86a8;
 }
 
 html.ql-theme-active[data-ql-tint='sky'] {
@@ -340,6 +343,9 @@ html.ql-theme-active[data-ql-tint='sky'] {
   --ql-icon-ranking: #eeae14;
   --ql-icon-purchased: #7089c2;
   --ql-icon-listen-together: #987cc5;
+  --ql-icon-playlist-categories: #5d72d4;
+  --ql-icon-new-song: #c77c67;
+  --ql-icon-artist-recommendations: #4b8aa5;
 }
 
 html.ql-theme-active.dark[data-ql-tint='mint'] {
@@ -352,6 +358,9 @@ html.ql-theme-active.dark[data-ql-tint='mint'] {
   --ql-icon-ranking: #ffd36a;
   --ql-icon-purchased: #9bcba7;
   --ql-icon-listen-together: #cbb3ee;
+  --ql-icon-playlist-categories: #dba8d8;
+  --ql-icon-new-song: #f0b58f;
+  --ql-icon-artist-recommendations: #9fbfd6;
 }
 
 html.ql-theme-active.dark[data-ql-tint='sky'] {
@@ -364,6 +373,9 @@ html.ql-theme-active.dark[data-ql-tint='sky'] {
   --ql-icon-ranking: #ffd36a;
   --ql-icon-purchased: #adbee8;
   --ql-icon-listen-together: #cbb4ed;
+  --ql-icon-playlist-categories: #c0b5f8;
+  --ql-icon-new-song: #f0b89f;
+  --ql-icon-artist-recommendations: #8fc4cf;
 }
 
 html.ql-theme-active.dark .theme-background-base {
@@ -1248,7 +1260,7 @@ html.ql-theme-active .player-bar .player-song-info span {
 }
 
 html.ql-theme-active .player-bar .echo-slider-track {
-  background: rgba(52, 130, 138, 0.14) !important;
+  background: color-mix(in srgb, var(--ql-accent) 14%, transparent) !important;
 }
 
 html.ql-theme-active .echo-slider-thumb {
@@ -3204,10 +3216,6 @@ html.ql-theme-active.dark[data-ql-tint='sky'] .theme-background-base {
     ) !important;
 }
 
-html.ql-theme-active.dark[data-ql-tint='sky'] .theme-background-image {
-  background-image: none !important;
-}
-
 html.ql-theme-active.dark[data-ql-tint='sky'] .sidebar {
   background: rgba(12, 23, 38, 0.4) !important;
 }
@@ -3260,4 +3268,634 @@ html.ql-theme-active.dark[data-ql-tint='sky'] :is(
 
 html.ql-theme-active.dark[data-ql-tint='sky'][data-ql-perf='on'] .sidebar {
   background: rgba(11, 22, 36, 0.76) !important;
+}
+
+/* ── EchoMusic 2.3.4 新版界面适配 ────────────────────────────────────── */
+
+/*
+ * 新版把内容面板、设置项、个人资料和推荐区统一到 --content-panel-bg、
+ * --control-muted-bg、--row-hover-bg 等宿主语义变量。桥接这些变量，
+ * 让新页面自动继承晴岚的纸面、云母控件和主题雾底，而不是落回原生灰底。
+ */
+html.ql-theme-active {
+  --content-panel-bg: var(--ql-card-fill);
+  --content-panel-border: var(--ql-card-edge);
+  --bg-card: var(--ql-card-fill);
+  --color-bg-card: var(--ql-card-fill);
+  --bg-info-card: var(--ql-card-fill);
+  --color-bg-info-card: var(--ql-card-fill);
+  --control-muted-bg: var(--ql-mica-control);
+  --control-hover-bg: var(--ql-hover-bg);
+  --field-bg: var(--ql-field-bg);
+  --field-hover-bg: var(--ql-field-bg-hover);
+  --row-hover-bg: var(--ql-hover-bg);
+  --row-active-bg: var(--ql-selected-bg);
+  --row-selected-bg: var(--ql-selected-bg);
+  --surface-outline: var(--ql-card-edge);
+}
+
+html.ql-theme-active :is(.home-title, .explore-title) {
+  color: var(--ql-text) !important;
+  letter-spacing: -0.025em;
+}
+
+html.ql-theme-active :is(.home-subtitle, .explore-subtitle) {
+  color: var(--ql-muted) !important;
+}
+
+html.ql-theme-active .home-add-card {
+  border: 1px dashed var(--ql-line-strong) !important;
+  border-radius: 12px !important;
+  color: var(--ql-muted) !important;
+  background: transparent !important;
+}
+
+html.ql-theme-active .home-add-card:hover {
+  border-color: var(--ql-accent) !important;
+  color: var(--ql-accent-strong) !important;
+  background: var(--ql-hover-bg) !important;
+}
+
+html.ql-theme-active .explore-categories-entry {
+  color: var(--ql-accent-strong) !important;
+}
+
+html.ql-theme-active .explore-categories-entry:hover {
+  background: var(--ql-hover-bg) !important;
+}
+
+/* 2.3.4 首页推荐面板与推荐歌单分组统一为晴岚内容纸面。 */
+html.ql-theme-active :is(.recommendation-panel, .playlist-collection-section) {
+  border: 1px solid var(--ql-card-edge) !important;
+  border-radius: 18px !important;
+  background: var(--ql-card-fill) !important;
+  box-shadow: var(--ql-elevation-1) !important;
+}
+
+html.ql-theme-active .recommendation-panel button[aria-label='播放'][style] {
+  color: var(--ql-accent-strong) !important;
+  background: color-mix(in srgb, var(--ql-accent) 13%, transparent) !important;
+}
+
+html.ql-theme-active .recommendation-panel button[aria-label='播放'][style]:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ql-accent) 20%, transparent) !important;
+}
+
+html.ql-theme-active .recommendation-panel .recommendation-song-row {
+  border-radius: 12px !important;
+}
+
+html.ql-theme-active .recommendation-panel .recommendation-song-row:hover {
+  background: var(--ql-hover-bg) !important;
+}
+
+html.ql-theme-active .recommendation-panel button[aria-label='收藏'] svg {
+  color: var(--ql-heart-idle) !important;
+}
+
+html.ql-theme-active .recommendation-panel button[aria-label='收藏']:hover svg,
+html.ql-theme-active .recommendation-panel button[aria-label='取消收藏'] svg {
+  color: var(--ql-heart) !important;
+}
+
+html.ql-theme-active .recommendation-panel .radio-dislike,
+html.ql-theme-active .recommendation-panel .radio-dislike:hover:not(:disabled) {
+  color: rgba(255, 255, 255, 0.88) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.ql-theme-active .collection-arrow {
+  border: 1px solid var(--ql-card-edge) !important;
+  background: var(--ql-mica-surface) !important;
+  color: var(--ql-accent-strong) !important;
+  box-shadow: var(--ql-elevation-2) !important;
+}
+
+html.ql-theme-active .collection-arrow:hover {
+  color: var(--ql-text) !important;
+}
+
+/* 新版推荐卡、探测页和设置页的浮层提示统一使用云母底。 */
+html.ql-theme-active .app-tooltip-surface {
+  border-color: var(--ql-mica-border) !important;
+  background: var(--ql-mica-surface) !important;
+  box-shadow: var(--ql-elevation-2) !important;
+  -webkit-backdrop-filter: var(--ql-blur-sm);
+  backdrop-filter: var(--ql-blur-sm);
+}
+
+/* 侧栏新增的 2.3.4 快捷入口沿用固定功能色，拖动或固定后颜色不变。 */
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] :is(
+    .shortcut-card[data-shortcut-key='home'],
+    .shortcut-candidates button[data-ql-shortcut-key='home']
+  ) {
+  --ql-shortcut-icon: var(--ql-icon-home);
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] :is(
+    .shortcut-card[data-shortcut-key='explore'],
+    .shortcut-candidates button[data-ql-shortcut-key='explore']
+  ) {
+  --ql-shortcut-icon: var(--ql-icon-explore);
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] :is(
+    .shortcut-card[data-shortcut-key='playlist-categories'],
+    .shortcut-candidates button[data-ql-shortcut-key='playlist-categories']
+  ) {
+  --ql-shortcut-icon: var(--ql-icon-playlist-categories);
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] :is(
+    .shortcut-card[data-shortcut-key='new-song'],
+    .shortcut-candidates button[data-ql-shortcut-key='new-song']
+  ) {
+  --ql-shortcut-icon: var(--ql-icon-new-song);
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] :is(
+    .shortcut-card[data-shortcut-key='artist-recommendations'],
+    .shortcut-candidates button[data-ql-shortcut-key='artist-recommendations']
+  ) {
+  --ql-shortcut-icon: var(--ql-icon-artist-recommendations);
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] :is(
+    .shortcut-card[data-shortcut-key='free-listen'],
+    .shortcut-candidates button[data-ql-shortcut-key='free-listen']
+  ) {
+  --ql-shortcut-icon: var(--ql-icon-free-listen);
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] :is(
+    .shortcut-card[data-shortcut-key='discover-flow'],
+    .shortcut-candidates button[data-ql-shortcut-key='discover-flow']
+  ) {
+  --ql-shortcut-icon: var(--ql-icon-discover-flow);
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] :is(
+    .shortcut-card[data-shortcut-key='personal-fm'],
+    .shortcut-candidates button[data-ql-shortcut-key='personal-fm']
+  ) {
+  --ql-shortcut-icon: var(--ql-icon-personal-fm);
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] :is(
+    .shortcut-card[data-shortcut-key='recommend'],
+    .shortcut-candidates button[data-ql-shortcut-key='recommend']
+  ) {
+  --ql-shortcut-icon: var(--ql-icon-recommend);
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] :is(
+    .shortcut-card[data-shortcut-key='ranking'],
+    .shortcut-candidates button[data-ql-shortcut-key='ranking']
+  ) {
+  --ql-shortcut-icon: var(--ql-icon-ranking);
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] :is(
+    .shortcut-card[data-shortcut-key='purchased'],
+    .shortcut-candidates button[data-ql-shortcut-key='purchased']
+  ) {
+  --ql-shortcut-icon: var(--ql-icon-purchased);
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] :is(
+    .shortcut-card[data-shortcut-key='listen-together'],
+    .shortcut-candidates button[data-ql-shortcut-key='listen-together']
+  ) {
+  --ql-shortcut-icon: var(--ql-icon-listen-together);
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] .shortcut-card[data-shortcut-key] .shortcut-icon,
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] .shortcut-candidates button[data-ql-shortcut-key] > svg:first-child {
+  color: var(--ql-shortcut-icon, currentColor) !important;
+}
+
+/* 侧栏编辑面板中的音乐菜单项沿用同一套功能色。 */
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-sidebar='on'] .sidebar-layout-item-row[data-sidebar-item-key='purchased'] .sidebar-layout-item-handle svg {
+  color: var(--ql-icon-purchased) !important;
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-sidebar='on'] :is(
+    .sidebar-nav-item[data-ql-semantic='purchased'],
+    .sidebar-rail-item[data-ql-semantic='purchased'],
+    .sidebar-layout-item-row[data-sidebar-item-key='purchased']
+  ) svg {
+  color: var(--ql-icon-purchased) !important;
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-sidebar='on'] :is(
+    .sidebar-nav-item[data-ql-semantic='radio'],
+    .sidebar-rail-item[data-ql-semantic='radio'],
+    .sidebar-layout-item-row[data-sidebar-item-key='personal-fm']
+  ) svg {
+  color: var(--ql-icon-personal-fm) !important;
+}
+
+/* ── 推荐面板标题图标 ─────────────────────────────────────────────────── */
+
+/*
+ * 管理推荐面板内的项目已有功能图标；首页对应面板的标题补上同一枚图标，
+ * 让标题与右侧「更多」操作之间形成更清晰的视觉识别。
+ */
+html.ql-theme-active .recommendation-panel h3::before {
+  display: inline-block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-right: 7px;
+  vertical-align: -3px;
+  background: var(--ql-card-heading-icon, currentColor);
+  -webkit-mask: var(--ql-card-icon, none) center / contain no-repeat;
+  mask: var(--ql-card-icon, none) center / contain no-repeat;
+  content: '';
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .recommendation-panel[data-card='fm'] {
+  --ql-card-heading-icon: var(--ql-icon-personal-fm);
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .recommendation-panel[data-card='daily'] {
+  --ql-card-heading-icon: var(--ql-icon-recommend);
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .recommendation-panel[data-card='style'] {
+  --ql-card-heading-icon: var(--ql-icon-explore);
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .recommendation-panel[data-card='3001'] {
+  --ql-card-heading-icon: var(--ql-icon-free-listen);
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .recommendation-panel[data-card='3004'] {
+  --ql-card-heading-icon: var(--ql-icon-listen-together);
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .recommendation-panel[data-card='3005'] {
+  --ql-card-heading-icon: var(--ql-icon-discover-flow);
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .recommendation-panel[data-card='3006'] {
+  --ql-card-heading-icon: var(--ql-icon-new-song);
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .recommendation-panel[data-card='3014'] {
+  --ql-card-heading-icon: var(--ql-heart);
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .recommendation-panel[data-card='3101'] {
+  --ql-card-heading-icon: var(--ql-star);
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .recommendation-panel[data-card='3102'] {
+  --ql-card-heading-icon: var(--ql-icon-explore);
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .recommendation-panel[data-card='3103'] {
+  --ql-card-heading-icon: var(--ql-icon-listen-together);
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .recommendation-panel[data-card='3107'] {
+  --ql-card-heading-icon: var(--ql-icon-free-listen);
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .recommendation-panel[data-card='new'] {
+  --ql-card-heading-icon: var(--ql-icon-new-song);
+}
+
+/* 下拉目标列表以上下同一套状态，不再给播放队列单独加虚线。 */
+html.ql-theme-active .dialog-content.add-to-dialog .add-to-item {
+  border: 1px solid transparent !important;
+  border-radius: 11px !important;
+  background: var(--ql-mica-control) !important;
+  color: var(--ql-text) !important;
+}
+
+html.ql-theme-active .dialog-content.add-to-dialog .add-to-queue {
+  border-style: solid !important;
+}
+
+html.ql-theme-active .dialog-content.add-to-dialog .add-to-item:hover:not(:disabled) {
+  border-color: transparent !important;
+  background: var(--ql-hover-bg) !important;
+  color: var(--ql-text) !important;
+}
+
+html.ql-theme-active .dialog-content.add-to-dialog .add-to-item.add-to-selected {
+  border-color: var(--ql-selected-line) !important;
+  background: var(--ql-selected-bg) !important;
+  color: var(--ql-accent-strong) !important;
+}
+
+html.ql-theme-active .recommendation-panel {
+  --ql-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg%20fill='none'%20stroke='currentColor'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='2'%3E%3Cpath%20d='M3%2017a3%203%200%201%200%206%200a3%203%200%200%200-6%200m10%200a3%203%200%201%200%206%200a3%203%200%200%200-6%200'/%3E%3Cpath%20d='M9%2017V4h10v13M9%208h10'/%3E%3C/g%3E%3C/svg%3E");
+}
+html.ql-theme-active .recommendation-panel[data-card='3001'] {
+  --ql-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg%20fill='none'%20stroke='currentColor'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='2'%3E%3Cpath%20d='M4%2015a2%202%200%200%201%202-2h1a2%202%200%200%201%202%202v3a2%202%200%200%201-2%202H6a2%202%200%200%201-2-2zm11%200a2%202%200%200%201%202-2h1a2%202%200%200%201%202%202v3a2%202%200%200%201-2%202h-1a2%202%200%200%201-2-2z'/%3E%3Cpath%20d='M4%2015v-3a8%208%200%200%201%2016%200v3'/%3E%3C/g%3E%3C/svg%3E");
+}
+html.ql-theme-active .recommendation-panel[data-card='3004'] {
+  --ql-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg%20fill='none'%20stroke='currentColor'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='2'%3E%3Cpath%20d='M6%205h12l3%205l-8.5%209.5a.7.7%200%200%201-1%200L3%2010z'/%3E%3Cpath%20d='M10%2012L8%209.8l.6-1'/%3E%3C/g%3E%3C/svg%3E");
+}
+html.ql-theme-active .recommendation-panel[data-card='3005'] {
+  --ql-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath%20fill='none'%20stroke='currentColor'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='2'%20d='m12%2017.75l-6.172%203.245l1.179-6.873l-5-4.867l6.9-1l3.086-6.253l3.086%206.253l6.9%201l-5%204.867l1.179%206.873z'/%3E%3C/svg%3E");
+}
+html.ql-theme-active .recommendation-panel[data-card='3006'] {
+  --ql-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg%20fill='none'%20stroke='currentColor'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='2'%3E%3Cpath%20d='M3%209a1%201%200%200%201%201-1h16a1%201%200%200%201%201%201v2a1%201%200%200%201-1%201H4a1%201%200%200%201-1-1zm9-1v13'/%3E%3Cpath%20d='M19%2012v7a2%202%200%200%201-2%202H7a2%202%200%200%201-2-2v-7m2.5-4a2.5%202.5%200%200%201%200-5A4.8%208%200%200%201%2012%208a4.8%208%200%200%201%204.5-5a2.5%202.5%200%200%201%200%205'/%3E%3C/g%3E%3C/svg%3E");
+}
+html.ql-theme-active .recommendation-panel[data-card='3014'] {
+  --ql-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath%20fill='none'%20stroke='currentColor'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='2'%20d='M19.5%2012.572L12%2020l-7.5-7.428A5%205%200%201%201%2012%206.006a5%205%200%201%201%207.5%206.572'/%3E%3C/svg%3E");
+}
+html.ql-theme-active .recommendation-panel[data-card='3101'] {
+  --ql-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath%20fill='none'%20stroke='currentColor'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='2'%20d='m12%2017.75l-6.172%203.245l1.179-6.873l-5-4.867l6.9-1l3.086-6.253l3.086%206.253l6.9%201l-5%204.867l1.179%206.873z'/%3E%3C/svg%3E");
+}
+html.ql-theme-active .recommendation-panel[data-card='3102'] {
+  --ql-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath%20fill='none'%20stroke='currentColor'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='2'%20d='M3%2017a3%203%200%201%200%206%200a3%203%200%200%200-6%200m6%200V4h10v9M9%208h10m-3%2014l5-5m0%204.5V17h-4.5'/%3E%3C/svg%3E");
+}
+html.ql-theme-active .recommendation-panel[data-card='3103'] {
+  --ql-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg%20fill='none'%20stroke='currentColor'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='2'%3E%3Cpath%20d='m18%204l3%203l-3%203m0%2010l3-3l-3-3'/%3E%3Cpath%20d='M3%207h3a5%205%200%200%201%205%205a5%205%200%200%200%205%205h5m0-10h-5a4.98%204.98%200%200%200-3%201m-4%208a5%205%200%200%201-3%201H3'/%3E%3C/g%3E%3C/svg%3E");
+}
+html.ql-theme-active .recommendation-panel[data-card='3107'] {
+  --ql-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath%20fill='none'%20stroke='currentColor'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='2'%20d='M3%2017a3%203%200%201%200%206%200a3%203%200%200%200-6%200m6%200V4h10v9M9%208h10m-3%2013l5-5m0%205v.01M16%2016v.01'/%3E%3C/svg%3E");
+}
+html.ql-theme-active .recommendation-panel[data-card='daily'] {
+  --ql-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath%20fill='none'%20stroke='currentColor'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='2'%20d='M4%207a2%202%200%200%201%202-2h12a2%202%200%200%201%202%202v12a2%202%200%200%201-2%202H6a2%202%200%200%201-2-2zm12-4v4M8%203v4m-4%204h16'/%3E%3C/svg%3E");
+}
+html.ql-theme-active .recommendation-panel[data-card='fm'] {
+  --ql-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath%20fill='none'%20stroke='currentColor'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='2'%20d='M14%203L4.629%206.749A1%201%200%200%200%204%207.677V19a1%201%200%200%200%201%201h14a1%201%200%200%200%201-1V8a1%201%200%200%200-1-1H4.5M4%2012h16M7%2012v-2m10%206v.01M13%2016v.01'/%3E%3C/svg%3E");
+}
+html.ql-theme-active .recommendation-panel[data-card='style'] {
+  --ql-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath%20fill='none'%20stroke='currentColor'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='2'%20d='M4%2010a2%202%200%201%200%204%200a2%202%200%200%200-4%200m2-6v4m0%204v8m4-4a2%202%200%201%200%204%200a2%202%200%200%200-4%200m2-12v10m0%204v2m4-13a2%202%200%201%200%204%200a2%202%200%200%200-4%200m2-3v1m0%204v11'/%3E%3C/svg%3E");
+}
+html.ql-theme-active .recommendation-panel[data-card='new'] {
+  --ql-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg%20fill='none'%20stroke='currentColor'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='2'%3E%3Cpath%20d='M16%203.937A9%209%200%201%200%2021%2012'/%3E%3Cpath%20d='M11%2012a1%201%200%201%200%202%200a1%201%200%201%200-2%200m8-8a1%201%200%201%200%202%200a1%201%200%201%200-2%200'/%3E%3Cpath%20d='m20%204l-3.5%2010l-2.5%202'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+
+/* 管理推荐弹窗内沿用各推荐卡的标题图标色。 */
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .dialog-content [data-ql-card-key='fm'] {
+  --ql-card-heading-icon: var(--ql-icon-personal-fm);
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .dialog-content [data-ql-card-key='daily'] {
+  --ql-card-heading-icon: var(--ql-icon-recommend);
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .dialog-content [data-ql-card-key='style'] {
+  --ql-card-heading-icon: var(--ql-icon-explore);
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .dialog-content [data-ql-card-key='3001'] {
+  --ql-card-heading-icon: var(--ql-icon-free-listen);
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .dialog-content [data-ql-card-key='3004'] {
+  --ql-card-heading-icon: var(--ql-icon-listen-together);
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .dialog-content [data-ql-card-key='3005'] {
+  --ql-card-heading-icon: var(--ql-icon-discover-flow);
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .dialog-content [data-ql-card-key='3006'] {
+  --ql-card-heading-icon: var(--ql-icon-new-song);
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .dialog-content [data-ql-card-key='3014'] {
+  --ql-card-heading-icon: var(--ql-heart);
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .dialog-content [data-ql-card-key='3101'] {
+  --ql-card-heading-icon: var(--ql-star);
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .dialog-content [data-ql-card-key='3102'] {
+  --ql-card-heading-icon: var(--ql-icon-explore);
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .dialog-content [data-ql-card-key='3103'] {
+  --ql-card-heading-icon: var(--ql-icon-listen-together);
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .dialog-content [data-ql-card-key='3107'] {
+  --ql-card-heading-icon: var(--ql-icon-free-listen);
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .dialog-content [data-ql-card-key='new'] {
+  --ql-card-heading-icon: var(--ql-icon-new-song);
+}
+
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .dialog-content [data-ql-card-key] > svg {
+  color: var(--ql-card-heading-icon, var(--color-text-secondary)) !important;
+}
+
+/* ── 首页私人 FM：主题化唱片与浅色玻璃卡 ─────────────────────────────── */
+
+/*
+ * 2.3.4 的 FM 推荐卡自带深色渐变，和晴岚的浅色纸面体系脱节。
+ * 参考轻盈唱片机的层次：浅色下是带主题柔光的玻璃卡与亮色唱片，
+ * 深色下则收敛为深色主题玻璃，不改动组件布局和交互结构。
+ */
+html.ql-theme-active .recommendation-panel[data-card='fm'] .radio-card {
+  border: 1px solid color-mix(in srgb, var(--ql-accent) 18%, rgba(255, 255, 255, 0.9)) !important;
+  border-radius: 24px !important;
+  background:
+    radial-gradient(
+      circle at 86% 16%,
+      color-mix(in srgb, var(--ql-accent) 30%, transparent) 0%,
+      rgba(255, 255, 255, 0) 48%
+    ),
+    radial-gradient(
+      circle at 64% 102%,
+      color-mix(in srgb, var(--ql-accent-2) 22%, transparent) 0%,
+      transparent 60%
+    ),
+    linear-gradient(
+      150deg,
+      rgba(255, 255, 255, 0.7) 0%,
+      color-mix(in srgb, var(--ql-accent) 15%, rgba(255, 255, 255, 0.42)) 54%,
+      color-mix(in srgb, var(--ql-accent-2) 24%, rgba(255, 255, 255, 0.2)) 100%
+    ) !important;
+  box-shadow:
+    0 16px 34px color-mix(in srgb, var(--ql-accent) 18%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.76) !important;
+  -webkit-backdrop-filter: var(--ql-blur-sm);
+  backdrop-filter: var(--ql-blur-sm);
+}
+
+html.ql-theme-active.dark .recommendation-panel[data-card='fm'] .radio-card {
+  border-color: color-mix(in srgb, var(--ql-accent) 28%, rgba(255, 255, 255, 0.1)) !important;
+  background:
+    radial-gradient(
+      circle at 84% 14%,
+      color-mix(in srgb, var(--ql-accent) 32%, transparent) 0%,
+      transparent 48%
+    ),
+    radial-gradient(
+      circle at 62% 98%,
+      color-mix(in srgb, var(--ql-accent-2) 22%, transparent) 0%,
+      transparent 62%
+    ),
+    linear-gradient(
+      155deg,
+      color-mix(in srgb, var(--ql-accent) 16%, rgba(20, 31, 46, 0.72)) 0%,
+      color-mix(in srgb, var(--ql-accent) 24%, rgba(15, 27, 41, 0.58)) 56%,
+      color-mix(in srgb, var(--ql-accent-2) 18%, rgba(12, 22, 36, 0.42)) 100%
+    ) !important;
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+html.ql-theme-active .recommendation-panel[data-card='fm'] .radio-card .radio-mode-switch {
+  --color-text-main: var(--ql-text) !important;
+  --color-text-secondary: var(--ql-muted) !important;
+  --color-primary-text: var(--ql-accent-strong) !important;
+  --control-muted-bg: color-mix(in srgb, var(--ql-text) 6%, transparent) !important;
+  --control-border: transparent !important;
+  --control-active-bg: color-mix(in srgb, var(--ql-accent) 18%, rgba(255, 255, 255, 0.56)) !important;
+  --control-active-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ql-accent) 22%, transparent) !important;
+  --row-hover-bg: var(--ql-hover-bg) !important;
+}
+
+html.ql-theme-active.dark .recommendation-panel[data-card='fm'] .radio-card .radio-mode-switch {
+  --color-text-main: #f0f8ff !important;
+  --color-text-secondary: color-mix(in srgb, var(--ql-text) 72%, transparent) !important;
+  --color-primary-text: var(--ql-accent) !important;
+  --control-muted-bg: rgba(255, 255, 255, 0.08) !important;
+  --control-active-bg: color-mix(in srgb, var(--ql-accent) 24%, rgba(255, 255, 255, 0.1)) !important;
+  --control-active-shadow: none !important;
+}
+
+html.ql-theme-active .recommendation-panel[data-card='fm'] .radio-title {
+  color: var(--ql-text) !important;
+  font-size: 28px !important;
+  letter-spacing: -0.045em !important;
+  text-shadow: none !important;
+}
+
+html.ql-theme-active .recommendation-panel[data-card='fm'] .radio-subtitle {
+  color: var(--ql-muted) !important;
+  font-weight: 500 !important;
+}
+
+html.ql-theme-active .recommendation-panel[data-card='fm'] .radio-bars span {
+  background: color-mix(in srgb, var(--ql-accent-strong) 60%, transparent) !important;
+}
+
+html.ql-theme-active .recommendation-panel[data-card='fm'] .radio-bars span:nth-child(3n) {
+  opacity: 0.56;
+}
+
+html.ql-theme-active .recommendation-panel[data-card='fm'] .radio-dislike,
+html.ql-theme-active .recommendation-panel[data-card='fm'] .radio-dislike:hover:not(:disabled) {
+  color: color-mix(in srgb, var(--ql-text) 68%, transparent) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.ql-theme-active .recommendation-panel[data-card='fm'] .radio-dislike:hover:not(:disabled) {
+  color: var(--ql-text) !important;
+}
+
+html.ql-theme-active .recommendation-panel[data-card='fm'] .radio-play {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--ql-accent) 88%, #ffffff),
+    var(--ql-accent)
+  ) !important;
+  color: var(--ql-on-primary) !important;
+  box-shadow:
+    0 8px 20px color-mix(in srgb, var(--ql-accent) 30%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36) !important;
+}
+
+html.ql-theme-active .recommendation-panel[data-card='fm'] .radio-play:hover:not(.is-loading) {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--ql-accent) 78%, #ffffff),
+    color-mix(in srgb, var(--ql-accent) 88%, #ffffff)
+  ) !important;
+}
+
+html.ql-theme-active .recommendation-panel[data-card='fm'] .radio-vinyl {
+  padding: 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.72) !important;
+  background:
+    radial-gradient(
+      circle at center,
+      transparent 0 57%,
+      rgba(255, 255, 255, 0.38) 58% 59.5%,
+      transparent 60% 67%,
+      rgba(255, 255, 255, 0.18) 68% 69.5%,
+      transparent 70%
+    ),
+    repeating-radial-gradient(
+      circle at center,
+      rgba(255, 255, 255, 0.24) 0 1px,
+      transparent 1.5px 5px
+    ),
+    conic-gradient(
+      from 220deg,
+      color-mix(in srgb, var(--ql-accent) 82%, #ffffff) 0%,
+      color-mix(in srgb, var(--ql-accent-2) 68%, #dffbff) 34%,
+      color-mix(in srgb, var(--ql-accent) 76%, #75d5f5) 58%,
+      color-mix(in srgb, var(--ql-accent-3) 30%, var(--ql-accent)) 76%,
+      color-mix(in srgb, var(--ql-accent) 82%, #ffffff) 100%
+    ) !important;
+  box-shadow:
+    0 10px 24px color-mix(in srgb, var(--ql-accent) 20%, transparent),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.28) !important;
+}
+
+html.ql-theme-active.dark .recommendation-panel[data-card='fm'] .radio-vinyl {
+  border-color: color-mix(in srgb, var(--ql-accent) 28%, rgba(255, 255, 255, 0.12)) !important;
+  background:
+    radial-gradient(
+      circle at center,
+      transparent 0 57%,
+      rgba(255, 255, 255, 0.16) 58% 59.5%,
+      transparent 60% 67%,
+      rgba(255, 255, 255, 0.08) 68% 69.5%,
+      transparent 70%
+    ),
+    repeating-radial-gradient(
+      circle at center,
+      rgba(255, 255, 255, 0.12) 0 1px,
+      transparent 1.5px 5px
+    ),
+    conic-gradient(
+      from 220deg,
+      color-mix(in srgb, var(--ql-accent) 48%, var(--ql-card-fill)) 0%,
+      color-mix(in srgb, var(--ql-accent-2) 42%, var(--ql-card-fill)) 34%,
+      color-mix(in srgb, var(--ql-accent) 44%, var(--ql-card-fill)) 58%,
+      color-mix(in srgb, var(--ql-accent-3) 26%, var(--ql-accent)) 76%,
+      color-mix(in srgb, var(--ql-accent) 48%, var(--ql-card-fill)) 100%
+    ) !important;
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.28),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08) !important;
+}
+
+/* 当前 FM 唱片：播放时匀速旋转，暂停时停在当前角度。 */
+html.ql-theme-active .recommendation-panel[data-card='fm'] .radio-disc.is-current .radio-vinyl-core {
+  animation: ql-fm-vinyl-spin 18s linear infinite !important;
+  animation-play-state: paused !important;
+  transform-origin: 50% 50% !important;
+}
+
+html.ql-theme-active .recommendation-panel[data-card='fm'] .radio-disc.is-current .radio-vinyl-core.is-spinning {
+  animation-play-state: running !important;
+}
+
+@keyframes ql-fm-vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }

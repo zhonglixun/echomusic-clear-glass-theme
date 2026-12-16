@@ -68,7 +68,7 @@ test("registers exactly the two public themes", async () => {
   assert.match(sky.variants.dark.background.gradient, /#0a1422/);
 });
 
-test("shortcut palette keeps nine unique functional colors", () => {
+test("shortcut palette keeps twelve unique functional colors", () => {
   const keys = [
     "home",
     "explore",
@@ -79,6 +79,9 @@ test("shortcut palette keeps nine unique functional colors", () => {
     "ranking",
     "purchased",
     "listen-together",
+    "playlist-categories",
+    "new-song",
+    "artist-recommendations",
   ];
 
   for (const selector of [
@@ -92,10 +95,10 @@ test("shortcut palette keeps nine unique functional colors", () => {
     const end = css.indexOf("}", start);
     const block = css.slice(start, end);
     const colors = [...block.matchAll(/--ql-icon-([a-z-]+):\s*(#[0-9a-f]{6});/gi)];
-    assert.equal(colors.length, 9, `${selector} must define nine colors`);
+    assert.equal(colors.length, 12, `${selector} must define twelve colors`);
     assert.equal(
       new Set(colors.map((match) => match[2].toLowerCase())).size,
-      9,
+      12,
       `${selector} colors must be unique`,
     );
     assert.deepEqual(
@@ -117,7 +120,7 @@ test("critical CSS contracts remain active", () => {
   assert.match(css, /\.feature-icon\.gradient-primary/);
   assert.match(css, /\.feature-icon\.gradient-secondary::before/);
   assert.match(css, /\.dark\[data-ql-tint='sky'\] \.theme-background-base/);
-  assert.match(css, /\.dark\[data-ql-tint='sky'\] \.theme-background-image/);
+  assert.match(css, /\.app-tooltip-surface/);
   assert.match(css, /data-ql-shadow='off'/);
   assert.match(css, /--ql-blur-sm:/);
   assert.doesNotMatch(css, /data-ql-perf='on'\]\s*\*/);
@@ -138,5 +141,15 @@ test("semantic icon colors cover repeated sidebar surfaces", () => {
   assert.match(css, /data-titlebar-key\*='"tasks"'/);
   assert.match(css, /titlebar-more-row\[data-titlebar-key\*='"free-listen"'\]/);
   assert.match(script, /更多应用.*固定到顶栏/);
+  assert.match(script, /歌曲推荐.*home/);
+  assert.match(script, /分类歌单.*playlist-categories/);
+  assert.match(script, /新歌速递.*new-song/);
+  assert.match(script, /歌手推荐.*artist-recommendations/);
+  assert.match(css, /\.recommendation-panel/);
+  assert.match(css, /\.playlist-collection-section/);
+  assert.match(css, /\.recommendation-panel h3::before/);
+  assert.match(css, /\.dialog-content\.add-to-dialog \.add-to-queue/);
+  assert.match(css, /\[data-ql-card-key\]/);
+  assert.match(script, /DISCOVERY_CARD_KEY_BY_TITLE/);
 });
 
