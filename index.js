@@ -45,6 +45,20 @@ const DISCOVERY_CARD_KEY_BY_TITLE = {
 };
 
 const UPDATE_NOTES = {
+  '1.9.1': {
+    title: '晴岚 · 1.9.1',
+    summary: '重构背景色场、卡片与播放栏材质层级，让四套外观更清透、更有空间层次。',
+    repo: 'https://github.com/zhonglixun/echomusic-clear-glass-theme',
+    items: [
+      '背景改为更干净的冷调色场，提高天青、薄荷与晴空蓝的色彩存在感，去掉容易发灰的暖色和紫色叠层。',
+      '大内容面板改为明亮奶雾面，仅保留极淡边线和顶部受光；独立小卡片继续保留柔和轮廓与轻阴影。',
+      '播放栏改为更透明的悬浮玻璃，使用独立的 12px 模糊、清晰内缘和更深扩散阴影，与哑光卡片拉开层次。',
+      '统一卡片内部 hover：浅色使用明亮主题雾面，深色使用薄透主题色，并加入细边提示，不再出现灰暗色块。',
+      '降低私人 FM 内卡的蓝色浓度和阴影重量，回归清透冰蓝玻璃，与外层奶雾面板保持同一材质体系。',
+      '推荐面板的数字徽标、播放与筛选按钮改为主题浅色点缀，右上角添加入口去掉虚线并改为奶雾按钮。',
+      '薄荷／晴空 × 浅色／深色四套主题同步更新，晴空深色继续保持独立蓝灰体系，不混入薄荷绿。',
+    ],
+  },
   '1.9.0': {
     title: '晴岚 · 1.9.0',
     summary: '适配 EchoMusic 2.3.4 新版界面，并重做首页私人 FM 与推荐面板图标体系。',
@@ -299,15 +313,13 @@ const PRESETS = [
     darkFloatingSecondary: '#a8c4c8',
     darkFloatingBorder: '#2c4b52',
     darkGradient:
-      'linear-gradient(135deg, #0a1c22 0%, #102830 42%, #122b36 72%, #0b1c24 100%)',
+      'linear-gradient(152deg, #081a20 0%, #0d242c 42%, #112c35 72%, #0a1c23 100%)',
     description: '薄荷青背景与浅绿点缀。',
     gradient: layeredBackground(
-      'radial-gradient(ellipse 155% 32% at 16% -10%, rgba(85,188,236,0.26) 0%, rgba(255,255,255,0.21) 43%, transparent 82%)',
-      'radial-gradient(ellipse 118% 26% at 96% 4%, rgba(143,180,232,0.19) 0%, rgba(255,255,255,0.17) 45%, transparent 84%)',
-      'radial-gradient(ellipse 146% 34% at 33% 110%, rgba(96,225,183,0.28) 0%, rgba(255,255,255,0.16) 44%, transparent 84%)',
-      'radial-gradient(ellipse 96% 24% at 102% 92%, rgba(245,188,161,0.11) 0%, rgba(255,255,255,0.12) 42%, transparent 86%)',
-      'radial-gradient(ellipse 138% 32% at 55% 47%, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.11) 52%, transparent 88%)',
-      'linear-gradient(177deg, #c6e8f8 0%, #d9f0fb 12%, #edf8fc 30%, #fbfdfd 48%, #f4fcf8 64%, #e6f9ef 82%, #eafbf3 100%)',
+      'radial-gradient(ellipse 88% 60% at 8% -10%, rgba(77,178,228,0.42) 0%, rgba(77,178,228,0.14) 38%, transparent 74%)',
+      'radial-gradient(ellipse 76% 52% at 102% 6%, rgba(99,161,235,0.28) 0%, rgba(99,161,235,0.08) 44%, transparent 78%)',
+      'radial-gradient(ellipse 90% 50% at 22% 112%, rgba(70,207,164,0.38) 0%, rgba(70,207,164,0.12) 45%, transparent 80%)',
+      'linear-gradient(162deg, #c8e8f8 0%, #daf1fb 16%, #eaf8fc 34%, #f6fdfc 50%, #eefaf5 68%, #dcf4e9 100%)',
     ),
   },
   {
@@ -341,16 +353,13 @@ const PRESETS = [
     darkFloatingSecondary: '#afc1d9',
     darkFloatingBorder: '#2d4563',
     darkGradient:
-      'linear-gradient(135deg, #0a1422 0%, #0f1d30 42%, #14243b 72%, #0c1828 100%)',
+      'linear-gradient(152deg, #0a1422 0%, #0d1c31 42%, #13243e 72%, #0a182b 100%)',
     description: '天青蓝背景与蓝色点缀。',
     gradient: layeredBackground(
-      'radial-gradient(ellipse 155% 32% at 14% -10%, rgba(94,156,234,0.28) 0%, rgba(255,255,255,0.20) 43%, transparent 82%)',
-      'radial-gradient(ellipse 122% 27% at 95% 2%, rgba(126,202,238,0.20) 0%, rgba(255,255,255,0.17) 45%, transparent 84%)',
-      'radial-gradient(ellipse 146% 34% at 31% 110%, rgba(125,158,232,0.22) 0%, rgba(255,255,255,0.17) 44%, transparent 84%)',
-      'radial-gradient(ellipse 102% 25% at 103% 90%, rgba(199,176,236,0.16) 0%, rgba(255,255,255,0.12) 43%, transparent 86%)',
-      'radial-gradient(ellipse 96% 22% at 84% 105%, rgba(245,185,165,0.10) 0%, rgba(255,255,255,0.11) 42%, transparent 88%)',
-      'radial-gradient(ellipse 140% 32% at 56% 47%, rgba(255,255,255,0.31) 0%, rgba(255,255,255,0.11) 52%, transparent 88%)',
-      'linear-gradient(177deg, #c6e2fa 0%, #d9ecfc 12%, #eef7fe 30%, #fbfdff 48%, #f5f7ff 64%, #e9efff 82%, #edf2ff 100%)',
+      'radial-gradient(ellipse 88% 60% at 6% -10%, rgba(78,143,236,0.44) 0%, rgba(78,143,236,0.14) 38%, transparent 74%)',
+      'radial-gradient(ellipse 78% 54% at 100% 4%, rgba(116,148,241,0.30) 0%, rgba(116,148,241,0.09) 44%, transparent 78%)',
+      'radial-gradient(ellipse 90% 52% at 24% 112%, rgba(104,162,238,0.36) 0%, rgba(104,162,238,0.11) 46%, transparent 80%)',
+      'linear-gradient(162deg, #c5e1fb 0%, #d7ebfd 16%, #eaf5ff 34%, #f8fcff 50%, #edf4ff 68%, #dfe8ff 100%)',
     ),
   },
 ];
