@@ -45,6 +45,19 @@ const DISCOVERY_CARD_KEY_BY_TITLE = {
 };
 
 const UPDATE_NOTES = {
+  '2.0.0': {
+    title: '晴岚 · 2.0.0',
+    summary: '新图标、新的私人 FM，还有更方便的配色入口。已保留你的主题和设置。',
+    repo: 'https://github.com/zhonglixun/echomusic-clear-glass-theme',
+    items: [
+      '私人 FM 和首页共用山岚背景、玻璃播控卡与唱片。播放时只有当前唱片旋转。',
+      '首次启用可直接在插件卡里选色，也可以跳过。以后点插件「设置」就能切换配色或调整外观。',
+      '重新排布推荐页和播放栏。常态收起三个 OFF 角标，悬停或键盘聚焦时仍可查看。',
+      '修复新歌速递的整块底色，让主题渐变自然延续到歌曲列表。',
+      '区分歌手、专辑、歌单与 MV 的排版，优化搜索、榜单、菜单及空白页。',
+      '修复面板雾白度调节，加入实时预览。性能模式下暂停 FM 装饰和旋转，关闭后恢复原有偏好。',
+    ],
+  },
   '1.9.1': {
     title: '晴岚 · 1.9.1',
     summary: '重构背景色场、卡片与播放栏材质层级，让四套外观更清透、更有空间层次。',
@@ -109,12 +122,15 @@ const UPDATE_NOTICE_CSS = `
     display: grid;
     place-items: center;
     padding: 20px;
-    background: color-mix(in srgb, var(--ql-text, #17363d) 13%, transparent);
+    background: rgba(10, 24, 42, .29);
   }
 
   .qle-update-dialog {
     position: relative;
-    width: min(430px, calc(100vw - 40px));
+    width: min(456px, calc(100vw - 40px));
+    max-height: calc(100dvh - 40px);
+    overflow: auto;
+    overscroll-behavior: contain;
     box-sizing: border-box;
     padding: 24px 24px 20px;
     border: 1px solid var(--ql-card-edge, rgba(63, 99, 108, 0.18));
@@ -125,9 +141,45 @@ const UPDATE_NOTICE_CSS = `
     font-family: inherit;
   }
 
+  .qle-update-header {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding-right: 24px;
+  }
+
+  .qle-update-more {
+    margin: 0 0 12px;
+    color: var(--qle-link, var(--ql-accent-strong, #2d60a8));
+    font-size: 13px;
+  }
+
+  .qle-update-more summary {
+    cursor: pointer;
+    width: fit-content;
+    padding: 5px 0;
+    font-weight: 600;
+  }
+
+  .qle-update-more[open] .qle-update-list { margin-top: 8px; }
+
+  .qle-update-dialog :is(summary, a, button):focus-visible {
+    outline: 2px solid var(--ql-accent-strong, #2d60a8);
+    outline-offset: 2px;
+  }
+
+  html.dark .qle-update-dialog {
+    background: var(--ql-update-surface, #142338);
+    color: var(--ql-text, #edfafa);
+    --qle-caption: var(--ql-muted, #b2c5dd);
+    --qle-link: var(--ql-accent-strong, #97c8ff);
+  }
+
+  html[data-ql-shadow="off"] .qle-update-dialog { box-shadow: none; }
+
   .qle-update-kicker {
-    margin-bottom: 6px;
-    color: var(--ql-accent-strong, #2d60a8);
+    margin-bottom: 3px;
+    color: var(--qle-link, var(--ql-accent-strong, #2d60a8));
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -142,7 +194,7 @@ const UPDATE_NOTICE_CSS = `
 
   .qle-update-summary {
     margin: 8px 0 16px;
-    color: var(--ql-muted, #587177);
+    color: var(--qle-caption, var(--ql-muted, #587177));
     font-size: 13px;
     line-height: 1.65;
   }
@@ -150,7 +202,7 @@ const UPDATE_NOTICE_CSS = `
   .qle-update-list {
     display: grid;
     gap: 9px;
-    margin: 0 0 20px;
+    margin: 0 0 12px;
     padding: 0;
     list-style: none;
   }
@@ -158,8 +210,8 @@ const UPDATE_NOTICE_CSS = `
   .qle-update-item {
     position: relative;
     padding-left: 16px;
-    color: var(--ql-text, #17363d);
-    font-size: 12px;
+    color: inherit;
+    font-size: 13px;
     line-height: 1.6;
   }
 
@@ -175,6 +227,8 @@ const UPDATE_NOTICE_CSS = `
   }
 
   .qle-update-footer {
+    padding-top: 12px;
+    border-top: 1px solid var(--ql-hairline, rgba(80, 120, 150, .15));
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -185,8 +239,8 @@ const UPDATE_NOTICE_CSS = `
   .qle-update-feedback {
     min-width: 0;
     margin: 0;
-    color: var(--ql-muted, #587177);
-    font-size: 11px;
+    color: var(--qle-caption, var(--ql-muted, #587177));
+    font-size: 12px;
     line-height: 1.55;
   }
 
@@ -204,7 +258,7 @@ const UPDATE_NOTICE_CSS = `
     padding: 8px 16px;
     border: 1px solid var(--ql-card-edge, rgba(63, 99, 108, 0.18));
     border-radius: 999px;
-    color: var(--ql-text, #17363d);
+    color: inherit;
     background: transparent;
     text-decoration: none;
     font-size: 13px;
@@ -226,7 +280,7 @@ const UPDATE_NOTICE_CSS = `
     border: 0;
     border-radius: 999px;
     color: var(--ql-on-primary, #ffffff);
-    background: var(--ql-accent, #4c87d8);
+    background: var(--ql-accent-strong, #2d60a8);
     cursor: pointer;
     font: inherit;
     font-size: 13px;
@@ -235,7 +289,7 @@ const UPDATE_NOTICE_CSS = `
   }
 
   .qle-update-confirm:hover {
-    background: var(--ql-accent-strong, #2d60a8);
+    background: color-mix(in srgb, var(--ql-accent-strong, #2d60a8) 87%, var(--ql-text, #16363d));
   }
 
   .qle-update-close {
@@ -248,7 +302,7 @@ const UPDATE_NOTICE_CSS = `
     place-items: center;
     border: 0;
     border-radius: 8px;
-    color: var(--ql-muted, #587177);
+    color: var(--qle-caption, var(--ql-muted, #587177));
     background: transparent;
     cursor: pointer;
     font: inherit;
@@ -256,11 +310,12 @@ const UPDATE_NOTICE_CSS = `
   }
 
   .qle-update-close:hover {
-    color: var(--ql-text, #17363d);
+    color: inherit;
     background: color-mix(in srgb, var(--ql-accent, #4c87d8) 9%, transparent);
   }
 `;
 
+let disposeWelcome = null;
 let updateNoticeTimer = 0;
 let updateNoticeDispose = null;
 let updateNoticeCssDispose = null;
@@ -461,28 +516,18 @@ function validateSettings(value) {
 
 function createSettingsComponent(ctx, preset) {
   const { defineComponent, h, ref, nextTick, onMounted } = ctx.vue;
-  const rootRef = ref(null);
-
-  const rowStyle =
-    'display:grid;gap:6px;min-width:0';
-  const labelStyle = 'display:grid;gap:3px;min-width:0';
-  const titleStyle = 'font-size:13px;font-weight:600';
-  const hintStyle = 'font-size:11px;opacity:.58;line-height:1.55';
-  const rangeStyle =
-    `width:100%;accent-color:${preset.accent};height:18px;margin:0;cursor:pointer`;
-
-  const settingRow = (title, hint, control) =>
-    h('div', { style: rowStyle }, [
-      h('div', { style: labelStyle }, [
-        h('span', { style: titleStyle }, title),
-        h('span', { style: hintStyle }, hint),
-      ]),
-      control,
-    ]);
+  const regions = [
+    ['iconSidebar', '音乐菜单与歌单', '含折叠窄轨、菜单布局和歌单工具'],
+    ['iconShortcuts', '常用功能', '含「添加快捷入口」面板中的功能图标'],
+    ['iconTitlebar', '顶部工具', '含「更多应用」和固定到顶栏的入口'],
+    ['iconPlayer', '播放栏操作', '悬停和激活时使用主题色'],
+    ['iconContent', '内容区', '推荐入口和歌曲操作'],
+  ];
 
   return defineComponent({
     name: 'QinglanThemeSettings',
     setup() {
+      const rootRef = ref(null);
       const theme = ctx.theme.useTheme();
       const current = () => normalizeSettings(theme.settings.value);
       const patch = (value) => theme.updateSettings({ ...current(), ...value });
@@ -494,144 +539,149 @@ function createSettingsComponent(ctx, preset) {
         });
       });
 
-      const slider = (key, min, max, suffix = '%') => {
-        const value = current()[key];
-        return h('div', { style: 'display:flex;align-items:center;gap:10px' }, [
+      const label = (title, hint) => h('div', { class: 'ql-setting-label' }, [
+        h('span', title),
+        hint ? h('small', hint) : null,
+      ]);
+
+      const switchRow = (settings, key, title, hint, disabled = false) =>
+        h('div', { class: 'ql-setting-row', key }, [
+          label(title, disabled ? '已暂停，原设置为' + (settings[key] ? '开' : '关') : hint),
+          h('button', {
+            type: 'button',
+            class: 'ql-theme-switch',
+            role: 'switch',
+            'aria-checked': String(!disabled && settings[key]),
+            'aria-label': title,
+            disabled,
+            onClick: () => patch({ [key]: !current()[key] }),
+          }, [
+            h('span', { class: 'ql-theme-switch-track' }, [
+              h('span', { class: 'ql-theme-switch-knob' }),
+            ]),
+            h('span', { class: 'ql-theme-switch-state' }, disabled ? '停' : settings[key] ? '开' : '关'),
+          ]),
+        ]);
+
+      const slider = (settings, key, title, min, max, disabled = false) =>
+        h('label', { class: 'ql-setting-row ql-setting-range', key }, [
+          h('span', title),
           h('input', {
             type: 'range',
-            min: String(min),
-            max: String(max),
-            step: '1',
-            value: String(value),
-            'aria-label': key,
-            style: rangeStyle,
+            min, max, step: 1, disabled,
+            style: { '--ql-progress': ((settings[key] - min) / (max - min) * 100) + '%' },
+            value: settings[key],
+            'aria-label': title,
+            'aria-valuetext': settings[key] + '%',
             onInput: (event) => patch({ [key]: Number(event.target.value) }),
           }),
-          h(
-            'span',
-            {
-              style:
-                'font-size:11px;font-variant-numeric:tabular-nums;opacity:.62;min-width:34px;text-align:right',
-            },
-            `${value}${suffix}`,
-          ),
+          h('span', { class: 'ql-setting-value' }, settings[key] + '%'),
+        ]);
+
+      const sample = () => h('div', { class: 'ql-material-sample', 'aria-hidden': 'true' }, [
+        h('div', { class: 'ql-sample-card' }, [
+          h('span', { class: 'ql-cover-sample' }),
+          label(preset.title, '实时预览'),
+        ]),
+        h('div', { class: 'ql-sample-bar' }, [
+          h('i'), h('span'), h('i'),
+        ]),
+      ]);
+
+      return () => {
+        const settings = current();
+        const perf = settings.performanceMode;
+        return h('div', { ref: rootRef, class: 'ql-appearance' }, [
+          sample(),
+          h('section', [
+            h('h3', '材质'),
+            switchRow(settings, 'performanceMode', '性能模式',
+              perf ? '已暂停光感、阴影、透光与装饰动效，关闭后恢复。' : '减少模糊、阴影和装饰动效。'),
+            slider(settings, 'surface', '面板雾白度', 32, 82),
+            slider(settings, 'glow', '氛围光感', 0, 100, perf),
+            switchRow(settings, 'softShadow', '卡片立体阴影', '', perf),
+          ]),
+          h('section', [
+            h('h3', '播放栏'),
+            switchRow(settings, 'playerGlass', '播放栏透光', '关闭后使用实色背景。', perf),
+          ]),
+          h('section', [
+            h('h3', '图标'),
+            switchRow(settings, 'colorfulIcons', '多彩图标点缀', '收藏和星标保留状态色。'),
+            h('details', { class: 'ql-region-options' }, [
+              h('summary', settings.colorfulIcons ? '分区设置' : '分区设置 · 已暂停'),
+              ...regions.map(([key, title, hint]) =>
+                switchRow(settings, key, title, hint, !settings.colorfulIcons)),
+            ]),
+          ]),
         ]);
       };
-
-      const switchRow = (title, hint, key, disabled = false, compact = false) =>
-        h(
-          'div',
-          {
-            style: [
-              'display:flex;align-items:center;justify-content:space-between;gap:16px;min-width:0',
-              compact ? 'min-height:34px' : 'min-height:48px',
-              disabled ? 'opacity:.42' : '',
-            ].join(';'),
-          },
-          [
-            h('div', { style: 'display:grid;gap:3px;min-width:0' }, [
-              h('span', { style: `font-size:${compact ? 12 : 13}px;font-weight:${compact ? 500 : 600}` }, title),
-              hint
-                ? h('span', { style: 'font-size:11px;opacity:.58;line-height:1.55' }, hint)
-                : null,
-            ]),
-            h(
-              'button',
-              {
-                type: 'button',
-                class: 'ql-theme-switch',
-                role: 'switch',
-                'aria-checked': String(Boolean(current()[key])),
-                'aria-label': title,
-                disabled,
-                onClick: () => patch({ [key]: !current()[key] }),
-              },
-              [
-                h('span', { class: 'ql-theme-switch-track' }, [
-                  h('span', { class: 'ql-theme-switch-knob' }),
-                ]),
-                h(
-                  'span',
-                  { class: 'ql-theme-switch-state' },
-                  current()[key] ? '开' : '关',
-                ),
-              ],
-            ),
-          ],
-        );
-
-      return () =>
-        h('div', { ref: rootRef, style: 'display:grid;gap:16px;padding:4px 0 8px' }, [
-          switchRow(
-            '性能模式',
-            '一键关闭残留毛玻璃、装饰光层、卡片阴影和播放栏透光；默认关闭。',
-            'performanceMode',
-          ),
-          settingRow('面板雾白度', '提高后卡片更实，降低后更通透。', slider('surface', 32, 82)),
-          settingRow('氛围光感', '只影响背景柔光，不影响文字对比度。', slider('glow', 0, 100)),
-          switchRow(
-            '卡片立体阴影',
-            '只为独立卡片、封面与真实浮层添加克制的双层投影；关闭后恢复平面材质。',
-            'softShadow',
-          ),
-          switchRow(
-            '播放栏透光',
-            '开启后承接后方背景与两侧主题柔光；关闭后使用更实心的云母底色。',
-            'playerGlass',
-          ),
-          switchRow(
-            '多彩图标点缀（总开关）',
-            '只控制指定区域内导航与入口图标的装饰色；实际收藏红心、星标等状态色始终保留。',
-            'colorfulIcons',
-          ),
-          h(
-            'div',
-            {
-              style:
-                'display:grid;gap:3px;margin-top:-5px;padding:2px 0 2px 13px',
-            },
-            [
-              h('span', { style: 'font-size:10px;font-weight:600;letter-spacing:.08em;opacity:.48' }, '分区控制'),
-              switchRow(
-                '侧栏 · 音乐菜单与歌单',
-                '「音乐菜单」、侧边栏布局面板和折叠窄轨中的对应图标，以及歌单标题旁的刷新、添加和排序按钮。',
-                'iconSidebar',
-                !current().colorfulIcons,
-                true,
-              ),
-              switchRow(
-                '侧栏 · 常用功能',
-                '「常用功能」列表与「添加快捷入口」面板中的功能图标及「＋」添加入口；自定义入口保留原生色。',
-                'iconShortcuts',
-                !current().colorfulIcons,
-                true,
-              ),
-              switchRow(
-                '标题栏 · 顶部工具',
-                '顶部工具栏与「更多应用」菜单中的功能图标，以及搜索框放大镜；固定到顶栏后保持同一颜色。',
-                'iconTitlebar',
-                !current().colorfulIcons,
-                true,
-              ),
-              switchRow(
-                '播放栏 · 操作图标',
-                '悬停、按下或激活时转为主题色；静止状态沿用原生对比度，收藏红心保持红色。',
-                'iconPlayer',
-                !current().colorfulIcons,
-                true,
-              ),
-              switchRow(
-                '内容区 · 入口与歌曲操作',
-                '排行榜卡片的点缀色、「外观调整」入口，以及歌曲行操作的悬停反馈。',
-                'iconContent',
-                !current().colorfulIcons,
-                true,
-              ),
-            ],
-          ),
-        ]);
     },
   });
+}
+
+// 唱片的无障碍名称含完整曲名。用它验证分隔位置，避免拆开曲名里的「 · 」。
+function fmTrackParts(label, subtitle) {
+  const name = /^(?:播放|暂停) (.+)$/.exec(label || '')?.[1];
+  if (!name || !subtitle.startsWith(name + ' · ')) return null;
+  const artist = subtitle.slice(name.length + 3).trim();
+  return artist ? [name, artist] : null;
+}
+
+function observeFmLabels() {
+  let current = null;
+  const reset = () => {
+    if (!current) return;
+    delete current.dataset.qlSong;
+    delete current.dataset.qlArtist;
+    current = null;
+  };
+  const sync = (panel) => {
+    const text = panel.querySelector('.radio-subtitle');
+    const disc = panel.querySelector('.radio-disc.is-current button.radio-vinyl');
+    const parts = text && fmTrackParts(disc?.getAttribute('aria-label'), text.textContent);
+    if (!parts || text !== current) reset();
+    if (!parts) return;
+    current = text;
+    if (text.dataset.qlSong !== parts[0]) text.dataset.qlSong = parts[0];
+    if (text.dataset.qlArtist !== parts[1]) text.dataset.qlArtist = parts[1];
+  };
+
+  // 页面切换与推荐重排只看直接子项。深层观察限制在 FM，避开列表和播放进度。
+  let panel = null;
+  const track = new MutationObserver(() => { if (panel) sync(panel); });
+  const attach = () => {
+    layout.disconnect();
+    const main = document.querySelector('.main-content');
+    const outlet = main?.querySelector(':scope > div.flex-1');
+    const cards = outlet?.querySelector('.home-cards');
+    const fmView = outlet?.querySelector('.personal-fm-view');
+    for (const el of [main, outlet, cards, fmView]) {
+      if (el) layout.observe(el, { childList: true });
+    }
+    const next = fmView?.querySelector('.fm-play-section')
+      ?? cards?.querySelector('.recommendation-panel[data-card="fm"]')
+      ?? null;
+    if (next !== panel) {
+      track.disconnect();
+      reset();
+      panel = next;
+      if (panel) {
+        track.observe(panel, {
+          childList: true, subtree: true, characterData: true,
+          attributes: true, attributeFilter: ['aria-label'],
+        });
+        sync(panel);
+      }
+    }
+  };
+  const layout = new MutationObserver(attach);
+  attach();
+  return () => {
+    layout.disconnect();
+    track.disconnect();
+    reset();
+  };
 }
 
 let activeOwner = null;
@@ -648,6 +698,7 @@ function createBackdrop(ctx, preset) {
       let semanticObserver = null;
       let sidebarMountObserver = null;
       let semanticFrame = 0;
+      let stopFm;
 
       const replaceRankingGlyph = (icon) => {
         if (!icon || icon.querySelector('[data-ql-ranking-glyph="true"]')) return;
@@ -744,6 +795,7 @@ function createBackdrop(ctx, preset) {
       const observeSidebar = () => {
         const sidebar = document.getElementById('main-sidebar');
         if (!sidebar) return false;
+        stopFm ??= observeFmLabels();
         semanticObserver?.disconnect();
         semanticObserver = new MutationObserver(scheduleSemanticScan);
         semanticObserver.observe(sidebar, {
@@ -806,6 +858,7 @@ function createBackdrop(ctx, preset) {
       };
 
       const clear = () => {
+        stopFm?.();
         semanticObserver?.disconnect();
         semanticObserver = null;
         sidebarMountObserver?.disconnect();
@@ -913,7 +966,8 @@ function createUpdateNotice(ctx, note) {
     name: 'QinglanUpdateNotice',
     setup() {
       const open = ref(true);
-
+      const dialog = ref(null);
+      const previousFocus = document.activeElement;
       const close = () => {
         open.value = false;
         updateNoticeDispose?.();
@@ -923,132 +977,594 @@ function createUpdateNotice(ctx, note) {
       };
 
       const handleKeydown = (event) => {
-        if (event.key === 'Escape') close();
+        if (event.key === 'Escape') {
+          event.stopPropagation();
+          close();
+        }
+        if (event.key !== 'Tab' || !dialog.value) return;
+        const controls = dialog.value.querySelectorAll('button, a[href], summary');
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (event.shiftKey ? document.activeElement === first : document.activeElement === last) {
+          event.preventDefault();
+          (event.shiftKey ? last : first)?.focus();
+        }
       };
 
-      onMounted(() => document.addEventListener('keydown', handleKeydown));
-      onBeforeUnmount(() => document.removeEventListener('keydown', handleKeydown));
+      onMounted(() => {
+        document.addEventListener('keydown', handleKeydown, true);
+        dialog.value?.querySelector('.qle-update-confirm')?.focus({ preventScroll: true });
+      });
+      onBeforeUnmount(() => {
+        document.removeEventListener('keydown', handleKeydown, true);
+        if (previousFocus?.isConnected) previousFocus.focus?.({ preventScroll: true });
+      });
+
+      const list = (items) => h('ul', { class: 'qle-update-list' },
+        items.map((item) => h('li', { class: 'qle-update-item' }, item)));
 
       return () => {
         if (!open.value) return null;
-        return h(
-          'div',
-          {
-            class: 'qle-update-overlay',
-            onClick: (event) => {
-              if (event.target === event.currentTarget) close();
-            },
+        return h('div', {
+          class: 'qle-update-overlay',
+          onClick: (event) => {
+            if (event.target === event.currentTarget) close();
           },
-          [
-            h(
-              'section',
-              {
-                class: 'qle-update-dialog',
-                role: 'dialog',
-                'aria-modal': 'true',
-                'aria-labelledby': 'qle-update-title',
-                onClick: (event) => event.stopPropagation(),
-              },
-              [
-                h(
-                  'button',
-                  {
-                    type: 'button',
-                    class: 'qle-update-close',
-                    'aria-label': '关闭更新说明',
-                    onClick: close,
-                  },
-                  '×',
-                ),
-                h('div', { class: 'qle-update-kicker' }, 'UPDATE NOTES'),
+        }, [
+          h('section', {
+            ref: dialog,
+            class: 'qle-update-dialog',
+            role: 'dialog',
+            'aria-modal': 'true',
+            'aria-labelledby': 'qle-update-title',
+            'aria-describedby': 'qle-update-summary',
+          }, [
+            h('button', {
+              type: 'button',
+              class: 'qle-update-close',
+              'aria-label': '关闭更新说明',
+              onClick: close,
+            }, '×'),
+            h('header', { class: 'qle-update-header' }, [
+              ctx.descriptor?.iconUrl
+                ? h('img', { src: ctx.descriptor.iconUrl, alt: '', width: 44, height: 44 })
+                : null,
+              h('div', [
+                h('div', { class: 'qle-update-kicker' }, '更新说明'),
                 h('h2', { id: 'qle-update-title', class: 'qle-update-title' }, note.title),
-                h('p', { class: 'qle-update-summary' }, note.summary),
-                h(
-                  'ul',
-                  { class: 'qle-update-list' },
-                  note.items.map((item) => h('li', { class: 'qle-update-item' }, item)),
-                ),
-                h(
-                  'div',
-                  { class: 'qle-update-footer' },
-                  [
-                    h(
-                      'p',
-                      { class: 'qle-update-feedback' },
-                      '遇到问题或有建议，欢迎到仓库反馈。',
-                    ),
-                    h(
-                      'div',
-                      { class: 'qle-update-actions' },
-                      [
-                        h(
-                          'a',
-                          {
-                            class: 'qle-update-repo',
-                            href: note.repo,
-                            target: '_blank',
-                            rel: 'noopener noreferrer',
-                          },
-                          '仓库',
-                        ),
-                        h(
-                          'button',
-                          {
-                            type: 'button',
-                            class: 'qle-update-confirm',
-                            autofocus: '',
-                            onClick: close,
-                          },
-                          '知道了',
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ],
-        );
+              ]),
+            ]),
+            h('p', { id: 'qle-update-summary', class: 'qle-update-summary' }, note.summary),
+            list(note.items.slice(0, 3)),
+            note.items.length > 3 ? h('details', { class: 'qle-update-more' }, [
+              h('summary', '其他改进（' + (note.items.length - 3) + '）'),
+              list(note.items.slice(3)),
+            ]) : null,
+            h('footer', { class: 'qle-update-footer' }, [
+              h('p', { class: 'qle-update-feedback' }, '遇到问题或有建议，欢迎到仓库反馈。'),
+              h('div', { class: 'qle-update-actions' }, [
+                h('a', {
+                  class: 'qle-update-repo',
+                  href: note.repo,
+                  target: '_blank',
+                  rel: 'noopener noreferrer',
+                }, '仓库'),
+                h('button', {
+                  type: 'button', class: 'qle-update-confirm', onClick: close,
+                }, '知道了'),
+              ]),
+            ]),
+          ]),
+        ]);
       };
     },
   });
 }
 
-async function showUpdateNotice(ctx, note) {
-  const version = String(ctx.manifest?.version || '').trim();
-  if (!version || !ctx.vue || !ctx.ui?.teleport || !ctx.css?.inject) return;
-
-  const previous = await ctx.storage.get('lastSeenVersion');
-  if (previous === version) return;
-  if (previous && compareVersions(version, String(previous)) <= 0) {
-    await ctx.storage.set('lastSeenVersion', version);
-    return;
+// 在其他主题下也可显示，样式只作用于晴岚自己的插件卡与设置。
+const CHOOSER_CSS = `
+  .plugin-card:has(> .ql-first-host) > .plugin-card-description {
+    display: none;
   }
 
-  updateNoticeCssDispose?.();
-  updateNoticeDispose?.();
-  updateNoticeCssDispose = ctx.css.inject(UPDATE_NOTICE_CSS, {
-    id: 'clear-glass-theme-update-notice',
+  .plugin-card > .ql-first-host {
+    position: relative;
+    min-width: 0;
+    font-family: inherit;
+  }
+
+  .ql-first {
+    --ink: #162c3b;
+    --tone: #546877;
+    --action: #235fba;
+    --key: #235fba;
+    --on: #fff;
+    --tint: #357be61b;
+    --stroke: #36557f21;
+    --paper: #ffffff90;
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .ql-first.is-mint {
+    --action: #116855;
+    --key: #14765f;
+    --tint: #278a7717;
+  }
+
+  .ql-first.is-night {
+    --ink: #eff8ff;
+    --tone: #bfcede;
+    --action: #99c8ff;
+    --key: #9ecaff;
+    --on: #102338;
+    --stroke: #d4eaff26;
+    --tint: #91bdff23;
+    --paper: #ffffff09;
+  }
+
+  .ql-first.is-night.is-mint {
+    --action: #8fe5ce;
+    --key: #84e2c3;
+    --tint: #8fe5ce1a;
+  }
+
+  .ql-first-host .ql-first {
+    padding: 12px 13px 11px;
+    border-radius: 14px;
+    background: var(--paper);
+    border: 1px solid var(--stroke);
+  }
+
+  .ql-first-top, .ql-first-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .ql-first-top {
+    margin-bottom: 8px;
+    min-height: 24px;
+  }
+
+  .ql-first-top strong {
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 650;
+  }
+
+  .ql-first button {
+    font-family: inherit;
+    color: inherit;
+    cursor: pointer;
+    border: 0;
+    background: none;
+    padding: 0;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .ql-first button:disabled {
+    cursor: not-allowed;
+    opacity: .6;
+  }
+
+  .ql-first button:focus-visible {
+    outline: 2px solid var(--action) !important;
+    outline-offset: 2px !important;
+  }
+
+  .ql-first .ql-text-link {
+    color: var(--tone);
+    font-size: 12px;
+    min-height: 24px;
+    padding-inline: 3px;
+  }
+
+  .ql-first .ql-text-link:hover {
+    color: var(--action);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .ql-picks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .ql-first .ql-pick {
+    isolation: isolate;
+    position: relative;
+    min-height: 73px;
+    overflow: hidden;
+    border-radius: 12px;
+    display: flex;
+    align-items: flex-start;
+    padding: 11px 12px;
+    background: linear-gradient(120deg, var(--pale), var(--mid));
+    color: var(--deep);
+    box-shadow: inset 0 0 0 1px var(--edge);
+    font-weight: 650;
+  }
+
+  .ql-first .ql-pick-mint {
+    --pale: #f2fff9;
+    --mid: #a7ecdc;
+    --deep: #085846;
+    --edge: #1ea98328;
+    --ridge: #31bda0;
+    --peak: #5bdbb4;
+  }
+
+  .ql-first .ql-pick-sky {
+    --pale: #f3faff;
+    --mid: #afd9ff;
+    --deep: #174677;
+    --edge: #397cce27;
+    --ridge: #3d87ed;
+    --peak: #73bff9;
+  }
+
+  .ql-first.is-night .ql-pick-mint {
+    --pale: #102c35;
+    --mid: #176253;
+    --deep: #c5ffea;
+    --peak: #219279;
+    --ridge: #27ba99;
+  }
+
+  .ql-first.is-night .ql-pick-sky {
+    --pale: #14294b;
+    --mid: #2d5186;
+    --deep: #dfedff;
+    --peak: #427acc;
+    --ridge: #69afff;
+  }
+
+  .ql-pick-scenery {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(circle at 77% 32%, #fffffbee 0 6px, #ffffff44 7px, transparent 21px);
+  }
+
+  .ql-pick-scenery::before, .ql-pick-scenery::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    width: 100%;
+    height: 100%;
+  }
+
+  .ql-pick-scenery::before {
+    left: 0;
+    background: linear-gradient(155deg, var(--peak), transparent 94%);
+    clip-path: ellipse(64% 46% at 24% 102%);
+  }
+
+  .ql-pick-scenery::after {
+    right: 0;
+    background: linear-gradient(190deg, var(--ridge) 22%, transparent 94%);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 72' preserveAspectRatio='none'%3E%3Cpath d='M0 71C72 66 96 19 161 33V74H0Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  }
+
+  .ql-pick-name {
+    font-size: 14px;
+    letter-spacing: .03em;
+  }
+
+  .ql-first .ql-pick[aria-pressed=true], .ql-first .ql-pick:hover:not(:disabled) {
+    box-shadow: inset 0 0 0 1.5px var(--ridge);
+  }
+
+  .ql-current-label {
+    position: absolute;
+    left: 12px;
+    top: 34px;
+    font-weight: 500;
+    font-size: 11px;
+  }
+
+  .ql-first-caption {
+    margin-top: 8px;
+    color: var(--tone);
+    font-size: 12px;
+  }
+
+  .ql-first-actions {
+    margin-top: 10px;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+
+  .ql-first-actions button:not(.ql-text-link) {
+    min-height: 33px;
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 6px 15px;
+  }
+
+  .ql-first-actions .ql-done {
+    color: var(--on);
+    background: var(--key);
+  }
+
+  .ql-first-actions .ql-go-adjust {
+    color: var(--action);
+    background: var(--tint);
+  }
+
+  .ql-first-actions button:not(.ql-text-link):hover {
+    filter: brightness(.94);
+  }
+
+  @media (max-width: 650px) {
+    .ql-first .ql-pick { padding: 9px 8px; }
+    .ql-first .ql-first-actions button { padding-inline: 9px; }
+  }
+`;
+
+// 首次启用与后续升级共用版本记录。只在用户主动选择时改变配色。
+const THEME_CHOICES = PRESETS.map(({ id, tint }) => ({
+  key: JSON.stringify([PLUGIN_ID, id]),
+  tint,
+  label: tint === 'mint' ? '薄荷绿' : '晴空蓝',
+}));
+
+function createColorChooser(ctx, { dismiss, adjust }) {
+  const { h, defineComponent, ref, nextTick } = ctx.vue;
+  const theme = ctx.stores.theme;
+  const inline = !!dismiss;
+
+  return defineComponent({
+    name: inline ? 'QinglanFirstChoice' : 'QinglanChooser',
+    setup() {
+      const root = ref(null);
+      const change = ref(null);
+      const error = ref('');
+
+      async function focusAfterRender(selector) {
+        await nextTick();
+        root.value?.querySelector(selector)?.focus({ preventScroll: true });
+      }
+
+      function select(choice, event) {
+        if (theme.preview || choice.key === theme.effectiveThemeKey) return;
+        const previous = theme.desiredThemeKey;
+        try {
+          theme.selectTheme(choice.key);
+          if (theme.effectiveThemeKey !== choice.key) {
+            if (theme.desiredThemeKey === choice.key) theme.selectTheme(previous);
+            error.value = '暂时无法应用，请前往主题中心查看。';
+            return;
+          }
+          change.value = { previous, selected: choice.key };
+          error.value = '';
+          if (inline && event?.detail === 0) focusAfterRender('.ql-go-adjust');
+        } catch {
+          error.value = '暂时无法应用，请前往主题中心查看。';
+        }
+      }
+
+      function undo(event) {
+        const last = change.value;
+        if (!last || theme.preview || theme.desiredThemeKey !== last.selected) return;
+        try {
+          theme.selectTheme(last.previous);
+          change.value = null;
+          error.value = '';
+          if (event?.detail === 0) focusAfterRender('.ql-pick');
+        } catch {
+          error.value = '原主题当前不可用，请在主题中心重新选择。';
+        }
+      }
+
+      const action = (text, onClick, className) =>
+        h('button', { type: 'button', class: className, onClick }, text);
+
+      const swatch = (choice) => {
+        const selected = choice.key === theme.effectiveThemeKey;
+        return h('button', {
+          type: 'button',
+          key: choice.key,
+          class: 'ql-pick ql-pick-' + choice.tint,
+          'aria-pressed': String(selected),
+          'aria-label': '应用' + choice.label,
+          disabled: !!theme.preview,
+          onClick: (event) => select(choice, event),
+        }, [
+          h('span', { class: 'ql-pick-scenery', 'aria-hidden': 'true' }),
+          h('span', { class: 'ql-pick-name' }, choice.label),
+          selected ? h('span', { class: 'ql-current-label' }, '使用中') : null,
+        ]);
+      };
+
+      return () => {
+        const current = THEME_CHOICES.find((item) => item.key === theme.effectiveThemeKey);
+        const canUndo = current && current.key === change.value?.selected && !theme.preview;
+        const confirmed = inline && canUndo;
+        let caption = '点击即应用，可在这里撤销本次更换。';
+        if (theme.preview) caption = '请先完成主题中心里的预览。';
+        else if (confirmed) caption = '可在「外观调整」中修改雾白度、阴影和性能模式。';
+        else if (current) caption = '正在使用' + current.label + '，可随时切换。';
+
+        return h('section', {
+          ref: root,
+          class: ['ql-first', { 'is-night': theme.isDark, 'is-mint': current?.tint === 'mint' }],
+          'aria-label': '晴岚配色',
+          onKeydown: (event) => {
+            if (inline && event.key === 'Escape') {
+              event.preventDefault();
+              event.stopPropagation();
+              dismiss();
+            }
+          },
+        }, [
+          inline ? h('div', { class: 'ql-first-top' }, [
+            h('strong', { role: 'status' }, confirmed ? '已应用 · ' + current.label : '选一款配色'),
+            confirmed ? action('撤销', undo, 'ql-text-link') : action('暂不更换', dismiss, 'ql-text-link'),
+          ]) : null,
+          !confirmed ? h('div', { class: 'ql-picks' }, THEME_CHOICES.map(swatch)) : null,
+          h('div', { class: 'ql-first-caption', role: 'status' }, error.value || caption),
+          current && !theme.preview ? h('div', { class: 'ql-first-actions' }, [
+            action('外观调整', adjust, 'ql-go-adjust'),
+            !inline && canUndo ? action('撤销', undo, 'ql-text-link') : null,
+            inline ? action('完成', dismiss, 'ql-done') : null,
+          ]) : null,
+        ]);
+      };
+    },
   });
-  updateNoticeDispose = ctx.ui.teleport(createUpdateNotice(ctx, note), {
-    id: 'clear-glass-theme-update-notice-root',
-  });
-  await ctx.storage.set('lastSeenVersion', version);
 }
 
-function scheduleUpdateNotice(ctx) {
-  if (!ctx.storage?.get || !ctx.storage?.set || !ctx.ui?.teleport || !ctx.css?.inject) return;
-  const version = String(ctx.manifest?.version || '').trim();
-  const note = UPDATE_NOTES[version];
-  if (!note) return;
+function setupWelcome(ctx) {
+  if (!ctx.router?.currentRoute || !ctx.vue) return;
+  const router = ctx.router;
+  const theme = ctx.stores?.theme;
+  const route = () => router?.currentRoute?.value;
+  const onPluginPage = () => route()?.name === 'plugin-management';
+  const isMain = () => /^\/main(?:\/|$)/.test(route()?.path || '');
+  const isOurs = () => THEME_CHOICES.some((choice) => choice.key === theme?.effectiveThemeKey);
+  let stopped = false;
+  let disposeCard;
+  let stopWatching;
+  let stopWaiting;
+  let settingsButton;
+  let disposeStyles;
+  let disposeSettings;
+  let frame;
 
-  if (updateNoticeTimer) window.clearTimeout(updateNoticeTimer);
-  updateNoticeTimer = window.setTimeout(() => {
-    updateNoticeTimer = 0;
-    showUpdateNotice(ctx, note).catch((error) => {
-      console.warn(`[${PLUGIN_ID}] 更新说明展示失败`, error);
+  function dismiss() {
+    stopWatching?.();
+    stopWatching = null;
+    const button = settingsButton;
+    settingsButton = null;
+    button?.removeEventListener('click', dismiss);
+    const restoreFocus = !stopped && onPluginPage() && button &&
+      document.activeElement?.closest?.('.ql-first-host');
+    disposeCard?.();
+    disposeCard = null;
+    if (restoreFocus) button.focus?.({ preventScroll: true });
+  }
+
+  async function adjust() {
+    if (stopped || !onPluginPage() || !isOurs() || theme.preview) return;
+    dismiss();
+    // 宿主没有公开的抽屉 API。仅在用户请求后匹配一次，找不到则留在主题中心。
+    if (!router.push) return ctx.theme.openThemes?.();
+    const onThemes = () => !stopped && route()?.name === 'themes' && isOurs() && !theme.preview;
+    try {
+      await router.push({ name: 'themes' });
+      await ctx.vue.nextTick();
+      if (!onThemes()) return;
+      const button = document.querySelector('.theme-center .theme-heading-actions > button.theme-action');
+      if (!button || button.disabled || button.textContent.trim() !== '外观调整') return;
+      if (button.getAttribute('aria-expanded') === 'false') button.click();
+      await ctx.vue.nextTick();
+      if (!onThemes()) return;
+      frame = requestAnimationFrame(() => {
+        frame = null;
+        if (!onThemes() || button.getAttribute('aria-expanded') !== 'true') return;
+        document.querySelector('.theme-adjustments-drawer .ql-appearance')
+          ?.scrollIntoView({ block: 'start', behavior: 'instant' });
+      });
+    } catch {
+      if (!stopped && onPluginPage()) ctx.theme.openThemes?.();
+    }
+  }
+
+  function mountChoice() {
+    const card = Array.from(document.querySelectorAll('.plugin-card-grid article.plugin-card:not(.marketplace-card)'))
+      .find((el) => el.querySelector('.plugin-card-id')?.textContent.trim() === 'ID: ' + PLUGIN_ID);
+    const main = card?.querySelector('.plugin-card-main');
+    if (!main || card.querySelector('.ql-first-host')) return false;
+    disposeCard = ctx.ui.mount(main, createColorChooser(ctx, { dismiss, adjust }), {
+      className: 'ql-first-host',
+      position: 'after',
     });
-  }, 900);
+    if (!card.querySelector('.ql-first-host .ql-first')) {
+      dismiss();
+      return false;
+    }
+    stopWatching = ctx.vue.watch(() => route()?.fullPath, dismiss);
+    settingsButton = card.querySelector('.plugin-settings-btn');
+    settingsButton?.addEventListener('click', dismiss, { once: true });
+    return true;
+  }
+
+  async function showUpdate(note, version) {
+    updateNoticeTimer = 0;
+    if (stopped || !isMain() || document.visibilityState !== 'visible') return;
+    updateNoticeCssDispose = ctx.css.inject(UPDATE_NOTICE_CSS, { id: 'clear-glass-theme-update-notice' });
+    updateNoticeDispose = ctx.ui.teleport(createUpdateNotice(ctx, note), {
+      id: 'clear-glass-theme-update-notice-root',
+    });
+    await ctx.storage.set('lastSeenVersion', version);
+  }
+
+  async function start() {
+    if (stopped || !isMain()) return;
+    const chooserAvailable = theme?.selectTheme && ctx.ui?.settings?.define && ctx.css?.inject;
+    if (chooserAvailable) {
+      disposeStyles = ctx.css.inject(CHOOSER_CSS, { id: 'qinglan-color-chooser' });
+      disposeSettings = ctx.ui.settings.define({
+        title: '晴岚配色',
+        description: '点击切换配色，深浅模式沿用 EchoMusic 设置。',
+        component: createColorChooser(ctx, { adjust }),
+      });
+    }
+
+    const version = String(ctx.manifest?.version || '').trim();
+    if (!version || !ctx.storage?.get || !ctx.storage?.set) return;
+    const previous = await ctx.storage.get('lastSeenVersion');
+    if (stopped || !isMain()) return;
+    if (previous) {
+      // 兼容引导上线前的安装。降级也不回写较低版本，避免升回来时重复通知。
+      if (compareVersions(version, previous) <= 0) return;
+      const note = UPDATE_NOTES[version];
+      if (note && ctx.ui?.teleport && ctx.css?.inject) {
+        updateNoticeTimer = window.setTimeout(() => showUpdate(note, version).catch(report), 900);
+      }
+      return;
+    }
+
+    // 第一次激活不再显示更新说明。只有可见的插件管理页才会尝试内嵌选择器。
+    await ctx.vue.nextTick();
+    if (stopped || !isMain() || document.visibilityState !== 'visible') return;
+    if (chooserAvailable && ctx.ui.mount && onPluginPage() && !isOurs() && !theme.preview) {
+      if (!mountChoice()) return;
+    }
+    await ctx.storage.set('lastSeenVersion', version);
+  }
+
+  function report(error) {
+    if (!stopped) console.warn(`[${PLUGIN_ID}] 配色引导或更新说明暂不可用`, error);
+  }
+
+  // 冷启动可能停在加载页。只等待主窗口的第一次进入，不跟随壁纸或迷你窗口。
+  function enter() {
+    if (stopped || !isMain()) return;
+    stopWaiting?.();
+    stopWaiting = null;
+    start().catch(report);
+  }
+
+  if (isMain()) enter();
+  else if (['/', '/login', ''].includes(route()?.path || '')) {
+    stopWaiting = ctx.vue.watch(() => route()?.path, enter);
+  }
+
+  return () => {
+    stopped = true;
+    stopWaiting?.();
+    if (frame != null) cancelAnimationFrame(frame);
+    dismiss();
+    disposeSettings?.();
+    disposeStyles?.();
+  };
 }
 
 export function activate(ctx) {
@@ -1056,6 +1572,7 @@ export function activate(ctx) {
     throw new Error('晴岚主题需要支持 ctx.theme 的 EchoMusic 版本');
   }
 
+  if (disposeWelcome) deactivate();
   for (const preset of PRESETS) {
     ctx.theme.register({
       ...buildTheme(preset),
@@ -1071,12 +1588,14 @@ export function activate(ctx) {
   }
 
   console.info(
-    `[${PLUGIN_ID}] 已注册两款主题，请在「主题中心」中选择：${PRESETS.map((item) => item.title).join(' / ')}`,
+    `[${PLUGIN_ID}] 已注册两款主题，可从插件设置或主题中心选择：${PRESETS.map((item) => item.title).join(' / ')}`,
   );
-  scheduleUpdateNotice(ctx);
+  disposeWelcome = setupWelcome(ctx);
 }
 
 export function deactivate() {
+  disposeWelcome?.();
+  disposeWelcome = null;
   if (updateNoticeTimer) window.clearTimeout(updateNoticeTimer);
   updateNoticeTimer = 0;
   updateNoticeDispose?.();

@@ -11,14 +11,14 @@
 
 ```powershell
 node --check index.js
-node --test
+node --test tests/contract.test.mjs tests/onboarding.test.mjs
 ```
 
-测试会检查 Manifest、两套主题注册、设置默认值、主题源索引和关键 CSS 契约。
+测试覆盖版本一致性、两套主题注册、设置、首次引导与升级提示、主题源索引和关键样式。
 
 ## 发布
 
-1. 修改 `manifest.json` 的 semver 版本。
+1. 同步更新 `manifest.json`、`package.json`、`index.js` 中的更新说明和 README，检查四套未登录预览图。
 2. 运行全部测试。
 3. 提交并推送当前仓库。
 4. 在线插件源会从同一仓库读取 Manifest，不需要修改 `echo-plugins.json` 的版本字段。
@@ -31,4 +31,3 @@ https://github.com/hoowhoami/EchoMusicPlugins
 ```
 
 即可在 EchoMusic「插件管理 → 在线插件」中安装。
-

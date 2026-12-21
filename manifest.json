@@ -1,8 +1,8 @@
 {
   "id": "clear-glass-theme",
   "name": "晴岚 · 双色清透主题",
-  "version": "1.9.1",
-  "description": "薄荷绿 / 晴空蓝 × 浅色 / 深色，四套清透主题。主题中心一键切换；外观调整可微调阴影、透明度、播放栏与图标点缀。",
+  "version": "2.0.0",
+  "description": "薄荷绿 / 晴空蓝，均支持浅色与深色。首次启用即可选色，也可从插件「设置」切换配色、调整外观与性能模式。",
   "author": "zhonglixun",
   "icon": "icon.svg",
   "main": "index.js",

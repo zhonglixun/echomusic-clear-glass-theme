@@ -153,3 +153,100 @@ test("semantic icon colors cover repeated sidebar surfaces", () => {
   assert.match(script, /DISCOVERY_CARD_KEY_BY_TITLE/);
 });
 
+
+test("FM uses the full current title as the delimiter and leaves empty tips alone", async () => {
+  const isolated = await import("data:text/javascript;base64," +
+    Buffer.from(script + "\nexport { fmTrackParts };").toString("base64"));
+  const split = isolated.fmTrackParts;
+  assert.deepEqual(split("暂停 雪 · 光", "雪 · 光 · A · B"), ["雪 · 光", "A · B"]);
+  assert.deepEqual(split("播放 新歌", "新歌 · 歌手"), ["新歌", "歌手"]);
+  assert.equal(split("", "猜你喜欢 · 根据口味"), null);
+  assert.equal(split("播放 上首", "下首 · 歌手"), null);
+  assert.equal(split("播放 新歌", "新歌 · "), null);
+  assert.match(css, /data-ql-perf='off'[^{}]+\.is-current \.radio-vinyl-core\.is-spinning/);
+  assert.match(css, /data-ql-perf='on'[^{}]+\.radio-vinyl-core\s*\{\s*animation: none/);
+  assert.match(css, /data-ql-shadow='off'[^{}]+\{[^}]+--ql-disc-current: none/);
+});
+
+test("material settings expose effective states without losing stored preferences", async () => {
+  const { activate } = await import("../index.js");
+  const presets = [];
+  const settings = { value: {} };
+  const useTheme = () => ({
+    settings,
+    updateSettings: (update) => { settings.value = update; },
+  });
+  const h = (tag, attributes, children) => ({
+    tag,
+    attributes: Array.isArray(attributes) || typeof attributes !== "object" ? {} : attributes,
+    children: children === undefined && Array.isArray(attributes) ? attributes : [children].flat(),
+  });
+  activate({ vue: { ...mockVue, h }, theme: { useTheme, register: (x) => presets.push(x) } });
+  const walk = (el) => el?.tag ? [el, ...el.children.flatMap(walk)] : [];
+  for (const preset of presets) {
+    settings.value = { ...preset.settings.defaults, glow: 47, iconTitlebar: false };
+    const render = preset.settings.component.setup();
+    const get = (label) => walk(render()).find((x) => x.attributes["aria-label"] === label).attributes;
+    const before = { ...settings.value };
+    get("性能模式").onClick();
+    for (const name of ["卡片立体阴影", "播放栏透光", "氛围光感"]) assert.equal(get(name).disabled, true);
+    assert.equal(get("面板雾白度").disabled, false);
+    assert.equal(get("播放栏透光")["aria-checked"], "false");
+    assert.equal(settings.value.playerGlass, true);
+    get("性能模式").onClick();
+    assert.deepEqual(settings.value, before);
+    get("多彩图标点缀").onClick();
+    assert.equal(get("顶部工具").disabled, true);
+    get("多彩图标点缀").onClick();
+    assert.deepEqual(settings.value, before);
+    get("面板雾白度").onInput({ target: { value: "82" } });
+    assert.equal(settings.value.surface, 82);
+  }
+});
+
+test("four variants share adjustable surfaces and only quiet the three idle overlay badges", () => {
+  const surfaces = [...css.matchAll(/--ql-frost-(?:panel|card)-surface:\s*([^;]+);/g)];
+  assert.ok(surfaces.length >= 6);
+  for (const match of surfaces) assert.match(match[1], /var\(--ql-fog-adjust\)/);
+  const badges = css.match(/[^{}]*\.playerbar-action-badge\.badge-muted\s*\{[^}]+\}/)?.[0];
+  assert.ok(badges);
+  for (const label of ["开启桌面歌词", "开启任务栏歌词", "开启动态歌词壁纸"]) assert.ok(badges.includes(label));
+  assert.match(badges, /:hover, :focus-visible/);
+  assert.doesNotMatch(badges, /音质|播放队列/);
+  assert.match(css, /:is\(\.fm-pool-tabs, \.radio-strategy-switch\) \.custom-tab-slider\s*\{\s*visibility: hidden !important/);
+  assert.match(css, /\.song-list-row\.is-context-target/);
+  assert.match(css, /\.song-search-clear::after/);
+  assert.match(css, /\.is-danger:not\(:disabled/);
+});
+
+test("notice keeps the logo and first three highlights visible, with all others expandable", () => {
+  assert.match(script, /ctx\.descriptor\??\.iconUrl/);
+  assert.match(script, /list\(note\.items\.slice\(0, 3\)\)/);
+  assert.match(script, /list\(note\.items\.slice\(3\)\)/);
+  assert.match(script, /h\('details', \{ class: 'qle-update-more'/);
+  assert.match(script, /href: note\.repo/);
+  assert.match(script, /lastSeenVersion/);
+});
+
+test("release metadata and upgrade notice stay in sync", async () => {
+  const pkg = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
+  assert.equal(pkg.version, manifest.version);
+  assert.ok(script.includes("'" + manifest.version + "': {"));
+  assert.ok(script.includes("title: '晴岚 · " + manifest.version + "'"));
+});
+
+test("FM controls and discs share one presentation on both routes", () => {
+  assert.ok(script.includes("fmView?.querySelector('.fm-play-section')"));
+  assert.ok(script.includes('cards?.querySelector(\'.recommendation-panel[data-card="fm"]\')'));
+  assert.ok(css.includes(":is(.recommendation-panel[data-card='fm'], .personal-fm-view .fm-play-section)"));
+  for (const selector of [".radio-card", ".radio-play", ".radio-dislike", ".radio-mode-switch",
+    ".radio-vinyl", ".radio-disc.is-current .radio-vinyl-core.is-spinning"]) {
+    assert.ok(css.includes(".radio-hero " + selector + " {"), selector);
+  }
+  assert.doesNotMatch(css, /\.recommendation-panel\[data-card='fm'\] \.radio-/);
+  assert.match(css, /:is\(\.fm-pool-tabs, \.radio-strategy-switch\) \.custom-tab-slider/);
+});
+
+test("new-song toolbar does not paint across the scrolling viewport", () => {
+  assert.match(css, /\.new-song-container \.new-song-toolbar::before,\s*html\.ql-theme-active \.new-song-container \.new-song-toolbar::after\s*\{\s*content: none !important;/);
+});
