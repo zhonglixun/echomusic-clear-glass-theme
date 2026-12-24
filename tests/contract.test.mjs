@@ -58,6 +58,7 @@ test("registers exactly the two public themes", async () => {
     assert.ok(theme.variants.dark);
     assert.equal(theme.settings.validate(theme.settings.defaults), true);
     assert.equal(theme.settings.defaults.performanceMode, false);
+    assert.equal(theme.settings.defaults.showStatusBadges, false);
   }
   const [mint, sky] = registrations;
   assert.notEqual(mint.variants.dark.tokens.shell, sky.variants.dark.tokens.shell);
@@ -187,12 +188,29 @@ test("material settings expose effective states without losing stored preference
     settings.value = { ...preset.settings.defaults, glow: 47, iconTitlebar: false };
     const render = preset.settings.component.setup();
     const get = (label) => walk(render()).find((x) => x.attributes["aria-label"] === label).attributes;
+    const links = walk(render()).filter((x) => x.tag === "a");
+    assert.deepEqual(
+      links.map((link) => link.attributes.href).sort(),
+      [
+        "https://github.com/zhonglixun/echomusic-clear-glass-theme",
+        "https://github.com/zhonglixun/echomusic-clear-glass-theme/issues",
+      ],
+    );
+    for (const link of links) {
+      assert.equal(link.attributes.target, "_blank");
+      assert.equal(link.attributes.rel, "noopener noreferrer");
+    }
     const before = { ...settings.value };
     get("性能模式").onClick();
     for (const name of ["卡片立体阴影", "播放栏透光", "氛围光感"]) assert.equal(get(name).disabled, true);
     assert.equal(get("面板雾白度").disabled, false);
     assert.equal(get("播放栏透光")["aria-checked"], "false");
     assert.equal(settings.value.playerGlass, true);
+    assert.equal(get("按钮状态文字")["aria-checked"], "false");
+    get("按钮状态文字").onClick();
+    assert.equal(settings.value.showStatusBadges, true);
+    get("按钮状态文字").onClick();
+    assert.equal(settings.value.showStatusBadges, false);
     get("性能模式").onClick();
     assert.deepEqual(settings.value, before);
     get("多彩图标点缀").onClick();
@@ -204,15 +222,26 @@ test("material settings expose effective states without losing stored preference
   }
 });
 
-test("four variants share adjustable surfaces and only quiet the three idle overlay badges", () => {
+test("four variants share adjustable surfaces and status badges default to color-only feedback", () => {
   const surfaces = [...css.matchAll(/--ql-frost-(?:panel|card)-surface:\s*([^;]+);/g)];
   assert.ok(surfaces.length >= 6);
   for (const match of surfaces) assert.match(match[1], /var\(--ql-fog-adjust\)/);
-  const badges = css.match(/[^{}]*\.playerbar-action-badge\.badge-muted\s*\{[^}]+\}/)?.[0];
+  const badges = css.match(
+    /html\.ql-theme-active\[data-ql-badges='hidden'\][^{}]*:is\(\.playerbar-action-badge, \.playerbar-more-badge\)\s*\{[^}]+\}/,
+  )?.[0];
   assert.ok(badges);
-  for (const label of ["开启桌面歌词", "开启任务栏歌词", "开启动态歌词壁纸"]) assert.ok(badges.includes(label));
-  assert.match(badges, /:hover, :focus-visible/);
-  assert.doesNotMatch(badges, /音质|播放队列/);
+  assert.match(badges, /:is\(\.player-bar, \.lyric-bar, \.playerbar-more-popover\)/);
+  assert.match(badges, /\.playback-action, \.playerbar-use-item/);
+  assert.match(badges, /\.playerbar-action-badge, \.playerbar-more-badge/);
+  for (const label of [
+    "开启桌面歌词", "关闭桌面歌词", "开启动态歌词壁纸", "关闭动态歌词壁纸",
+    "开启任务栏歌词", "关闭任务栏歌词", "AB 循环", "投放", "正在投放到",
+  ]) assert.ok(badges.includes(label), label);
+  assert.doesNotMatch(badges, /音质|队列|badge-accent|badge-muted/);
+  assert.match(script, /root\.dataset\.qlBadges = settings\.showStatusBadges \? 'shown' : 'hidden'/);
+  assert.match(script, /delete root\.dataset\.qlBadges/);
+  assert.match(script, /'按钮状态文字'/);
+  assert.match(script, /关闭时仅以强调色表示/);
   assert.match(css, /:is\(\.fm-pool-tabs, \.radio-strategy-switch\) \.custom-tab-slider\s*\{\s*visibility: hidden !important/);
   assert.match(css, /\.song-list-row\.is-context-target/);
   assert.match(css, /\.song-search-clear::after/);
@@ -249,4 +278,53 @@ test("FM controls and discs share one presentation on both routes", () => {
 
 test("new-song toolbar does not paint across the scrolling viewport", () => {
   assert.match(css, /\.new-song-container \.new-song-toolbar::before,\s*html\.ql-theme-active \.new-song-container \.new-song-toolbar::after\s*\{\s*content: none !important;/);
+});
+
+test("2.3.4-beta.4 additions inherit the theme without touching native layouts", () => {
+  // New pages and dialogs.
+  for (const selector of [
+    ".song-data-panel .metrics-grid",
+    ".song-data-panel .chart-tooltip",
+    ".song-interaction-panel .memory-card",
+    ".song-interaction-panel .singer-memory-avatar",
+    ".artist-hotword-hero",
+    ".artist-hotword-bubble.is-active",
+    ".artist-memory-overview",
+    ".artist-cooperate-item",
+    ".stem-mix-card.is-enabled",
+    ".stem-mix-slider .echo-slider-thumb",
+    ".ab-loop-preview",
+    ".ab-loop-point-button",
+    ".domain-affinity-dialog .affinity-score-row",
+    ".domain-affinity-dialog .affinity-network-option.is-selected",
+    ".song-achievement-item",
+  ]) {
+    assert.ok(css.includes(selector), selector);
+  }
+  assert.match(css, /\.chart-tooltip\s*\{[^}]*background: var\(--ql-update-surface\) !important/);
+  assert.match(css, /\.stem-mix-slider \.echo-slider-thumb\s*\{[^}]*background: var\(--control-thumb-bg\) !important/);
+  assert.match(css, /html\.ql-theme-active\.dark \.artist-hotword-bubble\.is-active[^{]*\{[^}]*color: var\(--ql-on-primary\) !important/);
+  assert.match(css, /\[data-ql-perf='on'\] \.ktv-effect-pill\s*\{[^}]*backdrop-filter: none !important/);
+  // These additions change paint only; virtual lists, stack rules and component widths stay with the host.
+  const newSurfaceRules = css.slice(css.indexOf("EchoMusic 2.3.4-beta.4：新增数据"));
+  assert.doesNotMatch(newSurfaceRules, /\.metrics-grid\s*\{[^}]*(width|height|position:|display:)/);
+  assert.doesNotMatch(newSurfaceRules, /\.memory-card\s*\{[^}]*(width|height|position:|display:)/);
+  assert.doesNotMatch(newSurfaceRules, /\.artist-hotword-bubble[^{]*\{[^}]*(position:|width:|height:|font-size:)/);
+});
+
+test("repo and feedback entries stay reachable from the installed card and settings", () => {
+  assert.match(script, /const PLUGIN_REPO_URL = 'https:\/\/github\.com\/zhonglixun\/echomusic-clear-glass-theme'/);
+  assert.match(script, /const PLUGIN_FEEDBACK_URL = PLUGIN_REPO_URL \+ '\/issues'/);
+  assert.match(script, /function createRepoAction\(ctx\)/);
+  assert.match(script, /className: 'ql-card-repo-host'/);
+  assert.match(script, /target: '_blank',\s+rel: 'noopener noreferrer'/);
+  assert.match(script, /'soft-secondary-action echo-button-sized echo-button-standard echo-button-control echo-button-secondary'/);
+  assert.match(script, /onClick: \(\) => openExternalUrl\(PLUGIN_FEEDBACK_URL\)/);
+  assert.match(script, /ipc\.send\('open-external', url\)/);
+  assert.match(script, /\.ql-repo-action\s*\{\s*gap: 4px;\s*\}/);
+  assert.match(script, /'GitHub 仓库', PLUGIN_REPO_URL/);
+  assert.match(script, /'问题反馈', PLUGIN_FEEDBACK_URL/);
+  assert.match(script, /h\('h3', '帮助与反馈'\)/);
+  assert.match(css, /html\.ql-theme-active \.ql-appearance \.ql-link-button\s*\{/);
+  assert.match(css, /html\.ql-theme-active \.ql-appearance \.ql-link-button-primary\s*\{/);
 });

@@ -1,5 +1,7 @@
 const PLUGIN_ID = 'clear-glass-theme';
 const ACTIVE_CLASS = 'ql-theme-active';
+const PLUGIN_REPO_URL = 'https://github.com/zhonglixun/echomusic-clear-glass-theme';
+const PLUGIN_FEEDBACK_URL = PLUGIN_REPO_URL + '/issues';
 const RANKING_SHORTCUT_ICON = `
   <g data-ql-ranking-glyph="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
     <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
@@ -45,10 +47,25 @@ const DISCOVERY_CARD_KEY_BY_TITLE = {
 };
 
 const UPDATE_NOTES = {
+  '2.1.0': {
+    title: '晴岚 · 2.1.0',
+    summary: '适配 EchoMusic 2.3.4-beta.4：重设计新增的数据、热词与听歌回忆界面，并统一播放状态和反馈入口。',
+    repo: PLUGIN_REPO_URL,
+    items: [
+      '适配新版歌曲详情：「数据」页重做读数带、指数趋势和主题浮层提示，「互动」页重做歌曲与歌手听歌回忆卡；补齐歌曲成就、详情标签页及新专辑资料样式。',
+      '重做歌手页「热词」气泡云，选中项在浅色下使用更深的强调色确保可读，深色用明亮主题色配深墨字；同步整理歌手介绍与合作歌手弹窗，以及听歌回忆进度、时长和已听歌曲。',
+      '重做音效弹窗的「伴唱」混音卡和滑杆；恢复白色滑块、主题色细环与中性轨道，不再被旧的全局滑杆样式染色。',
+      '支持新版 AB 循环：主题化弹层、起止点操作、预览进度与主进度条区间标记；A / B 点与启用状态会在主播放栏、歌词底栏及更多功能里保持统一。',
+      '播放栏、歌词底栏和「更多功能」里的开关状态默认只靠强调色表达，不再堆叠 ON / OFF 文字；音质与播放队列数量保留。可在「外观调整 → 播放栏 → 按钮状态文字」恢复文字提示。',
+      '插件卡的「反馈」按钮沿用原生 secondary 按钮相同尺寸与状态样式，点击直达 GitHub Issues；插件「设置」与「外观调整」内同时提供 GitHub 仓库和问题反馈入口。',
+      '补齐域名亲和性分数弹窗、网络选中态、危险状态和权限说明的主题材质；把新版独立弹层内部的控件色接回晴岚，避免外壳是主题、里面仍是原生灰。',
+      '性能模式同步移除 KTV 切换胶囊的独立模糊和新增装饰阴影；KTV 与桌面歌词继续保持独立的沉浸式深色舞台。',
+    ],
+  },
   '2.0.0': {
     title: '晴岚 · 2.0.0',
     summary: '新图标、新的私人 FM，还有更方便的配色入口。已保留你的主题和设置。',
-    repo: 'https://github.com/zhonglixun/echomusic-clear-glass-theme',
+    repo: PLUGIN_REPO_URL,
     items: [
       '私人 FM 和首页共用山岚背景、玻璃播控卡与唱片。播放时只有当前唱片旋转。',
       '首次启用可直接在插件卡里选色，也可以跳过。以后点插件「设置」就能切换配色或调整外观。',
@@ -61,7 +78,7 @@ const UPDATE_NOTES = {
   '1.9.1': {
     title: '晴岚 · 1.9.1',
     summary: '重构背景色场、卡片与播放栏材质层级，让四套外观更清透、更有空间层次。',
-    repo: 'https://github.com/zhonglixun/echomusic-clear-glass-theme',
+    repo: PLUGIN_REPO_URL,
     items: [
       '背景改为更干净的冷调色场，提高天青、薄荷与晴空蓝的色彩存在感，去掉容易发灰的暖色和紫色叠层。',
       '大内容面板改为明亮奶雾面，仅保留极淡边线和顶部受光；独立小卡片继续保留柔和轮廓与轻阴影。',
@@ -75,7 +92,7 @@ const UPDATE_NOTES = {
   '1.9.0': {
     title: '晴岚 · 1.9.0',
     summary: '适配 EchoMusic 2.3.4 新版界面，并重做首页私人 FM 与推荐面板图标体系。',
-    repo: 'https://github.com/zhonglixun/echomusic-clear-glass-theme',
+    repo: PLUGIN_REPO_URL,
     items: [
       '适配 EchoMusic 2.3.4 新版首页推荐面板、推荐歌单分组、管理推荐与添加到弹窗，以及侧栏新增入口。',
       '首页私人 FM 重做为主题柔光卡与渐变唱片，补充半透层次、主题播放控制、音频柱与当前曲目旋转状态。',
@@ -89,7 +106,7 @@ const UPDATE_NOTES = {
   '1.8.1': {
     title: '晴岚 · 1.8.1',
     summary: '晴空深色与入口图标完成统一，背景恢复更干净的轻盈呼吸。',
-    repo: 'https://github.com/zhonglixun/echomusic-clear-glass-theme',
+    repo: PLUGIN_REPO_URL,
     items: [
       '晴空深色改用独立蓝灰中性色：背景、侧栏、卡片、浮层与播控栏不再残留薄荷青。',
       '首页排行榜卡将 TOP 文本替换为与侧栏一致的奖杯图标，同一功能保持统一识别。',
@@ -101,7 +118,7 @@ const UPDATE_NOTES = {
   '1.8.0': {
     title: '晴岚 · 1.8.0',
     summary: '性能架构重构与材质体系重做合并发布，界面更轻、更清晰。',
-    repo: 'https://github.com/zhonglixun/echomusic-clear-glass-theme',
+    repo: PLUGIN_REPO_URL,
     items: [
       '性能架构重构：移除持续动画与全屏装饰层，毛玻璃节点从 55 个降至侧栏、播放栏和真实弹层等固定区域。',
       '背景保留静态多色柔雾与清透氛围，同时减少合成层和滚动开销。',
@@ -325,6 +342,7 @@ const DEFAULT_SETTINGS = {
   glow: 62,
   softShadow: true,
   playerGlass: true,
+  showStatusBadges: false,
   performanceMode: false,
   colorfulIcons: true,
   iconSidebar: true,
@@ -483,6 +501,7 @@ function normalizeSettings(value) {
     glow: Math.min(100, Math.max(0, Number.isFinite(glow) ? glow : DEFAULT_SETTINGS.glow)),
     softShadow: input.softShadow !== false,
     playerGlass: input.playerGlass !== false,
+    showStatusBadges: input.showStatusBadges === true,
     performanceMode: input.performanceMode === true,
     colorfulIcons: input.colorfulIcons !== false,
     iconSidebar: input.iconSidebar !== false,
@@ -504,6 +523,7 @@ function validateSettings(value) {
     value.glow <= 100 &&
     typeof value.softShadow === 'boolean' &&
     typeof value.playerGlass === 'boolean' &&
+    typeof value.showStatusBadges === 'boolean' &&
     typeof value.performanceMode === 'boolean' &&
     typeof value.colorfulIcons === 'boolean' &&
     typeof value.iconSidebar === 'boolean' &&
@@ -604,6 +624,12 @@ function createSettingsComponent(ctx, preset) {
           h('section', [
             h('h3', '播放栏'),
             switchRow(settings, 'playerGlass', '播放栏透光', '关闭后使用实色背景。', perf),
+            switchRow(
+              settings,
+              'showStatusBadges',
+              '按钮状态文字',
+              '显示歌词、壁纸、AB 循环等开关的 ON / OFF；关闭时仅以强调色表示。',
+            ),
           ]),
           h('section', [
             h('h3', '图标'),
@@ -612,6 +638,14 @@ function createSettingsComponent(ctx, preset) {
               h('summary', settings.colorfulIcons ? '分区设置' : '分区设置 · 已暂停'),
               ...regions.map(([key, title, hint]) =>
                 switchRow(settings, key, title, hint, !settings.colorfulIcons)),
+            ]),
+          ]),
+          h('section', { class: 'ql-help-section' }, [
+            h('h3', '帮助与反馈'),
+            h('p', { class: 'ql-link-hint' }, '遇到问题或有建议，欢迎到 GitHub 仓库反馈。'),
+            h('div', { class: 'ql-link-actions' }, [
+              externalLink(h, '问题反馈', PLUGIN_FEEDBACK_URL, 'ql-link-button ql-link-button-primary'),
+              externalLink(h, 'GitHub 仓库', PLUGIN_REPO_URL, 'ql-link-button'),
             ]),
           ]),
         ]);
@@ -840,6 +874,7 @@ function createBackdrop(ctx, preset) {
         root.dataset.qlPerf = settings.performanceMode ? 'on' : 'off';
         root.dataset.qlShadow = settings.softShadow && !settings.performanceMode ? 'on' : 'off';
         root.dataset.qlPlayer = settings.playerGlass && !settings.performanceMode ? 'glass' : 'solid';
+        root.dataset.qlBadges = settings.showStatusBadges ? 'shown' : 'hidden';
         root.dataset.qlIcons = settings.colorfulIcons ? 'colorful' : 'native';
         root.dataset.qlIconSidebar = settings.colorfulIcons && settings.iconSidebar ? 'on' : 'off';
         root.dataset.qlIconShortcuts = settings.colorfulIcons && settings.iconShortcuts ? 'on' : 'off';
@@ -887,6 +922,7 @@ function createBackdrop(ctx, preset) {
         delete root.dataset.qlPerf;
         delete root.dataset.qlShadow;
         delete root.dataset.qlPlayer;
+        delete root.dataset.qlBadges;
         delete root.dataset.qlIcons;
         delete root.dataset.qlIconSidebar;
         delete root.dataset.qlIconShortcuts;
@@ -1073,6 +1109,19 @@ const CHOOSER_CSS = `
     font-family: inherit;
   }
 
+  .plugin-card-primary-actions > .ql-card-repo-host {
+    display: contents;
+  }
+
+  .ql-repo-action {
+    gap: 4px;
+  }
+
+  .ql-repo-action svg,
+  .ql-help-link svg {
+    flex: none;
+  }
+
   .ql-first {
     --ink: #162c3b;
     --tone: #546877;
@@ -1167,6 +1216,40 @@ const CHOOSER_CSS = `
     color: var(--action);
     text-decoration: underline;
     text-underline-offset: 3px;
+  }
+
+  .ql-first .ql-chooser-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    margin-right: auto;
+  }
+
+  .ql-first .ql-help-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 24px;
+    padding: 3px 4px;
+    border-radius: 6px;
+    color: var(--tone);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: color 150ms ease, background-color 150ms ease;
+  }
+
+  .ql-first .ql-help-link:hover {
+    color: var(--action);
+    background: var(--tint);
+    text-decoration: none;
+  }
+
+  .ql-first .ql-help-link:focus-visible {
+    outline: 2px solid var(--action) !important;
+    outline-offset: 2px !important;
   }
 
   .ql-picks {
@@ -1314,6 +1397,68 @@ const THEME_CHOICES = PRESETS.map(({ id, tint }) => ({
   label: tint === 'mint' ? '薄荷绿' : '晴空蓝',
 }));
 
+function externalLinkIcon(h, size = 14) {
+  return h('svg', {
+    viewBox: '0 0 24 24',
+    width: size,
+    height: size,
+    fill: 'none',
+    stroke: 'currentColor',
+    'stroke-width': '2',
+    'stroke-linecap': 'round',
+    'stroke-linejoin': 'round',
+    'aria-hidden': 'true',
+  }, [
+    h('path', { d: 'M12 6h6v6' }),
+    h('path', { d: 'M18 6l-9 9' }),
+    h('path', { d: 'M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5' }),
+  ]);
+}
+
+function externalLink(h, text, href, className) {
+  return h('a', {
+    class: className,
+    href,
+    target: '_blank',
+    rel: 'noopener noreferrer',
+    title: href,
+  }, [externalLinkIcon(h), h('span', text)]);
+}
+
+function openExternalUrl(url) {
+  try {
+    const ipc = window.electron?.ipcRenderer;
+    if (ipc && typeof ipc.send === 'function') {
+      ipc.send('open-external', url);
+      return;
+    }
+  } catch {
+    // 非 Electron 环境继续使用浏览器方式打开。
+  }
+  window.open(url, '_blank', 'noopener,noreferrer');
+}
+
+function createRepoAction(ctx) {
+  const { h, defineComponent } = ctx.vue;
+  return defineComponent({
+    name: 'QinglanFeedbackAction',
+    setup() {
+      return () => h('button', {
+        type: 'button',
+        class: [
+          'ql-repo-action',
+          'app-focus-ring-soft inline-flex items-center justify-center echo-button-motion',
+          'active:scale-[0.98] disabled:opacity-60 disabled:active:scale-100 disabled:cursor-not-allowed',
+          'soft-secondary-action echo-button-sized echo-button-standard echo-button-control echo-button-secondary',
+        ].join(' '),
+        title: '到 GitHub 提交问题或建议',
+        'aria-label': '问题反馈（在 GitHub 打开）',
+        onClick: () => openExternalUrl(PLUGIN_FEEDBACK_URL),
+      }, [externalLinkIcon(h, 14), h('span', '反馈')]);
+    },
+  });
+}
+
 function createColorChooser(ctx, { dismiss, adjust }) {
   const { h, defineComponent, ref, nextTick } = ctx.vue;
   const theme = ctx.stores.theme;
@@ -1410,6 +1555,10 @@ function createColorChooser(ctx, { dismiss, adjust }) {
           !confirmed ? h('div', { class: 'ql-picks' }, THEME_CHOICES.map(swatch)) : null,
           h('div', { class: 'ql-first-caption', role: 'status' }, error.value || caption),
           current && !theme.preview ? h('div', { class: 'ql-first-actions' }, [
+            !inline ? h('div', { class: 'ql-chooser-links' }, [
+              externalLink(h, 'GitHub 仓库', PLUGIN_REPO_URL, 'ql-help-link'),
+              externalLink(h, '问题反馈', PLUGIN_FEEDBACK_URL, 'ql-help-link'),
+            ]) : null,
             action('外观调整', adjust, 'ql-go-adjust'),
             !inline && canUndo ? action('撤销', undo, 'ql-text-link') : null,
             inline ? action('完成', dismiss, 'ql-done') : null,
@@ -1435,6 +1584,9 @@ function setupWelcome(ctx) {
   let settingsButton;
   let disposeStyles;
   let disposeSettings;
+  let disposeRepoAction;
+  let stopRepoWatch;
+  let repoRetryTimer = 0;
   let frame;
 
   function dismiss() {
@@ -1476,9 +1628,61 @@ function setupWelcome(ctx) {
     }
   }
 
-  function mountChoice() {
-    const card = Array.from(document.querySelectorAll('.plugin-card-grid article.plugin-card:not(.marketplace-card)'))
+  function findOurInstalledCard() {
+    return Array.from(document.querySelectorAll('.plugin-card-grid article.plugin-card:not(.marketplace-card)'))
       .find((el) => el.querySelector('.plugin-card-id')?.textContent.trim() === 'ID: ' + PLUGIN_ID);
+  }
+
+  function disposeRepoButton() {
+    if (repoRetryTimer) {
+      window.clearTimeout(repoRetryTimer);
+      repoRetryTimer = 0;
+    }
+    disposeRepoAction?.();
+    disposeRepoAction = null;
+  }
+
+  function mountRepoButton() {
+    if (stopped || !isMain() || !onPluginPage() || !ctx.ui?.mount) return false;
+    if (document.querySelector('.plugin-card-primary-actions > .ql-card-repo-host .ql-repo-action')) {
+      return true;
+    }
+    const target = findOurInstalledCard()
+      ?.querySelector('.plugin-card-primary-actions > .plugin-settings-btn');
+    if (!target) return false;
+    try {
+      const dispose = ctx.ui.mount(target, createRepoAction(ctx), {
+        className: 'ql-card-repo-host',
+        position: 'after',
+      });
+      if (typeof dispose !== 'function') return false;
+      disposeRepoAction = dispose;
+      return true;
+    } catch (error) {
+      report(error);
+      return false;
+    }
+  }
+
+  function scheduleRepoButton(allowRetry = true) {
+    ctx.vue.nextTick(() => {
+      if (stopped || !isMain() || !onPluginPage() || disposeRepoAction) return;
+      if (mountRepoButton() || !allowRetry) return;
+      // 插件管理页是异步路由。只在该页做一次短延迟补挂，不常驻轮询。
+      repoRetryTimer = window.setTimeout(() => {
+        repoRetryTimer = 0;
+        if (!stopped && isMain() && onPluginPage()) scheduleRepoButton(false);
+      }, 160);
+    });
+  }
+
+  function syncRepoButton() {
+    disposeRepoButton();
+    if (onPluginPage()) scheduleRepoButton();
+  }
+
+  function mountChoice() {
+    const card = findOurInstalledCard();
     const main = card?.querySelector('.plugin-card-main');
     if (!main || card.querySelector('.ql-first-host')) return false;
     disposeCard = ctx.ui.mount(main, createColorChooser(ctx, { dismiss, adjust }), {
@@ -1552,6 +1756,13 @@ function setupWelcome(ctx) {
     start().catch(report);
   }
 
+  stopRepoWatch = ctx.vue.watch(
+    () => onPluginPage() ? (route()?.fullPath || 'plugin-management') : '',
+    syncRepoButton,
+    { flush: 'post' },
+  );
+  if (onPluginPage()) scheduleRepoButton();
+
   if (isMain()) enter();
   else if (['/', '/login', ''].includes(route()?.path || '')) {
     stopWaiting = ctx.vue.watch(() => route()?.path, enter);
@@ -1560,6 +1771,9 @@ function setupWelcome(ctx) {
   return () => {
     stopped = true;
     stopWaiting?.();
+    stopRepoWatch?.();
+    stopRepoWatch = null;
+    disposeRepoButton();
     if (frame != null) cancelAnimationFrame(frame);
     dismiss();
     disposeSettings?.();

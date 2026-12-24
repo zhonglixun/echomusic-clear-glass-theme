@@ -22,8 +22,8 @@ function host(t, { prior, route = management, hidden = false } = {}) {
   const mounts = [];
   const notices = [];
   const timers = new Map();
+  const renders = new Map();
   let timerId = 0;
-  let render;
   let settings;
 
   const theme = {
@@ -43,7 +43,8 @@ function host(t, { prior, route = management, hidden = false } = {}) {
       if (selector === ".plugin-card-id") return { textContent: "ID: " + manifest.id };
       if (selector === ".plugin-card-main") return main;
       if (selector === ".plugin-settings-btn") return settingsButton;
-      if (selector.includes(".ql-first") && render) return render();
+      if (selector === ".plugin-card-primary-actions > .plugin-settings-btn") return settingsButton;
+      if (selector.includes(".ql-first")) return renders.get(main)?.();
       return null;
     },
   };
@@ -103,8 +104,8 @@ function host(t, { prior, route = management, hidden = false } = {}) {
       settings: { define: (entry) => { settings = entry; } },
       mount(target, component) {
         mounts.push(target);
-        render = component.setup();
-        return () => { render = null; };
+        renders.set(target, component.setup());
+        return () => { renders.delete(target); };
       },
       teleport(component) {
         notices.push(component);
@@ -133,15 +134,32 @@ function host(t, { prior, route = management, hidden = false } = {}) {
     }
   }
 
+  function findLink(node, href) {
+    if (!node) return;
+    if (node.tag === "a" && node.props?.href === href) return node;
+    if (Array.isArray(node.children)) {
+      for (const child of node.children) {
+        const match = findLink(child, href);
+        if (match) return match;
+      }
+    }
+  }
+
   return {
-    ctx, data, changes, mounts, notices, main, theme, flush,
-    visible: () => Boolean(render?.()),
+    ctx, data, changes, mounts, notices, main, settingsButton, theme, renders, flush,
+    findLink, findButton,
+    onboardingMounts: () => mounts.filter((target) => target === main),
+    repoMounts: () => mounts.filter((target) => target === settingsButton),
+    visible: () => Boolean(renders.get(main)?.()),
+    repoVisible: () => Boolean(renders.get(settingsButton)?.()),
+    repoTree: () => renders.get(settingsButton)?.(),
+    settingsTree: () => settings?.component.setup()(),
     async start() {
       await activate(ctx);
       await flush();
     },
     async click(name, inSettings = false) {
-      const tree = inSettings ? settings?.component.setup()() : render?.();
+      const tree = inSettings ? settings?.component.setup()() : renders.get(main)?.();
       const button = findButton(tree, name);
       assert.ok(button, "Expected button: " + name);
       assert.ok(!button.props.disabled);
@@ -154,8 +172,23 @@ function host(t, { prior, route = management, hidden = false } = {}) {
 test("first activation offers a choice in our installed card only, and skip persists", async (t) => {
   const app = host(t);
   await app.start();
-  assert.equal(app.mounts.length, 1);
-  assert.equal(app.mounts[0], app.main);
+  assert.equal(app.onboardingMounts().length, 1);
+  assert.equal(app.onboardingMounts()[0], app.main);
+  assert.equal(app.repoMounts().length, 1);
+  assert.equal(app.repoMounts()[0], app.settingsButton);
+  assert.equal(app.repoVisible(), true);
+  const feedback = app.findButton(app.repoTree(), "问题反馈（在 GitHub 打开）");
+  assert.ok(feedback, "installed card should expose a direct feedback link");
+  assert.equal(feedback.tag, "button");
+  assert.match(feedback.props.class, /soft-secondary-action/);
+  assert.match(feedback.props.class, /echo-button-sized echo-button-standard echo-button-control echo-button-secondary/);
+  const opened = [];
+  globalThis.window.electron = { ipcRenderer: { send: (...args) => opened.push(args) } };
+  feedback.props.onClick();
+  assert.deepEqual(opened, [[
+    "open-external",
+    "https://github.com/zhonglixun/echomusic-clear-glass-theme/issues",
+  ]]);
   assert.equal(app.visible(), true);
   assert.deepEqual(app.changes, []);
   assert.equal(app.notices.length, 0);
@@ -166,13 +199,17 @@ test("first activation offers a choice in our installed card only, and skip pers
   assert.deepEqual(app.changes, []);
   deactivate();
   await app.start();
-  assert.equal(app.mounts.length, 1);
+  assert.equal(app.onboardingMounts().length, 1);
+  assert.equal(app.repoMounts().length, 2);
   assert.equal(app.notices.length, 0);
   assert.deepEqual(app.changes, []);
 
   // The manual chooser must remain available even after dismissing the guide.
   await app.click("应用晴空蓝", true);
   assert.deepEqual(app.changes, [JSON.stringify([manifest.id, "qinglan-sky"])]);
+  const chooser = app.settingsTree();
+  assert.ok(app.findLink(chooser, "https://github.com/zhonglixun/echomusic-clear-glass-theme"));
+  assert.ok(app.findLink(chooser, "https://github.com/zhonglixun/echomusic-clear-glass-theme/issues"));
 });
 
 test("a manual choice respects dark mode and undo restores the exact previous theme", async (t) => {
@@ -191,12 +228,14 @@ test("a manual choice respects dark mode and undo restores the exact previous th
 test("an existing user sees only one update notice across reloads", async (t) => {
   const app = host(t, { prior: "1.8.0" });
   await app.start();
-  assert.equal(app.mounts.length, 0);
+  assert.equal(app.onboardingMounts().length, 0);
+  assert.equal(app.repoMounts().length, 1);
   assert.equal(app.notices.length, 1);
   assert.equal(app.data.get("lastSeenVersion"), manifest.version);
   deactivate();
   await app.start();
-  assert.equal(app.mounts.length, 0);
+  assert.equal(app.onboardingMounts().length, 0);
+  assert.equal(app.repoMounts().length, 2);
   assert.equal(app.notices.length, 1);
   assert.deepEqual(app.changes, []);
 });
@@ -208,7 +247,7 @@ for (const [reason, options] of [
   test(reason + " cannot consume a first-use prompt", async (t) => {
     const app = host(t, options);
     await app.start();
-    assert.equal(app.mounts.length, 0);
+    assert.equal(app.onboardingMounts().length, 0);
     assert.equal(app.notices.length, 0);
     assert.equal(app.data.has("lastSeenVersion"), false);
     assert.deepEqual(app.changes, []);
@@ -232,7 +271,8 @@ test("deactivation cancels an in-flight first-use check", async (t) => {
   resume();
   await activating;
   await app.flush();
-  assert.equal(app.mounts.length, 0);
+  assert.equal(app.onboardingMounts().length, 0);
+  assert.equal(app.repoVisible(), false);
   assert.equal(app.notices.length, 0);
   assert.equal(app.data.size, 0);
   assert.deepEqual(app.changes, []);
@@ -240,18 +280,19 @@ test("deactivation cancels an in-flight first-use check", async (t) => {
 
 test("a cold-start loading route waits for main and keeps the settings entry available", async (t) => {
   const app = host(t, { route: { path: "/", name: "loading" }, prior: manifest.version });
-  let entered;
+  const watchers = [];
   app.ctx.vue.watch = (_, fn) => {
-    entered = fn;
-    return () => { entered = null; };
+    watchers.push(fn);
+    return () => { const index = watchers.indexOf(fn); if (index >= 0) watchers.splice(index, 1); };
   };
   await app.start();
   assert.equal(app.visible(), false);
   app.ctx.router.currentRoute.value = management;
-  entered();
+  for (const notify of [...watchers]) notify();
   await app.flush();
-  assert.equal(entered, null);
-  assert.equal(app.mounts.length, 0);
+  assert.equal(app.onboardingMounts().length, 0);
+  assert.equal(app.repoMounts().length, 1);
+  assert.equal(app.repoVisible(), true);
   await app.click("应用薄荷绿", true);
   assert.equal(app.changes.length, 1);
 });
@@ -261,7 +302,8 @@ test("a rollback never lowers the recorded version or repeats the notice", async
   await app.start();
   assert.equal(app.data.get("lastSeenVersion"), "99.0.0");
   assert.equal(app.notices.length, 0);
-  assert.equal(app.mounts.length, 0);
+  assert.equal(app.onboardingMounts().length, 0);
+  assert.equal(app.repoMounts().length, 1);
 });
 
 test("failed card lookup does not consume the first choice or open a modal", async (t) => {

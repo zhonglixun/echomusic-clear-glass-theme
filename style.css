@@ -4247,12 +4247,26 @@ html.ql-theme-active.dark[data-ql-tint='sky'] {
   --ql-fm-disc: #a2d5ff52;
 }
 
-/* 只识别宿主明确处于关闭态的三个开关。焦点、悬停、加载和异常保留提示。 */
-html.ql-theme-active .player-bar button:is(
-  [aria-label='开启桌面歌词'], [aria-label='开启动态歌词壁纸'], [aria-label='开启任务栏歌词']
-):not(:hover, :focus-visible, :disabled, [aria-busy='true'], [aria-pressed='true'], .is-active)
-  > .playerbar-action-badge.badge-muted {
-  visibility: hidden;
+/*
+ * 播放栏、歌词播放底栏及「更多功能」浮层里的开关状态默认只靠强调色表达。
+ * 只按宿主稳定的无障碍名称识别这几个状态开关。音质虽然也使用 accent 色，
+ * 但它和队列数量一样属于信息徽标，必须继续显示。用户可以在主题设置里恢复文字提示。
+ */
+html.ql-theme-active[data-ql-badges='hidden']
+  :is(.player-bar, .lyric-bar, .playerbar-more-popover)
+  :is(.playback-action, .playerbar-use-item):is(
+    [aria-label='开启桌面歌词'],
+    [aria-label='关闭桌面歌词'],
+    [aria-label='开启动态歌词壁纸'],
+    [aria-label='关闭动态歌词壁纸'],
+    [aria-label='开启任务栏歌词'],
+    [aria-label='关闭任务栏歌词'],
+    [aria-label='AB 循环'],
+    [aria-label='投放'],
+    [aria-label^='正在投放到']
+  )
+  :is(.playerbar-action-badge, .playerbar-more-badge) {
+  display: none !important;
 }
 
 html.ql-theme-active .player-bar .player-bar-center .echo-slider-progress ~ span,
@@ -4950,4 +4964,801 @@ html.ql-theme-active .ql-sample-bar i:last-child {
 }
 html.ql-theme-active[data-ql-shadow='off'] :is(.ql-sample-card, .ql-sample-bar, .ql-theme-switch-knob) {
   box-shadow: none;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   EchoMusic 2.3.4-beta.4：新增数据、回忆、热词与播放工具
+   新组件有自己的局部语义变量。这里只处理新增界面，不把旧全局规则继续放宽。
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* 域名分数是全新的双栏弹窗。上游在 dialog 根节点重置了中性变量，单独接回晴岚。 */
+html.ql-theme-active
+  .dialog-content:is(.domain-affinity-dialog, .domain-affinity-permission-dialog) {
+  --content-panel-bg: var(--ql-card-fill);
+  --control-muted-bg: var(--ql-mica-control);
+  --control-hover-bg: var(--ql-hover-bg);
+  --control-active-bg: color-mix(in srgb, var(--ql-accent) 14%, transparent);
+  --row-hover-bg: var(--ql-hover-bg);
+  --field-bg: var(--ql-field-bg);
+  --field-hover-bg: var(--ql-field-bg-hover);
+}
+
+/* ── 歌曲详情 · 数据与互动 ─────────────────────────────────────────────── */
+
+html.ql-theme-active :is(.song-data-panel, .song-interaction-panel) {
+  gap: 16px;
+  color: var(--ql-text);
+}
+
+html.ql-theme-active :is(.song-data-panel, .song-interaction-panel) .section-header {
+  gap: 8px 16px;
+}
+
+html.ql-theme-active :is(.song-data-panel, .song-interaction-panel) .section-header h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ql-text);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+html.ql-theme-active :is(.song-data-panel, .song-interaction-panel) .section-header h2::before {
+  flex: none;
+  width: 4px;
+  height: 15px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--ql-accent), color-mix(in srgb, var(--ql-accent) 55%, var(--ql-accent-2)));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ql-accent) 16%, transparent);
+  content: '';
+}
+
+html.ql-theme-active
+  :is(.song-data-panel .data-card, .song-data-panel .rank-card, .song-interaction-panel .memory-card) {
+  border: 1px solid var(--ql-card-edge) !important;
+  border-radius: 18px !important;
+  background: transparent !important;
+  background-image: var(--ql-frost-card-surface) !important;
+  box-shadow: var(--ql-frost-card-shadow) !important;
+  color: var(--ql-text);
+}
+
+/* 四个基础指标共享一条内嵌读数带，不再做成四张互相争抢的卡片。 */
+html.ql-theme-active .song-data-panel .metrics-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  padding: 6px;
+  border: 1px solid var(--ql-hairline);
+  border-radius: 16px;
+  background: var(--ql-mica-control);
+  box-shadow: var(--ql-panel-shadow);
+}
+
+html.ql-theme-active .song-data-panel .metric {
+  position: relative;
+  min-width: 0;
+  padding: 12px 16px;
+}
+
+html.ql-theme-active .song-data-panel .metric + .metric::before {
+  position: absolute;
+  top: 15px;
+  bottom: 15px;
+  left: 0;
+  width: 1px;
+  background: var(--ql-hairline);
+  content: '';
+}
+
+html.ql-theme-active .song-data-panel .metrics-grid dt,
+html.ql-theme-active .song-data-panel .rank-metrics dt {
+  color: var(--ql-muted);
+  font-weight: 550;
+}
+
+html.ql-theme-active :is(.song-data-panel .metric-value, .song-data-panel .rank-value) {
+  color: var(--ql-accent-strong);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+
+html.ql-theme-active .song-data-panel .value-prefix,
+html.ql-theme-active .song-data-panel .value-unit {
+  color: color-mix(in srgb, var(--ql-accent-strong) 64%, var(--ql-muted));
+  letter-spacing: 0.01em;
+}
+
+html.ql-theme-active .song-data-panel .metric-note,
+html.ql-theme-active .song-data-panel .section-note {
+  color: var(--ql-muted);
+}
+
+@container song-data (max-width: 720px) {
+  html.ql-theme-active .song-data-panel .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  html.ql-theme-active .song-data-panel .metric + .metric::before {
+    display: none;
+  }
+
+  html.ql-theme-active .song-data-panel .metric:nth-child(even)::before {
+    display: block;
+  }
+
+  html.ql-theme-active .song-data-panel .metric:nth-child(n + 3) {
+    border-top: 1px solid var(--ql-hairline);
+  }
+}
+
+@container song-data (max-width: 280px) {
+  html.ql-theme-active .song-data-panel .metrics-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html.ql-theme-active .song-data-panel .metric + .metric {
+    border-top: 1px solid var(--ql-hairline);
+  }
+
+  html.ql-theme-active .song-data-panel .metric:nth-child(even)::before {
+    display: none;
+  }
+}
+
+html.ql-theme-active .song-data-panel .day-switch {
+  padding: 4px;
+  border: 1px solid var(--ql-hairline);
+  border-radius: 999px;
+  background: var(--ql-mica-control);
+  box-shadow: var(--ql-panel-shadow);
+}
+
+html.ql-theme-active .song-data-panel .day-switch button {
+  border-radius: 999px !important;
+}
+
+html.ql-theme-active .song-data-panel .chart-grid line {
+  stroke: color-mix(in srgb, var(--ql-accent) 12%, transparent);
+}
+
+html.ql-theme-active .song-data-panel .chart-tick,
+html.ql-theme-active .song-data-panel .chart-date {
+  color: var(--ql-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+html.ql-theme-active .song-data-panel .chart-crosshair {
+  stroke: color-mix(in srgb, var(--ql-accent) 45%, var(--ql-muted));
+}
+
+/* 浮动读数必须优先保证可读，使用不透明主题纸面，而不是宿主的纯白或炭灰。 */
+html.ql-theme-active .song-data-panel .chart-tooltip {
+  border: 1px solid var(--ql-line) !important;
+  border-radius: 12px !important;
+  background: var(--ql-update-surface) !important;
+  box-shadow: var(--ql-elevation-2) !important;
+  color: var(--ql-text) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+html.ql-theme-active .song-data-panel .rank-card summary:hover {
+  background: var(--ql-hover-bg);
+}
+
+html.ql-theme-active .song-data-panel .history-list li {
+  border-top-color: var(--ql-hairline);
+}
+
+html.ql-theme-active .song-data-panel .history-rank {
+  color: var(--ql-accent-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 歌曲回忆：读数在同一条浅雾带里，图标只做低对比点缀。 */
+html.ql-theme-active .song-interaction-panel .memory-metrics {
+  padding: 14px 16px;
+  border: 1px solid var(--ql-hairline);
+  border-radius: 16px;
+  background: var(--ql-mica-control);
+  box-shadow: var(--ql-panel-shadow);
+}
+
+html.ql-theme-active .song-interaction-panel .memory-metric-icon {
+  color: var(--ql-accent-strong);
+  opacity: 0.86;
+}
+
+html.ql-theme-active .song-interaction-panel .memory-metric-value,
+html.ql-theme-active .song-interaction-panel .singer-memory-metric dd {
+  color: var(--ql-accent-strong) !important;
+  font-weight: 650;
+  letter-spacing: -0.022em;
+}
+
+html.ql-theme-active .song-interaction-panel .memory-metric-note,
+html.ql-theme-active .song-interaction-panel .value-unit {
+  color: var(--ql-muted);
+}
+
+/* 越出卡片上缘的歌手头像保留宿主尺寸和位置，只补一圈克制的主题光晕。 */
+html.ql-theme-active .song-interaction-panel .singer-memory-avatar {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ql-accent) 11%, transparent);
+}
+
+html.ql-theme-active .song-interaction-panel .singer-memory-avatar--fallback {
+  background: color-mix(in srgb, var(--ql-accent) 10%, var(--ql-mica-control));
+  color: var(--ql-accent-strong);
+}
+
+/* ── 歌手页 · 热词气泡云与介绍、听歌回忆 ─────────────────────────────── */
+
+html.ql-theme-active .artist-hotword-hero {
+  padding: 18px 22px 25px;
+  border: 1px solid var(--ql-card-edge);
+  border-radius: 18px;
+  background:
+    radial-gradient(70% 120% at 94% 4%, color-mix(in srgb, var(--ql-accent-2) calc(9% * var(--ql-glow-alpha)), transparent), transparent),
+    radial-gradient(72% 128% at 5% 100%, color-mix(in srgb, var(--ql-accent) calc(10% * var(--ql-glow-alpha)), transparent), transparent),
+    var(--ql-frost-card-surface);
+  box-shadow: var(--ql-frost-card-shadow);
+}
+
+html.ql-theme-active .artist-hotword-match {
+  color: var(--ql-muted);
+}
+
+html.ql-theme-active .artist-hotword-match-word {
+  color: var(--ql-accent-strong);
+}
+
+/* 未选中的热词也属于主题的一部分：用极浅功能色区分词团，而不是一整片灰胶囊。 */
+html.ql-theme-active .artist-hotword-bubble {
+  border: 1px solid color-mix(in srgb, var(--ql-accent) 13%, transparent);
+  background: color-mix(in srgb, var(--ql-accent) 7%, var(--ql-mica-control));
+  color: color-mix(in srgb, var(--ql-accent-strong) 64%, var(--ql-text));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ql-accent) 8%, transparent);
+}
+
+html.ql-theme-active .artist-hotword-bubble:nth-child(3n + 2) {
+  border-color: color-mix(in srgb, var(--ql-accent-2) 15%, transparent);
+  background: color-mix(in srgb, var(--ql-accent-2) 7%, var(--ql-mica-control));
+}
+
+html.ql-theme-active .artist-hotword-bubble:nth-child(3n) {
+  border-color: color-mix(in srgb, var(--ql-accent-4) 12%, transparent);
+  background: color-mix(in srgb, var(--ql-accent-4) 6%, var(--ql-mica-control));
+}
+
+html.ql-theme-active .artist-hotword-bubble:hover {
+  border-color: color-mix(in srgb, var(--ql-accent) 30%, transparent) !important;
+  background: color-mix(in srgb, var(--ql-accent) 12%, var(--ql-card-fill-hover)) !important;
+  color: var(--ql-accent-strong) !important;
+  box-shadow: var(--ql-frost-control-shadow);
+}
+
+/*
+ * 浅色用更深的同色强调端，白字对比度由约 2.6:1 提升到 5:1 以上；
+ * 深色使用明亮主题色配深墨字，不再把浅薄荷色直接当作白字背景。
+ */
+html.ql-theme-active .artist-hotword-bubble.is-active,
+html.ql-theme-active .artist-hotword-bubble.is-active:hover {
+  border-color: color-mix(in srgb, var(--ql-accent-strong) 72%, #0b4650) !important;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--ql-accent-strong) 90%, #0b4650),
+    var(--ql-accent-strong)
+  ) !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--ql-accent-strong) 22%, transparent) !important;
+}
+
+html.ql-theme-active.dark .artist-hotword-bubble.is-active,
+html.ql-theme-active.dark .artist-hotword-bubble.is-active:hover {
+  border-color: color-mix(in srgb, var(--ql-accent) 78%, transparent) !important;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--ql-accent) 92%, var(--ql-accent-2)),
+    var(--ql-accent)
+  ) !important;
+  color: var(--ql-on-primary) !important;
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--ql-accent) 16%, transparent) !important;
+}
+
+html.ql-theme-active .artist-hotword-bubble.is-active .artist-hotword-bubble-freq {
+  opacity: 0.8;
+}
+
+html.ql-theme-active .artist-hotword-songs-toolbar {
+  margin-bottom: 12px;
+}
+
+/* 歌手／专辑简介：把原生色块和直角标签换成主题内嵌雾面与胶囊。 */
+html.ql-theme-active :is(.artist-intro-summary, .album-intro-summary) {
+  padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, var(--ql-accent) 17%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--ql-accent) 7%, var(--ql-mica-control));
+  box-shadow: var(--ql-panel-shadow);
+}
+
+html.ql-theme-active :is(.artist-intro-label, .album-intro-label) {
+  color: var(--ql-accent-strong);
+  letter-spacing: 0.06em;
+}
+
+html.ql-theme-active .artist-cooperate-item {
+  padding: 6px 12px;
+  border: 1px solid var(--ql-field-line);
+  border-radius: 999px;
+  background: var(--ql-field-bg);
+  color: var(--ql-text);
+}
+
+html.ql-theme-active .artist-cooperate-item:hover:not(:disabled) {
+  border-color: var(--ql-line-strong);
+  background: var(--ql-hover-bg);
+  color: var(--ql-accent-strong);
+  box-shadow: var(--ql-hover-ring);
+}
+
+html.ql-theme-active .artist-cooperate-desc {
+  color: var(--ql-muted);
+}
+
+html.ql-theme-active .detail-intro-dialog .artist-intro-section-title {
+  color: var(--ql-accent-strong);
+}
+
+html.ql-theme-active .detail-intro-dialog .artist-intro-section-content {
+  color: var(--ql-muted);
+}
+
+/* 听歌回忆：主体是带主题光感的读数面，歌曲记忆以轻胶囊呈现。 */
+html.ql-theme-active .artist-memory-overview {
+  padding: 16px 18px;
+  border: 1px solid var(--ql-card-edge);
+  border-radius: 16px;
+  background:
+    radial-gradient(95% 160% at 100% 0%, color-mix(in srgb, var(--ql-accent-2) 8%, transparent), transparent 64%),
+    color-mix(in srgb, var(--ql-accent) 5%, var(--ql-mica-control));
+  box-shadow: var(--ql-panel-shadow);
+}
+
+html.ql-theme-active .artist-memory-percent-label {
+  color: var(--ql-text);
+}
+
+html.ql-theme-active .artist-memory-percent-value {
+  color: var(--ql-accent-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+html.ql-theme-active .artist-memory-progress {
+  background: color-mix(in srgb, var(--ql-accent) 13%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ql-accent) 8%, transparent);
+}
+
+html.ql-theme-active .artist-memory-progress-fill {
+  background: linear-gradient(90deg, var(--ql-accent-strong), var(--ql-accent));
+}
+
+html.ql-theme-active .artist-memory-metric-value {
+  color: var(--ql-text);
+  font-variant-numeric: tabular-nums;
+}
+
+html.ql-theme-active .artist-memory-song {
+  padding: 5px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--ql-text);
+}
+
+html.ql-theme-active .artist-memory-song:hover {
+  border-color: var(--ql-field-line);
+  background: var(--ql-field-bg);
+}
+
+html.ql-theme-active .artist-memory-song.is-listened {
+  border-color: color-mix(in srgb, var(--ql-accent) 16%, transparent);
+  background: color-mix(in srgb, var(--ql-accent) 11%, transparent);
+  color: var(--ql-accent-strong);
+}
+
+html.ql-theme-active .artist-memory-song.is-listened:hover {
+  background: color-mix(in srgb, var(--ql-accent) 16%, transparent);
+  color: var(--ql-accent-strong);
+}
+
+/* ── 音效弹层 · 伴唱混音 ─────────────────────────────────────────────── */
+
+html.ql-theme-active .stem-mix-card {
+  border: 1px solid var(--ql-card-edge);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--ql-accent) 4%, var(--ql-mica-control));
+  box-shadow: var(--ql-panel-shadow);
+}
+
+html.ql-theme-active .stem-mix-card.is-enabled {
+  border-color: color-mix(in srgb, var(--ql-accent) 26%, var(--ql-card-edge));
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--ql-accent) 11%, var(--ql-mica-control)),
+      var(--ql-mica-control) 72%
+    );
+  box-shadow: var(--ql-frost-control-shadow);
+}
+
+html.ql-theme-active .stem-mix-copy strong {
+  color: var(--ql-accent-strong);
+  font-weight: 650;
+}
+
+html.ql-theme-active .stem-mix-copy small {
+  color: var(--ql-muted);
+}
+
+/*
+ * 伴唱滑杆是 2.3.4 新增的独立控件。旧的全站 accent 填充规则会吞掉它的
+ * 白色滑块与主题色细环，这里只恢复这颗滑杆的宿主设计，并接上晴岚 token。
+ */
+html.ql-theme-active .stem-mix-slider .echo-slider-track {
+  background: color-mix(in srgb, var(--ql-text) 14%, transparent) !important;
+}
+
+html.ql-theme-active .stem-mix-slider .echo-slider-thumb {
+  border: 0 !important;
+  background: var(--control-thumb-bg) !important;
+}
+
+html.ql-theme-active .stem-mix-labels .is-active {
+  color: var(--ql-accent-strong);
+}
+
+/* ── AB 循环弹层与预览进度 ───────────────────────────────────────────── */
+
+html.ql-theme-active .ab-loop-panel {
+  color: var(--ql-text);
+}
+
+html.ql-theme-active .ab-loop-title {
+  color: var(--ql-text);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+html.ql-theme-active .ab-loop-status {
+  color: var(--ql-muted);
+}
+
+html.ql-theme-active .ab-loop-status.is-error {
+  color: var(--state-danger);
+}
+
+html.ql-theme-active .ab-loop-preview {
+  padding: 10px 12px 9px;
+  border: 1px solid var(--ql-hairline);
+  border-radius: 13px;
+  background: var(--ql-mica-control);
+  box-shadow: var(--ql-panel-shadow);
+}
+
+html.ql-theme-active .ab-loop-preview-text {
+  color: var(--ql-muted);
+}
+
+html.ql-theme-active .ab-loop-preview-time,
+html.ql-theme-active .ab-loop-point-time {
+  color: var(--ql-accent-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+html.ql-theme-active .ab-loop-preview .echo-slider-track {
+  background: color-mix(in srgb, var(--ql-text) 14%, transparent) !important;
+}
+
+html.ql-theme-active .ab-loop-preview .echo-slider-range {
+  background: var(--ql-accent) !important;
+}
+
+html.ql-theme-active .ab-loop-preview .echo-slider-thumb {
+  border: 0 !important;
+  background: var(--control-thumb-bg) !important;
+}
+
+html.ql-theme-active .ab-loop-point-time.is-unset {
+  color: var(--ql-muted);
+}
+
+html.ql-theme-active .ab-loop-point-label {
+  color: var(--ql-text);
+}
+
+html.ql-theme-active .ab-loop-divider {
+  height: 1px;
+  background: var(--ql-hairline);
+}
+
+html.ql-theme-active .ab-loop-point-button {
+  height: 30px;
+  border: 1px solid var(--ql-field-line);
+  border-radius: 999px;
+  background: var(--ql-field-bg);
+  color: var(--ql-text);
+  font-weight: 600;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+html.ql-theme-active .ab-loop-point-button:hover:not(:disabled) {
+  border-color: var(--ql-line-strong);
+  background: var(--ql-hover-bg);
+  color: var(--ql-accent-strong);
+  box-shadow: var(--ql-hover-ring);
+}
+
+html.ql-theme-active .ab-loop-point-button:first-child {
+  border-color: color-mix(in srgb, var(--ql-accent) 23%, transparent);
+  background: color-mix(in srgb, var(--ql-accent) 10%, transparent);
+  color: var(--ql-accent-strong);
+  font-weight: 650;
+}
+
+html.ql-theme-active .ab-loop-point-button:first-child:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--ql-accent) 32%, transparent);
+  background: color-mix(in srgb, var(--ql-accent) 16%, transparent);
+  color: var(--ql-accent-strong);
+}
+
+html.ql-theme-active .ab-loop-point-button.is-plain {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ql-muted);
+  box-shadow: none;
+}
+
+html.ql-theme-active .ab-loop-point-button.is-plain:hover:not(:disabled) {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--state-danger) 9%, transparent);
+  color: var(--state-danger);
+  box-shadow: none;
+}
+
+/* ── 域名亲和性 · 分数与权限说明 ─────────────────────────────────────── */
+
+html.ql-theme-active .domain-affinity-dialog .affinity-networks {
+  border-right-color: var(--ql-hairline);
+}
+
+html.ql-theme-active .domain-affinity-dialog .affinity-column-heading {
+  color: var(--ql-text);
+  font-weight: 650;
+}
+
+html.ql-theme-active .domain-affinity-dialog .affinity-column-heading span {
+  color: var(--ql-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+html.ql-theme-active .domain-affinity-dialog .affinity-network-option {
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: var(--ql-text);
+}
+
+html.ql-theme-active .domain-affinity-dialog .affinity-network-option:hover {
+  border-color: var(--ql-field-line);
+  background: var(--ql-hover-bg);
+}
+
+html.ql-theme-active .domain-affinity-dialog .affinity-network-option.is-selected {
+  border-color: color-mix(in srgb, var(--ql-accent) 26%, transparent) !important;
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--ql-accent) 14%, transparent),
+      color-mix(in srgb, var(--ql-accent-2) 7%, transparent)
+    ) !important;
+  color: var(--ql-accent-strong) !important;
+  box-shadow: var(--ql-hover-ring);
+}
+
+html.ql-theme-active .domain-affinity-dialog .affinity-network-summary {
+  color: var(--ql-muted);
+}
+
+html.ql-theme-active .domain-affinity-dialog .affinity-score-row {
+  border: 1px solid var(--ql-hairline);
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--ql-accent) 3%, var(--ql-mica-control));
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+html.ql-theme-active .domain-affinity-dialog .affinity-score-row:hover {
+  border-color: color-mix(in srgb, var(--ql-accent) 20%, transparent);
+  background: color-mix(in srgb, var(--ql-accent) 5%, var(--ql-card-fill-hover));
+}
+
+html.ql-theme-active .domain-affinity-dialog .affinity-score-domain {
+  color: var(--ql-text);
+}
+
+html.ql-theme-active .domain-affinity-dialog .affinity-score-value {
+  color: var(--ql-accent-strong);
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+html.ql-theme-active .domain-affinity-dialog .affinity-score-status.is-danger {
+  color: var(--state-danger);
+}
+
+html.ql-theme-active .domain-affinity-dialog .affinity-score-meta,
+html.ql-theme-active .domain-affinity-dialog .affinity-score-status,
+html.ql-theme-active .domain-affinity-dialog .affinity-score-floor {
+  color: var(--ql-muted);
+}
+
+html.ql-theme-active .domain-affinity-dialog .affinity-scores-state {
+  color: var(--ql-muted);
+}
+
+html.ql-theme-active
+  .domain-affinity-dialog
+  .affinity-scores-state.affinity-scores-error,
+html.ql-theme-active .domain-affinity-dialog .affinity-reset-error {
+  color: var(--state-danger);
+}
+
+html.ql-theme-active .domain-affinity-permission-dialog .affinity-permission-summary {
+  color: var(--ql-muted);
+}
+
+html.ql-theme-active .domain-affinity-permission-dialog .affinity-permission-feedback {
+  border-radius: 11px;
+  background: var(--ql-mica-control);
+  color: var(--ql-accent-strong);
+}
+
+/* ── 专辑与歌曲详情的新增资料 ─────────────────────────────────────────── */
+
+html.ql-theme-active .album-detail-page .album-artist-avatar {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ql-accent) 16%, transparent);
+}
+
+html.ql-theme-active .album-detail-page .album-tag {
+  padding-inline: 8px;
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+html.ql-theme-active .album-detail-page .album-tag-accent {
+  color: var(--ql-accent-strong) !important;
+  background: color-mix(in srgb, var(--ql-accent) 11%, var(--ql-mica-control)) !important;
+  border-color: color-mix(in srgb, var(--ql-accent) 20%, transparent) !important;
+}
+
+html.ql-theme-active .album-detail-page .album-tag-muted {
+  color: var(--ql-muted) !important;
+  background: var(--ql-mica-control) !important;
+  border-color: var(--ql-card-edge) !important;
+}
+
+html.ql-theme-active .comment-page .comment-main-tab-trigger {
+  color: var(--ql-muted) !important;
+}
+
+html.ql-theme-active .comment-page .comment-main-tab-trigger:hover {
+  color: var(--ql-text) !important;
+}
+
+html.ql-theme-active .comment-page .comment-main-tab-trigger[data-state='active'] {
+  color: var(--ql-accent-strong) !important;
+}
+
+html.ql-theme-active .song-achievement-item {
+  border: 1px solid var(--ql-hairline);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ql-accent) 4%, var(--ql-mica-control));
+  box-shadow: var(--ql-panel-shadow);
+}
+
+html.ql-theme-active .song-achievement-name {
+  color: var(--ql-text);
+  line-height: 1.55;
+}
+
+html.ql-theme-active .song-achievement-more {
+  color: var(--ql-accent-strong);
+  font-weight: 600;
+}
+
+/* ── 性能模式的 KTV 补充 ──────────────────────────────────────────────── */
+
+/* KTV 舞台保留自己的深色和高对比；仅移除会残留在性能模式里的独立模糊。 */
+html.ql-theme-active[data-ql-perf='on'] .ktv-effect-pill {
+  background: rgba(14, 15, 20, 0.82) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* 新数据的主题光晕属于装饰阴影，性能模式下与旧材质一并退出。 */
+html.ql-theme-active[data-ql-perf='on']
+  :is(.artist-hotword-bubble, .song-interaction-panel .singer-memory-avatar, .artist-memory-progress) {
+  box-shadow: none !important;
+}
+
+/* ── 帮助与反馈：插件设置内的长期入口 ────────────────────────────────── */
+
+html.ql-theme-active .ql-appearance .ql-help-section {
+  padding-top: 2px;
+}
+
+html.ql-theme-active .ql-appearance .ql-link-hint {
+  margin: 0 0 10px;
+  color: var(--ql-muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+html.ql-theme-active .ql-appearance .ql-link-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+html.ql-theme-active .ql-appearance .ql-link-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  box-sizing: border-box;
+  padding: 0 14px;
+  border: 1px solid var(--ql-field-line);
+  border-radius: 999px;
+  background: var(--ql-field-bg);
+  color: var(--ql-text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+html.ql-theme-active .ql-appearance .ql-link-button-primary {
+  border-color: color-mix(in srgb, var(--ql-accent) 25%, transparent);
+  background: color-mix(in srgb, var(--ql-accent) 11%, transparent);
+  color: var(--ql-accent-strong);
+}
+
+html.ql-theme-active .ql-appearance .ql-link-button:hover {
+  border-color: var(--ql-line-strong);
+  background: var(--ql-hover-bg);
+  color: var(--ql-accent-strong) !important;
+  box-shadow: var(--ql-hover-ring);
+  text-decoration: none;
+}
+
+html.ql-theme-active .ql-appearance .ql-link-button-primary:hover {
+  border-color: color-mix(in srgb, var(--ql-accent) 34%, transparent);
+  background: color-mix(in srgb, var(--ql-accent) 17%, transparent);
+}
+
+html.ql-theme-active .ql-appearance .ql-link-button:focus-visible {
+  outline: 2px solid var(--ql-accent-strong);
+  outline-offset: 2px;
 }
