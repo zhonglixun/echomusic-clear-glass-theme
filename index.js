@@ -13,6 +13,14 @@ const RANKING_SHORTCUT_ICON = `
   </g>
 `;
 
+const SIDEBAR_ICON_KEY_BY_LABEL = {
+  '我最喜爱': 'favorite',
+  '播放历史': 'history',
+  '私人 FM': 'radio',
+  '音乐云盘': 'cloud',
+  '已购音乐': 'purchased',
+};
+
 const SHORTCUT_ICON_KEY_BY_LABEL = {
   '歌曲推荐': 'home',
   '为您推荐': 'home',
@@ -30,6 +38,7 @@ const SHORTCUT_ICON_KEY_BY_LABEL = {
   '一起听': 'listen-together',
 };
 
+const RECOMMENDATION_DIALOG = '.dialog-content:has([data-card-key] > button[data-card-action])';
 const DISCOVERY_CARD_KEY_BY_TITLE = {
   '私人 FM': 'fm',
   '每日推荐': 'daily',
@@ -47,6 +56,19 @@ const DISCOVERY_CARD_KEY_BY_TITLE = {
 };
 
 const UPDATE_NOTES = {
+  '2.2.0': {
+    title: '晴岚 · 2.2.0',
+    summary: '换上日月山岚新图标，重做卡片与播放键。保留渐变柔光，降低浏览和播放私人 FM 时的 CPU 开销。',
+    repo: PLUGIN_REPO_URL,
+    items: [
+      '薄荷与晴空的深浅外观一起更新。侧栏和个人中心呼应同一片山景，卡片、按钮与悬浮播放栏各有层次。',
+      '修复停留在私人 FM 界面播放时 CPU 占用持续偏高的问题。无需开启性能模式。',
+      '私人 FM 播放键新增动态声纹，唱片外缘随封面一起旋转。滚出视野或被歌词页完全遮住时，动画暂停，音乐继续。',
+      '重新整理每日推荐、排行榜和列表工具栏，统一播放、暂停与悬停反馈。',
+      '补齐添加快捷入口、管理推荐、编辑侧边栏等面板的选中与拖动样式，拖动手柄改为六枚圆点。',
+      '背景保留柔光，不再整窗循环变亮变暗。弹出菜单减少重复模糊，调整光感或更新歌单时不再反复扫描无关图标。',
+    ],
+  },
   '2.1.0': {
     title: '晴岚 · 2.1.0',
     summary: '适配 EchoMusic 2.3.4-beta.4：重设计新增的数据、热词与听歌回忆界面，并统一播放状态和反馈入口。',
@@ -662,18 +684,68 @@ function fmTrackParts(label, subtitle) {
   return artist ? [name, artist] : null;
 }
 
+// 只在封面就绪时做一次雾面小样。复用宿主已经解码的图片，不请求、读回或保存封面。
+function makeFmHaze(image, button) {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 48;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+  const { naturalWidth: w, naturalHeight: h } = image;
+  const size = Math.min(w, h);
+  ctx.filter = 'blur(1.65px)';
+  // 48px 里预留两侧各 2px，和原盘 6px 的盘边对齐。
+  try {
+    ctx.drawImage(image, (w - size) / 2, (h - size) / 2, size, size, 2, 2, 44, 44);
+  } catch {
+    return null; // 图片仍在切换或无法绘制时，保留宿主封面。
+  }
+
+  const haze = document.createElement('span');
+  haze.className = 'ql-fm-haze';
+  haze.setAttribute('aria-hidden', 'true');
+  haze.append(canvas);
+  button.append(haze);
+  // 懒加载完成时原盘可能已转过一段。只在挂载时对相，之后两者走同一条 CSS 时间线。
+  const spin = (el) => el.getAnimations().find((a) => a.animationName === 'ql-fm-vinyl-spin');
+  const original = spin(button.querySelector('.radio-vinyl-core'));
+  const copy = spin(canvas);
+  if (copy && original?.startTime != null && original.playState === 'running') copy.startTime = original.startTime;
+  else if (copy && original?.currentTime != null) copy.currentTime = original.currentTime;
+  return haze;
+}
+
 function observeFmLabels() {
+  let panel = null;
   let current = null;
+  let cover = null;
+  const clearCover = () => {
+    cover?.haze?.remove();
+    cover = null;
+  };
+  const syncCover = (disc, label) => {
+    const image = document.documentElement.dataset.qlPerf === 'off' &&
+      disc?.querySelector('.radio-vinyl-core .cover-container img.cover-img');
+    if (!image?.complete || !image.naturalWidth || !image.naturalHeight) return clearCover();
+    const src = image.currentSrc;
+    if (cover?.image === image && cover.src === src && (!cover.haze || cover.haze.parentNode === disc)) return;
+    clearCover();
+    if (label?.startsWith('暂停 ') && !panel.hasAttribute('data-ql-fm-sleep')) {
+      cover = { image, src, haze: makeFmHaze(image, disc) };
+    }
+  };
   const reset = () => {
     if (!current) return;
     delete current.dataset.qlSong;
     delete current.dataset.qlArtist;
     current = null;
   };
-  const sync = (panel) => {
+  const sync = () => {
+    if (!panel) return;
+    const disc = panel.querySelector('.radio-disc.is-current:not(.fm-disc-leave-active) > button.radio-vinyl');
+    const label = disc?.getAttribute('aria-label');
+    syncCover(disc, label);
     const text = panel.querySelector('.radio-subtitle');
-    const disc = panel.querySelector('.radio-disc.is-current button.radio-vinyl');
-    const parts = text && fmTrackParts(disc?.getAttribute('aria-label'), text.textContent);
+    const parts = text && fmTrackParts(label, text.textContent);
     if (!parts || text !== current) reset();
     if (!parts) return;
     current = text;
@@ -682,8 +754,36 @@ function observeFmLabels() {
   };
 
   // 页面切换与推荐重排只看直接子项。深层观察限制在 FM，避开列表和播放进度。
-  let panel = null;
-  const track = new MutationObserver(() => { if (panel) sync(panel); });
+  const track = new MutationObserver(sync);
+  // 可见性独立于播放状态。让浏览器处理滚动区裁剪，不监听滚动或逐帧读取位置。
+  let inView = true;
+  const syncVisibility = () => {
+    if (!panel) return;
+    const sleeping = document.hidden || !inView;
+    const wasAsleep = panel.hasAttribute('data-ql-fm-sleep');
+    panel.toggleAttribute('data-ql-fm-sleep', sleeping);
+    if (wasAsleep && !sleeping && !cover) sync();
+  };
+  const viewport = typeof IntersectionObserver === 'function'
+    ? new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.target !== panel) continue;
+          inView = entry.isIntersecting;
+          syncVisibility();
+        }
+      })
+    : null;
+  const detach = () => {
+    viewport?.disconnect();
+    document.removeEventListener('visibilitychange', syncVisibility);
+    panel?.removeEventListener('load', sync, { capture: true });
+    panel?.removeEventListener('error', sync, { capture: true });
+    panel?.removeAttribute('data-ql-fm-sleep');
+    panel = null;
+    track.disconnect();
+    clearCover();
+    reset();
+  };
   const attach = () => {
     layout.disconnect();
     const main = document.querySelector('.main-content');
@@ -697,15 +797,21 @@ function observeFmLabels() {
       ?? cards?.querySelector('.recommendation-panel[data-card="fm"]')
       ?? null;
     if (next !== panel) {
-      track.disconnect();
-      reset();
+      detach();
       panel = next;
       if (panel) {
+        inView = true;
+        viewport?.observe(panel);
+        document.addEventListener('visibilitychange', syncVisibility);
+        panel.addEventListener('load', sync, { capture: true });
+        panel.addEventListener('error', sync, { capture: true });
+        syncVisibility();
+        track.observe(document.documentElement, { attributeFilter: ['data-ql-perf'] });
         track.observe(panel, {
           childList: true, subtree: true, characterData: true,
-          attributes: true, attributeFilter: ['aria-label'],
+          attributes: true, attributeFilter: ['aria-label', 'class', 'src'],
         });
-        sync(panel);
+        sync();
       }
     }
   };
@@ -713,8 +819,7 @@ function observeFmLabels() {
   attach();
   return () => {
     layout.disconnect();
-    track.disconnect();
-    reset();
+    detach();
   };
 }
 
@@ -732,7 +837,14 @@ function createBackdrop(ctx, preset) {
       let semanticObserver = null;
       let sidebarMountObserver = null;
       let semanticFrame = 0;
+      const pendingScans = new Set();
       let stopFm;
+
+      const setData = (node, name, value) => {
+        if (node.dataset[name] === value) return;
+        if (value === undefined) delete node.dataset[name];
+        else node.dataset[name] = value;
+      };
 
       const replaceRankingGlyph = (icon) => {
         if (!icon || icon.querySelector('[data-ql-ranking-glyph="true"]')) return;
@@ -743,42 +855,21 @@ function createBackdrop(ctx, preset) {
         icon.dataset.qlRankingIcon = 'true';
       };
 
-      const markSemanticIcons = () => {
-        semanticFrame = 0;
+      const markSidebarIcons = () => {
         const sidebar = document.getElementById('main-sidebar');
-        if (sidebar) {
-          sidebar.querySelectorAll('.sidebar-nav-item').forEach((item) => {
-            const label = item.querySelector('.sidebar-item-label')?.textContent?.trim() || '';
-            let semantic = '';
-            if (label === '我最喜爱') semantic = 'favorite';
-            else if (label === '播放历史') semantic = 'history';
-            else if (label === '私人 FM') semantic = 'radio';
-            else if (label === '音乐云盘') semantic = 'cloud';
-            else if (label === '已购音乐') semantic = 'purchased';
-            if (semantic) item.dataset.qlSemantic = semantic;
-            else delete item.dataset.qlSemantic;
-          });
+        if (!sidebar) return;
+        sidebar.querySelectorAll('.sidebar-nav-item, .sidebar-rail-item').forEach((item) => {
+          const label = item.classList.contains('sidebar-nav-item')
+            ? item.querySelector('.sidebar-item-label')?.textContent?.trim()
+            : item.getAttribute('aria-label')?.trim() || item.getAttribute('title')?.trim();
+          setData(item, 'qlSemantic', SIDEBAR_ICON_KEY_BY_LABEL[label]);
+        });
+        sidebar
+          .querySelectorAll('.shortcut-card[data-shortcut-key="ranking"] .shortcut-icon')
+          .forEach(replaceRankingGlyph);
+      };
 
-          sidebar.querySelectorAll('.sidebar-rail-item').forEach((item) => {
-            const label =
-              item.getAttribute('aria-label')?.trim() ||
-              item.getAttribute('title')?.trim() ||
-              '';
-            let semantic = '';
-            if (label === '我最喜爱') semantic = 'favorite';
-            else if (label === '播放历史') semantic = 'history';
-            else if (label === '私人 FM') semantic = 'radio';
-            else if (label === '音乐云盘') semantic = 'cloud';
-            else if (label === '已购音乐') semantic = 'purchased';
-            if (semantic) item.dataset.qlSemantic = semantic;
-            else delete item.dataset.qlSemantic;
-          });
-
-          sidebar
-            .querySelectorAll('.shortcut-card[data-shortcut-key="ranking"] .shortcut-icon')
-            .forEach(replaceRankingGlyph);
-        }
-
+      const markShortcutIcons = () => {
         document.querySelectorAll('.shortcut-candidates button').forEach((button) => {
           const ariaLabel = button.getAttribute('aria-label')?.trim() || '';
           const label =
@@ -791,34 +882,33 @@ function createBackdrop(ctx, preset) {
               .join('')
               .trim();
           const key = SHORTCUT_ICON_KEY_BY_LABEL[label];
-          if (key) button.dataset.qlShortcutKey = key;
-          else delete button.dataset.qlShortcutKey;
+          setData(button, 'qlShortcutKey', key);
+          if (key === 'ranking') replaceRankingGlyph(button.querySelector(':scope > svg:first-child'));
         });
-
-        document
-          .querySelectorAll('.shortcut-candidates button[data-ql-shortcut-key="ranking"] > svg:first-child')
-          .forEach(replaceRankingGlyph);
-
-        document.querySelectorAll('.dialog-content [data-card-key]').forEach((row) => {
-          const key = row.dataset.cardKey;
-          if (key) row.dataset.qlCardKey = key;
-        });
-        document
-          .querySelectorAll('.dialog-content button[aria-label^="添加"], .dialog-content button[aria-label^="移除"]')
-          .forEach((button) => {
-            const label = (button.getAttribute('aria-label') || '')
-              .replace(/^(?:添加|移除)/, '')
-              .trim();
-            const key = DISCOVERY_CARD_KEY_BY_TITLE[label];
-            if (!key) return;
-            const row = button.closest('[data-card-key]') || button.parentElement;
-            if (row) row.dataset.qlCardKey = key;
-          });
       };
 
-      const scheduleSemanticScan = () => {
+      const markRecommendationIcons = () => {
+        // 只有管理推荐的已选行同时包含这两个标记。快捷入口也有“添加每日推荐”等同名按钮。
+        const recommendations = document.querySelector(RECOMMENDATION_DIALOG);
+        if (!recommendations) return;
+        recommendations.querySelectorAll('[data-card-key]').forEach((row) => {
+          if (row.dataset.cardKey) setData(row, 'qlCardKey', row.dataset.cardKey);
+        });
+        recommendations.querySelectorAll('button[aria-label^="添加"]').forEach((button) => {
+          const label = button.getAttribute('aria-label').slice(2).trim();
+          const key = DISCOVERY_CARD_KEY_BY_TITLE[label];
+          if (key && button.parentElement) setData(button.parentElement, 'qlCardKey', key);
+        });
+      };
+
+      const scheduleSemanticScan = (scan) => {
+        pendingScans.add(scan);
         if (semanticFrame) return;
-        semanticFrame = requestAnimationFrame(markSemanticIcons);
+        semanticFrame = requestAnimationFrame(() => {
+          semanticFrame = 0;
+          for (const task of pendingScans) task();
+          pendingScans.clear();
+        });
       };
 
       const setRootStyle = (name, value) => {
@@ -831,13 +921,26 @@ function createBackdrop(ctx, preset) {
         if (!sidebar) return false;
         stopFm ??= observeFmLabels();
         semanticObserver?.disconnect();
-        semanticObserver = new MutationObserver(scheduleSemanticScan);
+        // 头像、歌单和计数变化不需要重查菜单，更不需要重查弹窗。
+        const targets = '.sidebar-nav-item, .sidebar-rail-item, .shortcut-card[data-shortcut-key="ranking"]';
+        semanticObserver = new MutationObserver((records) => {
+          for (const { target, addedNodes } of records) {
+            const el = target.nodeType === Node.TEXT_NODE ? target.parentElement : target;
+            if (el?.matches('[data-ql-ranking-icon]') && el.querySelector('[data-ql-ranking-glyph]')) continue;
+            if (el?.closest(targets) || Array.from(addedNodes).some((node) =>
+              node.nodeType === Node.ELEMENT_NODE && (node.matches(targets) || node.querySelector(targets)))) {
+              scheduleSemanticScan(markSidebarIcons);
+              return;
+            }
+          }
+        });
         semanticObserver.observe(sidebar, {
           childList: true,
           subtree: true,
           characterData: true,
+          attributeFilter: ['aria-label', 'title', 'data-shortcut-key'],
         });
-        scheduleSemanticScan();
+        markSidebarIcons();
         return true;
       };
 
@@ -855,12 +958,10 @@ function createBackdrop(ctx, preset) {
       const handleShortcutDialogClick = (event) => {
         const target = event.target instanceof Element ? event.target : null;
         if (!target) return;
-        if (
-          target.closest(
-            'button[aria-label="添加快捷入口"], .shortcut-candidates button, button[aria-label="管理推荐"], .dialog-content',
-          )
-        ) {
-          scheduleSemanticScan();
+        if (target.closest('button[aria-label="添加快捷入口"], .shortcut-picker')) {
+          scheduleSemanticScan(markShortcutIcons);
+        } else if (target.closest('button[aria-label="管理推荐"]') || target.closest(RECOMMENDATION_DIALOG)) {
+          scheduleSemanticScan(markRecommendationIcons);
         }
       };
 
@@ -869,18 +970,18 @@ function createBackdrop(ctx, preset) {
         const accent = String(theme.accentColor?.value || preset.accent);
         const isDark = Boolean(theme.isDark?.value);
         activeOwner = owner;
-        root.classList.add(ACTIVE_CLASS);
-        root.dataset.qlTint = preset.tint;
-        root.dataset.qlPerf = settings.performanceMode ? 'on' : 'off';
-        root.dataset.qlShadow = settings.softShadow && !settings.performanceMode ? 'on' : 'off';
-        root.dataset.qlPlayer = settings.playerGlass && !settings.performanceMode ? 'glass' : 'solid';
-        root.dataset.qlBadges = settings.showStatusBadges ? 'shown' : 'hidden';
-        root.dataset.qlIcons = settings.colorfulIcons ? 'colorful' : 'native';
-        root.dataset.qlIconSidebar = settings.colorfulIcons && settings.iconSidebar ? 'on' : 'off';
-        root.dataset.qlIconShortcuts = settings.colorfulIcons && settings.iconShortcuts ? 'on' : 'off';
-        root.dataset.qlIconTitlebar = settings.colorfulIcons && settings.iconTitlebar ? 'on' : 'off';
-        root.dataset.qlIconPlayer = settings.colorfulIcons && settings.iconPlayer ? 'on' : 'off';
-        root.dataset.qlIconContent = settings.colorfulIcons && settings.iconContent ? 'on' : 'off';
+        if (!root.classList.contains(ACTIVE_CLASS)) root.classList.add(ACTIVE_CLASS);
+        setData(root, 'qlTint', preset.tint);
+        setData(root, 'qlPerf', settings.performanceMode ? 'on' : 'off');
+        setData(root, 'qlShadow', settings.softShadow && !settings.performanceMode ? 'on' : 'off');
+        setData(root, 'qlPlayer', settings.playerGlass && !settings.performanceMode ? 'glass' : 'solid');
+        setData(root, 'qlBadges', settings.showStatusBadges ? 'shown' : 'hidden');
+        setData(root, 'qlIcons', settings.colorfulIcons ? 'colorful' : 'native');
+        setData(root, 'qlIconSidebar', settings.colorfulIcons && settings.iconSidebar ? 'on' : 'off');
+        setData(root, 'qlIconShortcuts', settings.colorfulIcons && settings.iconShortcuts ? 'on' : 'off');
+        setData(root, 'qlIconTitlebar', settings.colorfulIcons && settings.iconTitlebar ? 'on' : 'off');
+        setData(root, 'qlIconPlayer', settings.colorfulIcons && settings.iconPlayer ? 'on' : 'off');
+        setData(root, 'qlIconContent', settings.colorfulIcons && settings.iconContent ? 'on' : 'off');
         setRootStyle('--ql-accent', accent);
         setRootStyle('--ql-accent-strong', isDark ? accent : preset.accentStrong);
         setRootStyle('--ql-accent-2', isDark ? preset.darkAccent2 : preset.accent2);
@@ -901,6 +1002,7 @@ function createBackdrop(ctx, preset) {
         document.removeEventListener('click', handleShortcutDialogClick, true);
         if (semanticFrame) cancelAnimationFrame(semanticFrame);
         semanticFrame = 0;
+        pendingScans.clear();
         if (activeOwner !== owner) return;
         activeOwner = null;
         document.querySelectorAll('#main-sidebar [data-ql-semantic]').forEach((item) => {
@@ -944,8 +1046,9 @@ function createBackdrop(ctx, preset) {
 
       onMounted(() => {
         apply();
-        markSemanticIcons();
         ensureSidebarObserver();
+        markShortcutIcons();
+        markRecommendationIcons();
         document.addEventListener('click', handleShortcutDialogClick, true);
       });
       watch(
@@ -955,10 +1058,7 @@ function createBackdrop(ctx, preset) {
             accent: theme.accentColor?.value,
             dark: theme.isDark?.value,
           }),
-        () => {
-          apply();
-          scheduleSemanticScan();
-        },
+        apply,
       );
       onBeforeUnmount(clear);
 

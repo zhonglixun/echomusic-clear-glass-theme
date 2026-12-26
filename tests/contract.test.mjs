@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { getEventListeners } from "node:events";
 import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 
@@ -111,7 +112,7 @@ test("shortcut palette keeps twelve unique functional colors", () => {
 
 test("critical CSS contracts remain active", () => {
   assert.match(css, /html\.ql-theme-active/);
-  assert.match(css, /\.action-icon:not\(\.playback-action\)/);
+  assert.match(css, /\.action-icon:not\(\.playback-action, \.plugin-card-failure-btn\)/);
   assert.match(css, /button\.action-icon\.playback-action\[aria-expanded='true'\]/);
   assert.match(css, /\.lyric-page-tool-btn/);
   assert.match(css, /border-radius:\s*50%\s*!important/);
@@ -154,19 +155,241 @@ test("semantic icon colors cover repeated sidebar surfaces", () => {
   assert.match(script, /DISCOVERY_CARD_KEY_BY_TITLE/);
 });
 
+test("choice panels use local surfaces and keep native selection and sorting semantics", () => {
+  const manager = ".dialog-content:has([data-card-key] > button[data-card-action])";
+  // Only the recommendation manager owns those rows. Other dialogs can also say 添加每日推荐.
+  assert.ok(script.includes(manager));
+  assert.doesNotMatch(script, /\.dialog-content button\[aria-label\^="添加"\]/);
+  const start = css.indexOf("/* ── 入口与配置面板");
+  assert.notEqual(start, -1);
+  const controls = css.slice(start).split("\n/* ──")[0];
+  assert.ok(controls.includes(manager));
+  for (const host of [".shortcut-picker", ".sidebar-layout-popover", ".import-playlist-dialog",
+    ".listening-preferences-dialog", ".cloud-upload-dialog", ".account-switcher-dialog",
+    ".task-panel-dialog", ".playlist-order-dialog"]) {
+    assert.ok(controls.includes(host), host);
+  }
+  assert.match(controls, /--control-muted-bg: var\(--ql-mica-control\)/);
+  assert.match(controls, /:is\(\.shortcut-candidates, \.shortcut-artists, \.shortcut-playlists\) > button/);
+  assert.match(controls, /\[aria-pressed='true'\]\s*\{[^}]*background: var\(--control-active-bg\)/);
+  assert.match(controls, /:enabled:hover:not\(\.is-active, \[aria-pressed='true'\]\)/);
+  assert.match(controls, /&\.sortable-chosen/);
+  const grip = controls.match(/& \[data-card-key\]\s*\{[^{}]*&::after\s*\{([^{}]*)\}/)?.[1];
+  assert.ok(grip, "the drag affordance belongs to the sortable row");
+  assert.equal((grip.match(/%3Ccircle\b/g) ?? []).length, 6);
+  assert.match(grip, /pointer-events: none/);
+  assert.doesNotMatch(grip, /radial-gradient/);
+  assert.doesNotMatch(controls, /\.order-(?:row|drag-preview)[^{]*\{[^}]*(?:height:|transform:|position:)/);
+  for (const [, value] of controls.matchAll(/backdrop-filter:\s*([^;]+);/g)) {
+    assert.match(value, /^none\b/);
+  }
+});
 
-test("FM uses the full current title as the delimiter and leaves empty tips alone", async () => {
-  const isolated = await import("data:text/javascript;base64," +
-    Buffer.from(script + "\nexport { fmTrackParts };").toString("base64"));
-  const split = isolated.fmTrackParts;
+const fm = await import("data:text/javascript;base64," +
+  Buffer.from(script + "\nexport { fmTrackParts, observeFmLabels };").toString("base64"));
+
+test("FM uses the full current title as the delimiter and leaves empty tips alone", () => {
+  const split = fm.fmTrackParts;
   assert.deepEqual(split("暂停 雪 · 光", "雪 · 光 · A · B"), ["雪 · 光", "A · B"]);
   assert.deepEqual(split("播放 新歌", "新歌 · 歌手"), ["新歌", "歌手"]);
   assert.equal(split("", "猜你喜欢 · 根据口味"), null);
   assert.equal(split("播放 上首", "下首 · 歌手"), null);
   assert.equal(split("播放 新歌", "新歌 · "), null);
-  assert.match(css, /data-ql-perf='off'[^{}]+\.is-current \.radio-vinyl-core\.is-spinning/);
-  assert.match(css, /data-ql-perf='on'[^{}]+\.radio-vinyl-core\s*\{\s*animation: none/);
+});
+
+function fmFixture(t) {
+  const mutations = new Map(), intersections = new Map();
+  const observer = (targets) => class {
+    constructor(callback) { this.callback = callback; }
+    observe(target) { targets.set(target, this.callback); }
+    disconnect() {
+      for (const [target, callback] of targets) if (callback === this.callback) targets.delete(target);
+    }
+  };
+  const node = (children) => ({ querySelector: (key) => children[key] ?? null });
+  const sleep = "data-ql-fm-sleep";
+  const panel = () => {
+    const attrs = new Set();
+    const title = { dataset: {}, textContent: "新歌 · 歌手" };
+    const disc = { getAttribute: () => "播放 新歌", ...node({}) };
+    return Object.assign(new EventTarget(), {
+      ...node({
+        ".radio-subtitle": title,
+        ".radio-disc.is-current:not(.fm-disc-leave-active) > button.radio-vinyl": disc,
+      }),
+      title, disc,
+      toggleAttribute: (key, on) => on ? attrs.add(key) : attrs.delete(key),
+      removeAttribute: (key) => attrs.delete(key),
+      hasAttribute: (key) => attrs.has(key),
+    });
+  };
+  const home = panel(), page = panel();
+  const routes = { ".home-cards": node({ '.recommendation-panel[data-card="fm"]': home }) };
+  const outlet = node(routes);
+  const document = Object.assign(new EventTarget(), { hidden: false, documentElement: { dataset: { qlPerf: "off" } } },
+    node({ ".main-content": node({ ":scope > div.flex-1": outlet }) }));
+  const hide = (hidden) => {
+    document.hidden = hidden;
+    document.dispatchEvent(new Event("visibilitychange"));
+  };
+  const env = { document, MutationObserver: observer(mutations), IntersectionObserver: observer(intersections) };
+  const saved = Object.keys(env).map((key) => [key, globalThis[key]]);
+  t.after(() => {
+    for (const [key, value] of saved) {
+      if (value === undefined) delete globalThis[key];
+      else globalThis[key] = value;
+    }
+  });
+  Object.assign(globalThis, env);
+  return { home, page, document, hide, outlet, routes, mutations, intersections, sleep, node };
+}
+
+test("FM sleeps only offscreen or hidden, follows the active route and releases observers", (t) => {
+  const { home, page, document, hide, outlet, routes, mutations, intersections, sleep, node } = fmFixture(t);
+  const stop = fm.observeFmLabels();
+  const report = intersections.get(home);
+  assert.equal(home.hasAttribute(sleep), false);
+  report([{ target: home, isIntersecting: false }]);
+  assert.equal(home.hasAttribute(sleep), true);
+  hide(true);
+  report([{ target: home, isIntersecting: true }]);
+  assert.equal(home.hasAttribute(sleep), true, "intersection cannot wake a hidden window");
+  hide(false);
+  assert.equal(home.hasAttribute(sleep), false);
+  report([{ target: home, isIntersecting: false }]);
+  delete routes[".home-cards"];
+  routes[".personal-fm-view"] = node({ ".fm-play-section": page });
+  mutations.get(outlet)([{ type: "childList", target: outlet }]);
+  assert.deepEqual([...intersections.keys()], [page]);
+  report([{ target: home, isIntersecting: false }]); // A queued callback from the previous route.
+  assert.equal(home.hasAttribute(sleep), false);
+  assert.equal(page.hasAttribute(sleep), false);
+  assert.equal(getEventListeners(home, "load").length, 0);
+  assert.equal(getEventListeners(home, "error").length, 0);
+  hide(true);
+  assert.equal(page.hasAttribute(sleep), true);
+  stop();
+  assert.equal(page.hasAttribute(sleep), false);
+  assert.equal(intersections.size, 0);
+  assert.equal(mutations.size, 0);
+  assert.equal(getEventListeners(document, "visibilitychange").length, 0);
+  assert.equal(getEventListeners(page, "load").length, 0);
+  assert.equal(getEventListeners(page, "error").length, 0);
+
+  hide(false);
+  delete globalThis.IntersectionObserver;
+  const fallback = fm.observeFmLabels();
+  assert.equal(page.hasAttribute(sleep), false);
+  assert.equal(page.title.dataset.qlSong, "新歌", "without IO the panel still shows the current track");
+  fallback();
+});
+
+test("FM bakes the current cover once, keeps its phase and drops stale or hidden art", (t) => {
+  const { home, document, hide, mutations } = fmFixture(t);
+  const spin = { animationName: "ql-fm-vinyl-spin", startTime: 105, playState: "running" };
+  const image = { complete: true, currentSrc: "a", naturalWidth: 480, naturalHeight: 320 };
+  const draws = [];
+  let layer, playing = false;
+  home.disc.getAttribute = () => (playing ? "暂停 " : "播放 ") + "新歌";
+  home.disc.querySelector = (key) => key.endsWith("img.cover-img") ? image : { getAnimations: () => [spin] };
+  home.disc.append = (el) => { layer = el; el.parentNode = home.disc; };
+  document.createElement = (tag) => {
+    if (tag === "canvas") {
+      const animation = { animationName: spin.animationName };
+      return {
+        getContext: () => ({ drawImage: (img, ...args) => draws.push([img.currentSrc, ...args]) }),
+        getAnimations: () => [animation],
+      };
+    }
+    assert.equal(tag, "span");
+    return {
+      setAttribute(key, value) { this[key] = value; },
+      append(canvas) { this.canvas = canvas; },
+      remove() { layer = null; },
+    };
+  };
+  const stop = fm.observeFmLabels();
+  const sync = mutations.get(home);
+  assert.equal(draws.length, 0, "a queued but idle disc needs no texture");
+  playing = true;
+  sync();
+  assert.equal(layer["aria-hidden"], "true");
+  assert.equal(layer.canvas.getAnimations()[0].startTime, spin.startTime);
+  assert.deepEqual(draws, [["a", 80, 0, 320, 320, 2, 2, 44, 44]]);
+  home.dispatchEvent(new Event("load"));
+  playing = false;
+  sync();
+  playing = true;
+  sync();
+  assert.equal(draws.length, 1, "no resampling on a duplicate event or pause/resume");
+  hide(true);
+  image.currentSrc = "b";
+  sync();
+  assert.equal(layer, null);
+  assert.equal(draws.length, 1);
+  hide(false);
+  assert.equal(draws[1][0], "b");
+  document.documentElement.dataset.qlPerf = "on";
+  mutations.get(document.documentElement)();
+  assert.equal(layer, null);
+  home.dispatchEvent(new Event("load"));
+  assert.equal(draws.length, 2);
+  stop();
+});
+
+test("playing FM bypasses live card blur and rotates the haze with the disc", () => {
+  assert.match(css, /\.radio-hero:has\(\s*\.radio-play\[aria-label='暂停私人 FM'\],\s*\.radio-disc\.is-current:not\(\.fm-disc-leave-active\) > button\.radio-vinyl\[aria-label\^='暂停 '\]\s*\) \.radio-card\s*\{\s*--ql-fm-blur: none;/);
+  assert.match(css, /\.ql-fm-haze > canvas,\s*[^{}]*\.radio-vinyl-core\s*\{\s*animation: ql-fm-vinyl-spin 18s steps\(540, end\)/);
+  assert.match(css, /\.radio-hero \.ql-fm-haze \{[^{}]*pointer-events: none;/);
+  const helpers = script.slice(script.indexOf("function makeFmHaze("), script.indexOf("let activeOwner ="));
+  assert.doesNotMatch(helpers, /requestAnimationFrame|setInterval|setTimeout|fetch\(|getImageData|toDataURL|new Image\(/);
+});
+
+test("the atmosphere is static and sleeping FM motion pauses without losing its position", () => {
+  assert.doesNotMatch(css, /ql-atmosphere-breathe/);
+  for (const [rule] of css.matchAll(/\.ql-(?:atmosphere|wash|halo)\b[^{}]*\{[^{}]*\}/g)) {
+    assert.doesNotMatch(rule, /\banimation(?:-name)?:(?!\s*none\b)/);
+  }
+  const sleep = css.match(/\[data-ql-fm-sleep\][^}]+/)?.[0];
+  assert.ok(sleep);
+  assert.ok(sleep.includes("body:has(> .lyric-overlay-host:not([data-entering], [data-leaving]))"));
+  for (const target of [".radio-vinyl-core", ".ql-fm-haze > canvas", ".radio-play::before", ".radio-play::after"]) {
+    assert.ok(sleep.includes(target), target);
+  }
+  assert.match(sleep, /animation-play-state:\s*paused\s*!important/);
+  assert.doesNotMatch(sleep, /\banimation(?:-name)?:/);
+});
+
+test("FM spins the cover and colored rim together only while the current track is playing", () => {
+  const vinyl = css.slice(css.indexOf(".radio-hero .radio-vinyl {"), css.indexOf("@keyframes ql-fm-vinyl-spin"));
+  assert.doesNotMatch(vinyl, /\bscale:|scale\(/);
+  assert.match(vinyl, /button\.radio-vinyl\s*\{\s*padding: 0/);
+  assert.match(vinyl, /\.radio-hero \.radio-vinyl-core\s*\{[^}]*padding: 6px;[^}]*animation: none !important/);
+  const playing = vinyl.match(/\.radio-disc\.is-current:not\(\.fm-disc-leave-active\)\s*>\s*button\.radio-vinyl\[aria-label\^='暂停 '\]:has\(> \.radio-vinyl-core\.is-spinning\)\s*\{([^}]*)/);
+  assert.ok(playing, "require both the live playback label and settled spin key");
+  assert.match(playing[1], /box-shadow: var\(--ql-disc-current\)/);
+  assert.match(playing[1], /--ql-disc-motion: running/);
+  assert.match(playing[1], /& > \.radio-vinyl-core\s*\{\s*background: linear-gradient/);
+  const spin = vinyl.match(/@media \(prefers-reduced-motion: no-preference\)\s*\{\s*html\.ql-theme-active\[data-ql-perf='off'\][^{}]+\.is-current \.radio-vinyl-core\s*\{([^}]*)/);
+  assert.ok(spin, "keep rotation off in performance and reduced-motion modes");
+  assert.match(spin[1], /animation: ql-fm-vinyl-spin [^;]*paused !important/);
+  assert.match(spin[1], /animation-play-state: var\(--ql-disc-motion, paused\) !important/);
+  assert.equal((css.match(/animation:\s*ql-fm-vinyl-spin\b/g) ?? []).length, 1);
+  assert.match(css, /@keyframes ql-fm-vinyl-spin\s*\{\s*from \{ rotate: 0deg; \}\s*to \{ rotate: 360deg; \}/);
   assert.match(css, /data-ql-shadow='off'[^{}]+\{[^}]+--ql-disc-current: none/);
+});
+
+test("ridge keys follow the native transport and FM independently without replacing loading spinners", () => {
+  const pause = css.match(/\.player-toggle\[aria-label='暂停'\],([^{}]+)\{([^{}]+)\}/);
+  assert.ok(pause, "the bottom bar follows the global transport");
+  assert.match(pause[1], /\.radio-play\[aria-label='暂停私人 FM'\]/);
+  assert.match(pause[1], /\.radio-disc\.is-current:not\(\.fm-disc-leave-active\) > \.radio-vinyl\[aria-label\^='暂停 '\]/);
+  assert.match(pause[1], /\.radio-play:not\(\[aria-label\],/);
+  assert.match(pause[2], /--ql-ridge-shape:/);
+  assert.match(css, /:not\(\.is-loading, \[aria-busy='true'\]\) > svg\s*\{[^{}]*mask: var\(--ql-ridge-shape\)/);
+  assert.match(css, /\.radio-play-spinner\s*\{[^{}]*border-top-color: currentColor/);
+  assert.match(css, /\.radio-hero \.radio-play\s*\{[^{}]*grid-template-columns: minmax\(0, 1fr\)/);
+  assert.match(css, /@media \(prefers-reduced-motion: no-preference\)\s*\{[^{}]*data-ql-perf='off'[^{}]*\.radio-play:not\([^)]*\.is-loading[^)]*\)\s*\{\s*&::before \{ animation: var\(--ql-wave-motion, none\)/);
 });
 
 test("material settings expose effective states without losing stored preferences", async () => {
@@ -222,10 +445,58 @@ test("material settings expose effective states without losing stored preference
   }
 });
 
-test("four variants share adjustable surfaces and status badges default to color-only feedback", () => {
-  const surfaces = [...css.matchAll(/--ql-frost-(?:panel|card)-surface:\s*([^;]+);/g)];
-  assert.ok(surfaces.length >= 6);
-  for (const match of surfaces) assert.match(match[1], /var\(--ql-fog-adjust\)/);
+test("both tints use the same adjustable sheet recipe with independent day and night colors", () => {
+  for (const surface of ["panel-surface", "card-surface", "card-surface-hover"]) {
+    const recipes = [...css.matchAll(new RegExp(`--ql-frost-${surface}:\\s*([^;]+);`, "g"))];
+    assert.equal(recipes.length, 1, `avoid divergent ${surface} rules for individual tints`);
+    const gradient = recipes[0][1];
+    assert.match(gradient, /var\(--ql-sheet-light\)/);
+    assert.match(gradient, /var\(--ql-sheet-shade\)/);
+    assert.equal(gradient.match(/var\(--ql-fog-adjust\)/g)?.length, gradient.match(/rgb\(/g)?.length);
+  }
+  const shades = new Map();
+  for (const [, selector, rgb] of css.matchAll(/(html\.ql-theme-active[^{]*?)\s*\{[^{}]*?--ql-sheet-shade:\s*([\d ]+);/g)) {
+    const mode = selector.includes(".dark") && !selector.includes(":not(.dark)") ? "dark" : "light";
+    const tint = selector.includes("data-ql-tint='sky'") ? "sky" : "mint";
+    shades.set(`${mode}/${tint}`, rgb.trim().split(/\s+/).map(Number));
+  }
+  for (const mode of ["dark", "light"]) {
+    const mint = shades.get(`${mode}/mint`);
+    const sky = shades.get(`${mode}/sky`);
+    assert.ok(mint && sky);
+    assert.ok(sky[2] - sky[1] > mint[2] - mint[1], `${mode}: sky must be bluer than mint`);
+  }
+  for (const tint of ["mint", "sky"]) {
+    assert.ok(Math.max(...shades.get(`dark/${tint}`)) < Math.min(...shades.get(`light/${tint}`)));
+  }
+});
+
+test("illustrations never intercept clicks or animate, and disappear in performance mode", () => {
+  for (const target of [".profile-overview .profile-growth-card::after", ".user-info-card, .profile-overview)::before",
+    ".recommendation-panel[data-card='daily']::before"]) {
+    const rule = css.split(`${target} {`)[0];
+    assert.ok(rule.length < css.length, target);
+    assert.ok(rule.slice(rule.lastIndexOf("}")).includes("data-ql-perf='off'"));
+    const body = css.slice(rule.length + target.length + 2).split("}")[0];
+    assert.match(body, /pointer-events: none/);
+    assert.match(body, /var\(--ql-glow-alpha\)/);
+    assert.doesNotMatch(body, /\b(?:animation|filter|backdrop-filter):/);
+  }
+});
+
+test("static play keys stay separate from row overlays and the global pause state", () => {
+  const block = css.match(/@media \(forced-colors: none\)\s*\{\s*html\.ql-theme-active :is\(([^{}]+?)\):not\(\.is-loading, \[aria-busy='true'\]\) > svg/);
+  assert.ok(block);
+  for (const key of [".action-row-wrap > button.action-btn.primary", ".batch-actions > button.batch-action.primary",
+    ".sliver-collapsed-actions > button.action-icon.text-primary-text", ".recommendation-panel h3 ~ button[aria-label='播放']"]) {
+    assert.ok(block[1].includes(key), key);
+  }
+  assert.doesNotMatch(block[1], /row-play-btn|recommendation-song-row/);
+  assert.doesNotMatch(css, /\.profile-growth-fill\s*\{[^}]*\bwidth:/);
+  assert.doesNotMatch(css, /\.recommendation-song-row\s*\{[^{}]*\b(?:height|padding|transform):/);
+});
+
+test("status badges default to color-only feedback", () => {
   const badges = css.match(
     /html\.ql-theme-active\[data-ql-badges='hidden'\][^{}]*:is\(\.playerbar-action-badge, \.playerbar-more-badge\)\s*\{[^}]+\}/,
   )?.[0];
@@ -238,7 +509,7 @@ test("four variants share adjustable surfaces and status badges default to color
     "开启任务栏歌词", "关闭任务栏歌词", "AB 循环", "投放", "正在投放到",
   ]) assert.ok(badges.includes(label), label);
   assert.doesNotMatch(badges, /音质|队列|badge-accent|badge-muted/);
-  assert.match(script, /root\.dataset\.qlBadges = settings\.showStatusBadges \? 'shown' : 'hidden'/);
+  assert.match(script, /setData\(root, 'qlBadges', settings\.showStatusBadges \? 'shown' : 'hidden'\)/);
   assert.match(script, /delete root\.dataset\.qlBadges/);
   assert.match(script, /'按钮状态文字'/);
   assert.match(script, /关闭时仅以强调色表示/);
@@ -269,7 +540,7 @@ test("FM controls and discs share one presentation on both routes", () => {
   assert.ok(script.includes('cards?.querySelector(\'.recommendation-panel[data-card="fm"]\')'));
   assert.ok(css.includes(":is(.recommendation-panel[data-card='fm'], .personal-fm-view .fm-play-section)"));
   for (const selector of [".radio-card", ".radio-play", ".radio-dislike", ".radio-mode-switch",
-    ".radio-vinyl", ".radio-disc.is-current .radio-vinyl-core.is-spinning"]) {
+    ".radio-vinyl", ".radio-vinyl-core"]) {
     assert.ok(css.includes(".radio-hero " + selector + " {"), selector);
   }
   assert.doesNotMatch(css, /\.recommendation-panel\[data-card='fm'\] \.radio-/);

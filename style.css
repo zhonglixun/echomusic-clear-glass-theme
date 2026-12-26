@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────────────────
-   晴岚 · 清透薄荷青主题
+   晴岚 · 薄荷青与晴空蓝
    所有规则只在 html.ql-theme-active 下生效。
    设计重心：背景是浅青白连续过渡，面板只是薄薄一层雾白玻璃；
    不用大面积中性灰，也不靠重阴影制造层级。
@@ -26,6 +26,7 @@ html.ql-theme-active {
   --ql-blur-sm: blur(10px) saturate(112%);
   --ql-blur-md: blur(18px) saturate(112%);
   --ql-blur-lg: blur(20px) saturate(106%);
+  --ql-fm-blur: blur(6px);
   --ql-player-blur: blur(12px) saturate(116%);
   --ql-player-glass-bg:
     linear-gradient(
@@ -64,54 +65,45 @@ html.ql-theme-active {
   --ql-line: color-mix(in srgb, var(--ql-accent) 20%, transparent);
   --ql-line-strong: color-mix(in srgb, var(--ql-accent) 32%, transparent);
   --ql-hairline: color-mix(in srgb, var(--ql-accent) 12%, transparent);
-  --ql-card-edge: color-mix(in srgb, var(--ql-accent) 10%, rgba(255, 255, 255, 0.14));
-  --ql-card-edge-hover: color-mix(in srgb, var(--ql-accent) 15%, rgba(255, 255, 255, 0.18));
-  --ql-panel-edge: color-mix(in srgb, var(--ql-accent) 6%, rgba(255, 255, 255, 0.08));
-  --ql-panel-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.74);
-  --ql-card-fill: color-mix(in srgb, var(--ql-accent) 3%, rgba(255, 255, 255, 0.90));
-  --ql-card-fill-hover: color-mix(in srgb, var(--ql-accent) 2%, rgba(255, 255, 255, 0.93));
-  --ql-frost-panel-surface:
-    linear-gradient(
-      152deg,
-      color-mix(in srgb, var(--ql-accent) 1.5%, rgba(255, 255, 255, calc(0.92 + var(--ql-fog-adjust)))) 0%,
-      color-mix(in srgb, var(--ql-accent) 3%, rgba(255, 255, 255, calc(0.89 + var(--ql-fog-adjust)))) 48%,
-      color-mix(in srgb, var(--ql-accent) 4.5%, rgba(255, 255, 255, calc(0.86 + var(--ql-fog-adjust)))) 100%
-    );
-  --ql-frost-card-surface:
-    linear-gradient(
-      152deg,
-      color-mix(in srgb, var(--ql-accent) 2%, rgba(255, 255, 255, calc(0.94 + var(--ql-fog-adjust)))) 0%,
-      color-mix(in srgb, var(--ql-accent) 3.5%, rgba(255, 255, 255, calc(0.91 + var(--ql-fog-adjust)))) 48%,
-      color-mix(in srgb, var(--ql-accent) 5%, rgba(255, 255, 255, calc(0.88 + var(--ql-fog-adjust)))) 100%
-    );
-  --ql-frost-card-surface-hover:
-    linear-gradient(
-      152deg,
-      color-mix(in srgb, var(--ql-accent) 1.5%, rgba(255, 255, 255, calc(0.96 + var(--ql-fog-adjust)))) 0%,
-      color-mix(in srgb, var(--ql-accent) 3%, rgba(255, 255, 255, calc(0.94 + var(--ql-fog-adjust)))) 48%,
-      color-mix(in srgb, var(--ql-accent) 4%, rgba(255, 255, 255, calc(0.91 + var(--ql-fog-adjust)))) 100%
-    );
+  /* 岚光：左上透光，右下显底色。只替换纸色，四套配色共用密度和光向。 */
+  --ql-sheet-light: 255 255 255;
+  --ql-sheet-shade: 239 250 247;
+  --ql-glint: rgb(255 255 255 / 68%);
+  --ql-rule: color-mix(in srgb, var(--ql-text) 10%, transparent);
+  --ql-card-edge: rgb(255 255 255 / 52%);
+  --ql-panel-edge: rgb(255 255 255 / 46%);
+  --ql-card-edge-hover: color-mix(in srgb, var(--ql-ridge-tint) 16%, var(--ql-card-edge));
+  --ql-card-fill: rgb(var(--ql-sheet-light) / 90%);
+  --ql-card-fill-hover: rgb(var(--ql-sheet-light) / 96%);
+  --ql-frost-panel-surface: linear-gradient(132deg,
+    rgb(var(--ql-sheet-light) / calc(.85 + var(--ql-fog-adjust))),
+    rgb(var(--ql-sheet-light) / calc(.70 + var(--ql-fog-adjust))) 54%,
+    rgb(var(--ql-sheet-shade) / calc(.63 + var(--ql-fog-adjust))));
+  --ql-frost-card-surface: linear-gradient(136deg,
+    rgb(var(--ql-sheet-light) / calc(.91 + var(--ql-fog-adjust))),
+    rgb(var(--ql-sheet-light) / calc(.78 + var(--ql-fog-adjust))) 55%,
+    rgb(var(--ql-sheet-shade) / calc(.73 + var(--ql-fog-adjust))));
+  --ql-frost-card-surface-hover: linear-gradient(136deg,
+    rgb(var(--ql-sheet-light) / calc(.97 + var(--ql-fog-adjust))),
+    rgb(var(--ql-sheet-light) / calc(.84 + var(--ql-fog-adjust))) 55%,
+    rgb(var(--ql-sheet-shade) / calc(.80 + var(--ql-fog-adjust))));
   --ql-frost-card-surface-active:
-    linear-gradient(
-      152deg,
-      color-mix(in srgb, var(--ql-accent) 6%, rgba(255, 255, 255, calc(0.93 + var(--ql-fog-adjust)))) 0%,
-      color-mix(in srgb, var(--ql-accent) 9%, rgba(255, 255, 255, calc(0.89 + var(--ql-fog-adjust)))) 50%,
-      color-mix(in srgb, var(--ql-accent) 10%, rgba(255, 255, 255, calc(0.86 + var(--ql-fog-adjust)))) 100%
-    );
-  --ql-frost-card-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.72),
-    0 1px 2px rgba(24, 65, 76, 0.035),
-    0 10px 26px rgba(29, 78, 92, 0.055);
-  --ql-frost-card-shadow-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 0.82),
-    0 2px 5px rgba(24, 65, 76, 0.045),
-    0 13px 30px rgba(29, 78, 92, 0.075);
-  --ql-frost-control-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.72),
-    0 4px 12px rgba(29, 78, 92, 0.05);
-  --ql-frost-control-shadow-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 0.82),
-    0 8px 20px rgba(29, 78, 92, 0.07);
+    linear-gradient(112deg, var(--ql-accent-soft), transparent), var(--ql-frost-card-surface);
+  --ql-panel-shadow: inset 0 1px var(--ql-glint), 0 5px 16px -10px #1034601c;
+  --ql-frost-card-shadow: inset 0 1px var(--ql-glint), 0 2px 4px -2px #183d6112, 0 10px 26px -14px #163e6824;
+  --ql-frost-card-shadow-hover: inset 0 1px var(--ql-glint), 0 2px 5px -2px #183d6117, 0 12px 26px -12px #163e682a;
+  --ql-frost-control-shadow: inset 0 1px var(--ql-glint), 0 2px 5px -2px #173c6926;
+  --ql-frost-control-shadow-hover: inset 0 1px var(--ql-glint), 0 3px 8px -2px #173c6933;
+  --ql-key-rest: rgb(255 255 255 / 50%);
+  --ql-key-hover: rgb(255 255 255 / 84%);
+  --ql-key-cap: rgb(255 255 255 / 93%);
+  --ql-key-edge: color-mix(in srgb, var(--ql-muted) 11%, transparent);
+  --ql-key-ink: color-mix(in srgb, var(--ql-ridge-deep) 71%, var(--ql-text));
+  --ql-key-tint: color-mix(in srgb, var(--ql-ridge-light) 24%, var(--ql-key-cap));
+  --ql-key-wash: color-mix(in srgb, var(--ql-ridge-mid) 8%, transparent);
+  --ql-key-solid: var(--ql-accent-strong);
+  --ql-switch-track: color-mix(in srgb, var(--ql-muted) 32%, var(--ql-key-cap));
+  --ql-switch-thumb: #fff;
 
   --ql-surface-alpha: 0.58;
   --ql-fog-adjust: clamp(-0.16, (var(--ql-surface-alpha) - 0.58) * 0.58, 0.09);
@@ -219,54 +211,25 @@ html.ql-theme-active.dark {
   --ql-line: color-mix(in srgb, var(--ql-accent) 20%, transparent);
   --ql-line-strong: color-mix(in srgb, var(--ql-accent) 34%, transparent);
   --ql-hairline: color-mix(in srgb, var(--ql-accent) 12%, transparent);
-  --ql-card-edge: color-mix(in srgb, var(--ql-accent) 16%, rgba(255, 255, 255, 0.05));
-  --ql-card-edge-hover: color-mix(in srgb, var(--ql-accent) 22%, rgba(255, 255, 255, 0.07));
-  --ql-panel-edge: color-mix(in srgb, var(--ql-accent) 10%, rgba(255, 255, 255, 0.04));
-  --ql-panel-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
-  --ql-card-fill: color-mix(in srgb, var(--ql-accent) 6%, rgba(22, 41, 50, 0.90));
-  --ql-card-fill-hover: color-mix(in srgb, var(--ql-accent) 5%, rgba(24, 45, 55, 0.93));
-  --ql-frost-panel-surface:
-    linear-gradient(
-      152deg,
-      color-mix(in srgb, var(--ql-accent) 5%, rgba(24, 44, 53, calc(0.89 + var(--ql-fog-adjust)))) 0%,
-      color-mix(in srgb, var(--ql-accent) 7%, rgba(20, 38, 47, calc(0.86 + var(--ql-fog-adjust)))) 48%,
-      color-mix(in srgb, var(--ql-accent) 8%, rgba(16, 32, 41, calc(0.84 + var(--ql-fog-adjust)))) 100%
-    );
-  --ql-frost-card-surface:
-    linear-gradient(
-      152deg,
-      color-mix(in srgb, var(--ql-accent) 6%, rgba(25, 46, 55, calc(0.91 + var(--ql-fog-adjust)))) 0%,
-      color-mix(in srgb, var(--ql-accent) 8%, rgba(21, 40, 49, calc(0.89 + var(--ql-fog-adjust)))) 48%,
-      color-mix(in srgb, var(--ql-accent) 9%, rgba(17, 35, 44, calc(0.87 + var(--ql-fog-adjust)))) 100%
-    );
-  --ql-frost-card-surface-hover:
-    linear-gradient(
-      152deg,
-      color-mix(in srgb, var(--ql-accent) 6%, rgba(26, 48, 57, calc(0.94 + var(--ql-fog-adjust)))) 0%,
-      color-mix(in srgb, var(--ql-accent) 7%, rgba(22, 42, 51, calc(0.92 + var(--ql-fog-adjust)))) 48%,
-      color-mix(in srgb, var(--ql-accent) 8%, rgba(18, 37, 46, calc(0.90 + var(--ql-fog-adjust)))) 100%
-    );
-  --ql-frost-card-surface-active:
-    linear-gradient(
-      152deg,
-      color-mix(in srgb, var(--ql-accent) 9%, rgba(26, 48, 57, calc(0.92 + var(--ql-fog-adjust)))) 0%,
-      color-mix(in srgb, var(--ql-accent) 11%, rgba(21, 41, 50, calc(0.90 + var(--ql-fog-adjust)))) 50%,
-      color-mix(in srgb, var(--ql-accent) 12%, rgba(17, 36, 45, calc(0.88 + var(--ql-fog-adjust)))) 100%
-    );
-  --ql-frost-card-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.11),
-    0 1px 2px rgba(0, 8, 12, 0.22),
-    0 12px 30px rgba(0, 8, 12, 0.25);
-  --ql-frost-card-shadow-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 0.15),
-    0 2px 5px rgba(0, 8, 12, 0.25),
-    0 15px 34px rgba(0, 8, 12, 0.29);
-  --ql-frost-control-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.11),
-    0 4px 14px rgba(0, 8, 12, 0.22);
-  --ql-frost-control-shadow-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 0.15),
-    0 8px 22px rgba(0, 8, 12, 0.28);
+  --ql-sheet-light: 29 53 60;
+  --ql-sheet-shade: 15 35 43;
+  --ql-glint: rgb(255 255 255 / 5%);
+  --ql-card-edge: rgb(218 244 255 / 11%);
+  --ql-panel-edge: rgb(218 244 255 / 9%);
+  --ql-panel-shadow: inset 0 1px var(--ql-glint), 0 6px 15px -10px #0009165c;
+  --ql-frost-card-shadow: inset 0 1px var(--ql-glint), 0 1px 2px #00071624, 0 10px 26px -13px #00071866;
+  --ql-frost-card-shadow-hover: inset 0 1px var(--ql-glint), 0 2px 4px #00071624, 0 12px 26px -10px #00071880;
+  --ql-frost-control-shadow: inset 0 1px var(--ql-glint), 0 2px 5px -2px #00081866;
+  --ql-frost-control-shadow-hover: inset 0 1px var(--ql-glint), 0 3px 8px -2px #00081880;
+  --ql-key-rest: rgb(222 238 255 / 7%);
+  --ql-key-hover: rgb(222 238 255 / 13%);
+  --ql-key-cap: color-mix(in srgb, var(--ql-accent) 14%, rgb(var(--ql-sheet-light)));
+  --ql-key-edge: rgb(210 240 255 / 10%);
+  --ql-key-ink: color-mix(in srgb, var(--ql-ridge-light) 82%, var(--ql-text));
+  --ql-key-tint: color-mix(in srgb, var(--ql-ridge-mid) 24%, rgb(var(--ql-sheet-shade)));
+  --ql-key-wash: color-mix(in srgb, var(--ql-ridge-mid) 11%, transparent);
+  --ql-key-solid: var(--ql-accent);
+  --ql-switch-track: color-mix(in srgb, var(--ql-muted) 32%, rgb(var(--ql-sheet-shade)));
   --ql-surface-alpha: 0.12;
   --ql-surface-soft: 0.08;
   --ql-surface-strong: 0.18;
@@ -501,17 +464,17 @@ html.ql-theme-active .theme-background-base::after {
   background: none !important;
 }
 
-/* 背景装饰只负责光感，不承载任何信息。 */
+/* 取原来 0.86–1 呼吸的中间亮度，直接算入两束光。不让整窗持续参与动画合成。 */
 html.ql-theme-active .ql-atmosphere {
   z-index: 0;
-  animation: ql-atmosphere-breathe 32s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+  --ql-ambient-alpha: calc(var(--ql-glow-alpha) * 0.93);
 }
 
 html.ql-theme-active .ql-halo {
   position: absolute;
   display: block;
   border-radius: 50%;
-  opacity: calc(var(--ql-glow-alpha) * 0.5);
+  opacity: calc(var(--ql-ambient-alpha) * 0.5);
 }
 
 html.ql-theme-active .ql-halo-a {
@@ -530,7 +493,7 @@ html.ql-theme-active .ql-wash {
   position: absolute;
   display: block;
   border-radius: 46% 54% 58% 42% / 52% 43% 57% 48%;
-  opacity: calc(var(--ql-glow-alpha) * 0.28);
+  opacity: calc(var(--ql-ambient-alpha) * 0.28);
   transform: rotate(-16deg);
 }
 
@@ -547,20 +510,11 @@ html.ql-theme-active .ql-wash-a {
 }
 
 html.ql-theme-active.dark .ql-wash {
-  opacity: calc(var(--ql-glow-alpha) * 0.24);
+  opacity: calc(var(--ql-ambient-alpha) * 0.24);
 }
 
 html.ql-theme-active.dark .ql-halo {
-  opacity: calc(var(--ql-glow-alpha) * 0.44);
-}
-
-@keyframes ql-atmosphere-breathe {
-  from {
-    opacity: 0.86;
-  }
-  to {
-    opacity: 1;
-  }
+  opacity: calc(var(--ql-ambient-alpha) * 0.44);
 }
 
 /* ── 外壳与标题栏 ─────────────────────────────────────────────────────── */
@@ -668,17 +622,6 @@ html.ql-theme-active .sidebar.is-rail {
   border-right-color: var(--ql-hairline);
 }
 
-html.ql-theme-active .user-info-card {
-  border: 1px solid var(--ql-line) !important;
-  border-radius: 14px !important;
-  background: rgb(255 255 255 / var(--ql-surface-alpha)) !important;
-  box-shadow: var(--ql-shadow-tight) !important;
-  transition:
-    background-color 180ms ease,
-    border-color 180ms ease,
-    transform 180ms ease;
-}
-
 html.ql-theme-active :is(.sidebar-nav-item, .sidebar-library-item, .sidebar-rail-item) {
   border-radius: 11px;
   color: var(--ql-muted);
@@ -731,36 +674,6 @@ html.ql-theme-active .home-header > div:first-child {
 
 html.ql-theme-active .home-header > div:last-child {
   color: var(--ql-muted);
-}
-
-html.ql-theme-active .home-feature-card {
-  border: 1px solid var(--ql-line) !important;
-  border-radius: 16px !important;
-  background:
-    linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.32),
-      color-mix(in srgb, var(--ql-accent) 9%, transparent)
-    ),
-    rgb(255 255 255 / var(--ql-surface-alpha)) !important;
-  box-shadow: var(--ql-shadow-tight) !important;
-  transition:
-    border-color 180ms ease,
-    background-color 180ms ease,
-    transform 180ms ease;
-}
-
-html.ql-theme-active .home-feature-card:hover {
-  border-color: var(--ql-line-strong) !important;
-  background:
-    linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.48),
-      color-mix(in srgb, var(--ql-accent) 12%, transparent)
-    ),
-    rgb(255 255 255 / var(--ql-surface-strong)) !important;
-  box-shadow: var(--ql-shadow-tight) !important;
-  transform: translateY(-1px);
 }
 
 html.ql-theme-active .feature-icon {
@@ -878,13 +791,6 @@ html.ql-theme-active .section-title::before {
   box-shadow: none;
 }
 
-html.ql-theme-active .style-recommend-panel {
-  border: 1px solid var(--ql-line) !important;
-  border-radius: 18px !important;
-  background: rgb(255 255 255 / var(--ql-surface-soft)) !important;
-  box-shadow: none !important;
-}
-
 html.ql-theme-active .style-panel-label {
   color: var(--ql-muted);
 }
@@ -945,19 +851,6 @@ html.ql-theme-active .style-recommend-panel .song-card:active::before {
 html.ql-theme-active.dark .style-recommend-panel .song-card:hover::before {
   border-color: var(--ql-line-strong);
   background: var(--ql-hover-bg);
-}
-
-html.ql-theme-active :is(.card-container, .ranking-card, .mv-source-card, .plugin-card, .detail-section, .comment-composer) {
-  border: 1px solid var(--ql-line) !important;
-  border-radius: 16px !important;
-  background: rgb(255 255 255 / var(--ql-surface-soft)) !important;
-  box-shadow: none !important;
-}
-
-html.ql-theme-active :is(.card-container, .ranking-card, .mv-source-card, .plugin-card):hover {
-  border-color: var(--ql-line-strong) !important;
-  background: rgb(255 255 255 / var(--ql-surface-alpha)) !important;
-  box-shadow: var(--ql-shadow-tight) !important;
 }
 
 /* 独立详情卡留足内边距，说明分组与正文对齐。 */
@@ -1027,7 +920,6 @@ html.ql-theme-active .ql-theme-switch-knob {
   height: 16px;
   border-radius: 50%;
   background: #ffffff;
-  box-shadow: 0 1px 4px rgba(22, 54, 61, 0.22);
   transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -1040,14 +932,29 @@ html.ql-theme-active .ql-theme-switch-state {
   text-align: left;
 }
 
-html.ql-theme-active .ql-theme-switch[aria-checked='true'] .ql-theme-switch-track {
-  border-color: color-mix(in srgb, var(--ql-accent) 42%, transparent);
-  background:
-    linear-gradient(
-      135deg,
-      var(--ql-accent-strong),
-      color-mix(in srgb, var(--ql-accent) 68%, var(--ql-accent-2))
-    );
+/* 轨道只换表面；原生大小、滑块位移和开关状态一律由宿主管理。 */
+html.ql-theme-active :is(button.switch-root[data-state], .ql-theme-switch .ql-theme-switch-track) {
+  border-color: var(--ql-key-edge) !important;
+  background: var(--ql-switch-track) !important;
+}
+
+html.ql-theme-active :is(button.switch-root:not([data-disabled]):enabled:hover,
+  .ql-theme-switch:enabled:hover .ql-theme-switch-track) {
+  border-color: color-mix(in srgb, var(--ql-ridge-mid) 48%, transparent) !important;
+}
+
+html.ql-theme-active :is(button.switch-root[data-state='checked'],
+  .ql-theme-switch[aria-checked='true'] .ql-theme-switch-track) {
+  background: linear-gradient(124deg, var(--ql-ridge-light) -28%, var(--ql-ridge-mid) 68%, var(--ql-ridge-deep) 137%) !important;
+}
+
+html.ql-theme-active :is(.switch-root .switch-thumb, .ql-theme-switch-knob) {
+  background: var(--ql-switch-thumb);
+  box-shadow: var(--ql-frost-control-shadow);
+}
+
+html.ql-theme-active.dark :is(.switch-root[data-state='checked'] .switch-thumb, .ql-theme-switch[aria-checked='true'] .ql-theme-switch-knob) {
+  background: var(--ql-on-primary);
 }
 
 html.ql-theme-active .ql-theme-switch[aria-checked='true'] .ql-theme-switch-knob {
@@ -1171,116 +1078,144 @@ html.ql-theme-active .comment-item:active {
 
 /* ── 按钮、输入与浮层 ─────────────────────────────────────────────────── */
 
-html.ql-theme-active .echo-button-solid-primary {
-  border: 1px solid rgba(255, 255, 255, 0.44) !important;
-  border-radius: 999px !important;
-  background: linear-gradient(
-    145deg,
-    color-mix(in srgb, var(--ql-accent) 92%, #ffffff),
-    var(--ql-accent-strong)
-  ) !important;
-  color: #ffffff !important;
-  box-shadow: 0 7px 18px color-mix(in srgb, var(--ql-accent) 15%, transparent) !important;
-}
-
-/* 所有 primary / soft-primary 操作统一为同一颗实色主按钮。 */
+/* 键面只决定光线和颜色；普通、紧凑、图标等规格仍由宿主决定。 */
 html.ql-theme-active :is(
-    .soft-accent-action,
-    .echo-button-primary,
-    .echo-button-soft-primary,
-    .action-btn.primary,
-    .batch-action.primary,
-    .settings-action-primary,
-    .style-play-btn
-  ) {
-  color: #ffffff !important;
-  border: 1px solid color-mix(in srgb, var(--ql-accent) 76%, #ffffff) !important;
-  border-radius: 999px !important;
-  background-color: var(--ql-accent) !important;
-  background-image: none !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 6px 16px color-mix(in srgb, var(--ql-accent) 20%, transparent) !important;
+    .echo-button-secondary, .echo-button-outline, .echo-button-soft-secondary,
+    .soft-neutral-action, .soft-secondary-action, .action-btn.secondary,
+    .soft-accent-action, .echo-button-primary, .echo-button-soft-primary,
+    .action-btn.primary, .batch-action.primary, .style-play-btn,
+    .settings-action, .settings-action-primary, .marketplace-install-btn, .echo-button-solid-primary
+  ):not(:where(.lyric-page-tool-btn, .playback-action, .action-icon, .rank-selector-item,
+    .settings-action-danger, .soft-danger-action, .danger)) {
+  --key-ink: var(--ql-text);
+  --key-fill: var(--ql-key-rest);
+  --key-over: var(--ql-key-hover);
+  --key-edge: var(--ql-key-edge);
+  --key-light: none;
+  --key-shadow: none;
+  --key-raised: var(--ql-frost-control-shadow);
+  border: 1px solid var(--key-edge) !important;
+  border-radius: 11px !important;
+  background-color: var(--key-fill) !important;
+  background-image: var(--key-light) !important;
+  color: var(--key-ink) !important;
+  box-shadow: var(--key-shadow) !important;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+
+  &:is(.soft-accent-action, .echo-button-primary, .echo-button-soft-primary,
+      .action-btn.primary, .batch-action.primary, .settings-action-primary, .marketplace-install-btn, .style-play-btn) {
+    --key-ink: var(--ql-key-ink);
+    --key-fill: var(--ql-key-tint);
+    --key-edge: color-mix(in srgb, var(--ql-ridge-mid) 12%, transparent);
+    --key-over: color-mix(in srgb, var(--ql-ridge-light) 37%, var(--ql-key-cap));
+    --key-light: linear-gradient(142deg, var(--ql-key-rest), transparent 68%);
+    --key-shadow: var(--ql-frost-control-shadow);
+    --key-raised: var(--ql-frost-control-shadow-hover);
+  }
+
+  &:is(.action-btn.primary, .batch-action.primary, .free-listen-btn.echo-button-soft-primary) {
+    /* 左亮右实，切线与「岚声」三角的下沿呼应。 */
+    --key-fill: color-mix(in srgb, var(--ql-ridge-light) 30%, var(--ql-key-cap));
+    --key-over: color-mix(in srgb, var(--ql-ridge-light) 44%, var(--ql-key-cap));
+    --key-light:
+      radial-gradient(110% 128% at 93% 143%, var(--ql-key-wash) 64%, transparent 66%),
+      linear-gradient(128deg, var(--ql-key-rest) 5%, transparent 86%);
+    --ql-ridge-size: 16px;
+    gap: 6px;
+  }
+  &.echo-button-solid-primary {
+    --key-ink: var(--ql-on-primary);
+    --key-fill: var(--ql-key-solid);
+    --key-edge: transparent;
+    --key-over: color-mix(in srgb, var(--ql-key-solid) 87%, var(--ql-text));
+    --key-light: none;
+    --key-shadow: var(--ql-frost-control-shadow);
+    --key-raised: var(--ql-frost-control-shadow-hover);
+  }
+  &:is(.echo-button-solid-primary, .soft-accent-action) :is(svg, .plugin-icon) {
+    color: currentColor !important;
+  }
+  &:is(.action-btn.secondary.favorite, .action-btn.secondary.emphasized) {
+    --key-ink: color-mix(in srgb, var(--ql-heart) 83%, var(--ql-text));
+    --key-edge: transparent;
+    --key-fill: color-mix(in srgb, var(--ql-heart) 9%, var(--ql-key-rest));
+    --key-over: color-mix(in srgb, var(--ql-heart) 15%, var(--ql-key-hover));
+  }
+  &:is(:hover, :focus-visible):not(:disabled, [aria-disabled='true']) {
+    background-color: var(--key-over) !important;
+    box-shadow: var(--key-raised) !important;
+  }
+  &:active:not(:disabled, [aria-disabled='true']) {
+    background-color: color-mix(in srgb, var(--key-over) 90%, var(--key-ink)) !important;
+    box-shadow: none !important;
+  }
+  &:is(:disabled, [aria-disabled='true']) { box-shadow: none !important; }
 }
 
-html.ql-theme-active :is(
-    .soft-accent-action,
-    .echo-button-primary,
-    .echo-button-soft-primary,
-    .action-btn.primary,
-    .batch-action.primary,
-    .settings-action-primary,
-    .style-play-btn
-  ):hover:not(:disabled) {
-  color: #ffffff !important;
-  border-color: color-mix(in srgb, var(--ql-accent) 82%, #ffffff) !important;
-  background-color: color-mix(in srgb, var(--ql-accent) 90%, #0d2a38) !important;
-  background-image: none !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    0 7px 19px color-mix(in srgb, var(--ql-accent) 24%, transparent) !important;
+/* 切换榜单是选择器，不和播放争夺主位。 */
+html.ql-theme-active .sliver-header-shell button.custom-selector {
+  --key-fill: color-mix(in srgb, var(--ql-muted) 6%, transparent);
+  --key-edge: transparent;
+  & .custom-selector-icon { color: var(--ql-muted); }
 }
-
-html.ql-theme-active :is(
-    .soft-accent-action,
-    .echo-button-primary,
-    .echo-button-soft-primary,
-    .action-btn.primary,
-    .batch-action.primary,
-    .settings-action-primary,
-    .style-play-btn
-  ):active:not(:disabled) {
-  background-color: color-mix(in srgb, var(--ql-accent) 82%, #0d2a38) !important;
-  background-image: none !important;
-  box-shadow:
-    inset 0 1px 2px rgba(15, 42, 56, 0.2),
-    0 3px 10px color-mix(in srgb, var(--ql-accent) 16%, transparent) !important;
-}
-
-html.ql-theme-active :is(
-    .echo-button-secondary,
-    .echo-button-outline,
-    .soft-neutral-action,
-    .soft-secondary-action,
-    .action-btn.secondary
-  ) {
-  border: 1px solid var(--ql-line) !important;
-  border-radius: 999px !important;
-  background: rgba(255, 255, 255, 0.44) !important;
-  color: var(--ql-text) !important;
-  box-shadow: none !important;
-}
-
-html.ql-theme-active .echo-button-ghost {
-  color: var(--ql-muted);
-}
-
-html.ql-theme-active .echo-button-ghost:hover:enabled {
+html.ql-theme-active .rank-selector-dialog .rank-selector-item {
+  background: transparent;
   color: var(--ql-text);
-  background: rgba(255, 255, 255, 0.44);
+  border-color: transparent;
+  box-shadow: none;
+  border-radius: 10px;
+  &:hover:enabled:not([aria-pressed='true']) { background: var(--ql-key-wash); }
+  &[aria-pressed='true'] {
+    color: var(--ql-key-ink);
+    background: var(--ql-key-tint);
+    font-weight: 600;
+  }
+}
+
+/* 一组工具只有一层底。无 padding、无 border，工具组仍按宿主宽度折行。 */
+html.ql-theme-active :is(.profile-page-header > .flex, .plugin-header-actions,
+    .settings-header-actions:not(:has(.settings-search-shell.is-expanded))) {
+  border-radius: 13px;
+  background: var(--ql-key-rest);
+  box-shadow: var(--ql-frost-control-shadow);
 }
 
 html.ql-theme-active :is(
-    .settings-input,
-    .echo-input,
-    .echo-input-control,
-    .song-search-input,
-    .shortcut-input
+    :is(.profile-page-header, .plugin-header-actions, .marketplace-source-controls, .settings-header-actions,
+      .sliver-collapsed-actions) button.action-icon.echo-button-icon,
+    .home-recommend-header .home-add-card, .discover-reel-header .discover-reel-refresh,
+    button.action-icon:is(.song-locate-btn, .song-sort-btn, .card-locate-btn, .card-sort-btn, [aria-label='定位当前播放'])
   ) {
-  border: 1px solid var(--ql-line) !important;
-  border-radius: 10px !important;
-  background: rgba(255, 255, 255, 0.4) !important;
+  --tool-ink: var(--ql-muted);
+  --tool-over: var(--ql-accent-strong);
+  --tool-fill: transparent;
+  --tool-hover: var(--ql-key-hover);
+  color: var(--tool-ink) !important;
+  border: 1px solid transparent !important;
+  border-radius: 11px !important;
+  background: var(--tool-fill) !important;
   box-shadow: none !important;
-}
-
-html.ql-theme-active :is(
-    .settings-input,
-    .echo-input,
-    .song-search-input,
-    .shortcut-input
-  ):focus {
-  border-color: color-mix(in srgb, var(--ql-accent) 44%, transparent) !important;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ql-accent) 11%, transparent) !important;
+  transition: color 140ms ease, background-color 140ms ease;
+  &:is(.home-add-card, .discover-reel-refresh) {
+    --tool-fill: var(--ql-key-rest);
+    --tool-ink: var(--ql-accent-strong);
+    box-shadow: var(--ql-frost-control-shadow) !important;
+  }
+  &:is([aria-pressed='true'], [aria-expanded='true'], .text-primary-text) {
+    --tool-ink: var(--ql-accent-strong);
+  }
+  &.text-red-500 { --tool-ink: var(--ql-heart); }
+  &:is([aria-label='退出登录'], .text-red-500) {
+    --tool-over: var(--ql-heart);
+    --tool-hover: color-mix(in srgb, var(--ql-heart) 11%, var(--ql-key-rest));
+  }
+  &:is(:hover, :focus-visible):not(:disabled, [aria-disabled='true']) {
+    color: var(--tool-over) !important;
+    background: var(--tool-hover) !important;
+  }
+  &:active:not(:disabled, [aria-disabled='true']) {
+    background: color-mix(in srgb, var(--tool-over) 13%, var(--tool-hover)) !important;
+  }
 }
 
 html.ql-theme-active :is(
@@ -1345,14 +1280,6 @@ html.ql-theme-active.dark .sidebar-decoration {
     ) !important;
 }
 
-html.ql-theme-active.dark .user-info-card,
-html.ql-theme-active.dark .home-feature-card,
-html.ql-theme-active.dark .style-recommend-panel,
-html.ql-theme-active.dark :is(.card-container, .ranking-card, .mv-source-card, .plugin-card, .detail-section, .comment-composer) {
-  background: rgb(255 255 255 / var(--ql-surface-alpha)) !important;
-  border-color: var(--ql-line) !important;
-}
-
 html.ql-theme-active.dark .style-tag-btn.active,
 html.ql-theme-active.dark .song-list-row.is-active {
   background: color-mix(in srgb, var(--ql-accent) 18%, transparent) !important;
@@ -1378,49 +1305,10 @@ html.ql-theme-active.dark :is(
   background: rgba(18, 45, 52, 0.88) !important;
 }
 
-/* ─────────────────────────────────────────────────────────────────────────
-   V2 统一设计语言
-   背景是多色雾团；卡片共用同一套透光材质，但在不同区块换用第二／第三强调色。
-   ───────────────────────────────────────────────────────────────────────── */
-
-html.ql-theme-active {
-  --ql-card-line: color-mix(in srgb, var(--ql-accent) 17%, rgba(255, 255, 255, 0.54));
-  --ql-card-wash-a: color-mix(in srgb, var(--ql-accent) 6%, transparent);
-  --ql-card-wash-b: color-mix(in srgb, var(--ql-accent-2) 4%, transparent);
-}
-
-html.ql-theme-active :is(
-    .home-feature-card,
-    .style-recommend-panel,
-    .card-container,
-    .plugin-card,
-    .ranking-card,
-    .mv-source-card,
-    .detail-section,
-    .comment-composer,
-    .settings-card,
-    .plugin-settings-section,
-    .login-panel-card,
-    .profile-archive-card,
-    .cloud-info-card
-  ) {
-  position: relative;
-  border-color: var(--ql-card-line) !important;
-  background:
-    radial-gradient(115% 135% at 0% 0%, var(--ql-card-wash-a), transparent 56%),
-    radial-gradient(105% 125% at 100% 100%, var(--ql-card-wash-b), transparent 60%),
-    linear-gradient(150deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.34)) !important;
-}
-
+/* 旧版首页的两个快捷入口仍有各自的局部柔光。 */
 html.ql-theme-active .home-feature-card {
-  --ql-card-wash-a: color-mix(in srgb, var(--ql-accent) 11%, transparent);
   overflow: hidden;
   isolation: isolate;
-}
-
-html.ql-theme-active .home-feature-card:nth-child(2) {
-  --ql-card-wash-a: color-mix(in srgb, var(--ql-accent-2) 10%, transparent);
-  --ql-card-wash-b: color-mix(in srgb, var(--ql-accent-3) 4%, transparent);
 }
 
 html.ql-theme-active .home-feature-card::after {
@@ -1578,37 +1466,6 @@ html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-shortcuts='on'] :is(
   color: var(--ql-accent) !important;
 }
 
-html.ql-theme-active .plugin-card {
-  overflow: hidden;
-}
-
-html.ql-theme-active .plugin-header {
-  border-bottom-color: var(--ql-line) !important;
-  background:
-    linear-gradient(
-      110deg,
-      color-mix(in srgb, var(--ql-accent) 5%, transparent),
-      transparent 38%,
-      color-mix(in srgb, var(--ql-accent-2) 4%, transparent)
-    ) !important;
-}
-
-html.ql-theme-active .plugin-card > * {
-  position: relative;
-}
-
-html.ql-theme-active .comment-item {
-  --ql-card-wash-a: color-mix(in srgb, var(--ql-accent) 4%, transparent);
-  --ql-card-wash-b: color-mix(in srgb, var(--ql-accent-2) 3%, transparent);
-}
-
-html.ql-theme-active .detail-section {
-  background:
-    radial-gradient(100% 130% at 0% 0%, color-mix(in srgb, var(--ql-accent) 7%, transparent), transparent 55%),
-    radial-gradient(90% 120% at 100% 100%, color-mix(in srgb, var(--ql-accent-2) 5%, transparent), transparent 58%),
-    linear-gradient(150deg, rgba(255, 255, 255, 0.64), rgba(255, 255, 255, 0.38)) !important;
-}
-
 html.ql-theme-active .theme-adjustments-drawer :is(
     .theme-drawer-heading,
     .theme-drawer-footer,
@@ -1617,19 +1474,10 @@ html.ql-theme-active .theme-adjustments-drawer :is(
   border-color: var(--ql-line) !important;
 }
 
-html.ql-theme-active :is(
-    .plugin-safe-mode-control,
-    .grant-row,
-    .plugin-source-row,
-    .settings-input,
-    .echo-input,
-    .song-search-input,
-    .shortcut-input
-  ) {
-  border-color: var(--ql-card-line) !important;
-  background:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.54), rgba(255, 255, 255, 0.3)) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+html.ql-theme-active :is(.grant-row, .plugin-source-row) {
+  border-color: var(--ql-rule) !important;
+  background: var(--ql-key-rest) !important;
+  box-shadow: none !important;
 }
 
 html.ql-theme-active .favorites-tab-list .tab-trigger .active-line {
@@ -1644,41 +1492,6 @@ html.ql-theme-active .style-tag-btn.active {
       color-mix(in srgb, var(--ql-accent) 15%, transparent),
       color-mix(in srgb, var(--ql-accent-2) 10%, transparent)
     ) !important;
-}
-
-html.ql-theme-active .echo-button-solid-primary {
-  background:
-    linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--ql-accent) 92%, #ffffff),
-      color-mix(in srgb, var(--ql-accent-2) 34%, var(--ql-accent)),
-      var(--ql-accent-strong)
-    ) !important;
-}
-
-html.ql-theme-active.dark :is(
-    .home-feature-card,
-    .style-recommend-panel,
-    .card-container,
-    .plugin-card,
-    .ranking-card,
-    .mv-source-card,
-    .detail-section,
-    .comment-composer,
-    .settings-card,
-    .plugin-settings-section,
-    .login-panel-card,
-    .profile-archive-card,
-    .cloud-info-card
-  ) {
-  background:
-    radial-gradient(120% 130% at 0% 0%, color-mix(in srgb, var(--ql-accent) 8%, transparent), transparent 56%),
-    radial-gradient(100% 120% at 100% 100%, color-mix(in srgb, var(--ql-accent-2) 5%, transparent), transparent 60%),
-    linear-gradient(150deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.035)) !important;
-  border-color: var(--ql-line) !important;
-  box-shadow:
-    0 14px 34px rgba(0, 7, 12, 0.2),
-    inset 0 1px 0 rgba(216, 255, 252, 0.075) !important;
 }
 
 html.ql-theme-active.dark :is(
@@ -1738,7 +1551,7 @@ html.ql-theme-active :is(button, [role='button'], [role='menuitem'], [role='tab'
 
 /* 通用图标按钮 */
 html.ql-theme-active :is(
-    .action-icon:not(.playback-action),
+    .action-icon:not(.playback-action, .plugin-card-failure-btn),
     .titlebar-icon-action,
     .window-action
   ) {
@@ -1748,24 +1561,14 @@ html.ql-theme-active :is(
     color 140ms ease,
     background-color 140ms ease,
     box-shadow 140ms ease;
-}
-
-html.ql-theme-active :is(
-    .action-icon:not(.playback-action),
-    .titlebar-icon-action,
-    .window-action
-  ):hover:not(:disabled) {
-  color: var(--ql-text) !important;
-  background: var(--ql-hover-bg) !important;
-}
-
-html.ql-theme-active :is(
-    .action-icon:not(.playback-action),
-    .titlebar-icon-action,
-    .window-action
-  ):active:not(:disabled) {
-  color: var(--ql-accent-strong) !important;
-  background: var(--ql-pressed-bg) !important;
+  &:hover:not(:disabled, [aria-disabled='true']) {
+    color: var(--ql-text) !important;
+    background: var(--ql-hover-bg) !important;
+  }
+  &:active:not(:disabled, [aria-disabled='true']) {
+    color: var(--ql-accent-strong) !important;
+    background: var(--ql-pressed-bg) !important;
+  }
 }
 
 /* 侧栏导航：未选中、悬停、选中三层必须一眼可辨 */
@@ -1909,21 +1712,6 @@ html.ql-theme-active .shortcut-add:hover {
   background: color-mix(in srgb, var(--ql-accent) 9%, transparent) !important;
 }
 
-html.ql-theme-active .user-info-card {
-  color: var(--ql-text) !important;
-}
-
-html.ql-theme-active .user-info-card:hover {
-  border-color: var(--ql-selected-line) !important;
-  background:
-    radial-gradient(100% 130% at 0% 0%, color-mix(in srgb, var(--ql-accent) 8%, transparent), transparent 58%),
-    var(--ql-neutral-hover) !important;
-}
-
-html.ql-theme-active .user-info-card:active {
-  background: var(--ql-pressed-bg) !important;
-}
-
 /* Tab：未选中中性、悬停正文色、选中主色下划线 */
 html.ql-theme-active :is(.miuix-tab .tab-trigger, .miuix-tabs-list .tab-trigger, .favorites-tab-list .tab-trigger) {
   color: var(--ql-muted) !important;
@@ -1989,115 +1777,10 @@ html.ql-theme-active .style-tag-btn.active {
   border-color: var(--ql-selected-line) !important;
 }
 
-html.ql-theme-active .theme-select-card {
-  border: 1px solid var(--ql-card-line) !important;
-  background:
-    radial-gradient(120% 100% at 0% 0%, color-mix(in srgb, var(--ql-accent) 5%, transparent), transparent 55%),
-    rgba(255, 255, 255, 0.45) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72) !important;
-}
-
-html.ql-theme-active .theme-select-card:hover {
-  border-color: var(--ql-selected-line) !important;
-  background:
-    radial-gradient(120% 100% at 0% 0%, color-mix(in srgb, var(--ql-accent) 9%, transparent), transparent 58%),
-    rgba(255, 255, 255, 0.58) !important;
-}
-
-html.ql-theme-active .theme-select-card:active {
-  background: var(--ql-pressed-bg) !important;
-}
-
-html.ql-theme-active .theme-select-card[aria-pressed='true'] {
-  border-color: color-mix(in srgb, var(--ql-accent) 48%, transparent) !important;
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--ql-accent) 28%, transparent),
-    0 8px 24px color-mix(in srgb, var(--ql-accent) 12%, transparent) !important;
-}
-
 html.ql-theme-active .theme-color-swatch[aria-pressed='true'] {
   box-shadow:
     0 0 0 2px rgba(255, 255, 255, 0.94),
     0 0 0 4px color-mix(in srgb, var(--ql-accent) 58%, transparent) !important;
-}
-
-/* 仅真正的 solid-primary 使用实色主按钮，避免误伤 soft-primary。 */
-html.ql-theme-active .echo-button-solid-primary {
-  color: #ffffff !important;
-  background:
-    linear-gradient(
-      135deg,
-      var(--ql-accent-strong) 0%,
-      color-mix(in srgb, var(--ql-accent-strong) 82%, var(--ql-accent-2)) 100%
-    ) !important;
-  border-color: rgba(255, 255, 255, 0.5) !important;
-}
-
-html.ql-theme-active .echo-button-solid-primary:hover:not(:disabled) {
-  filter: brightness(1.07);
-}
-
-html.ql-theme-active .echo-button-solid-primary:active:not(:disabled) {
-  filter: brightness(0.93);
-}
-
-html.ql-theme-active :is(
-    .echo-button-secondary,
-    .echo-button-outline,
-    .soft-neutral-action,
-    .soft-secondary-action,
-    .action-btn.secondary
-  ) {
-  color: var(--ql-text) !important;
-  border-color: color-mix(in srgb, var(--ql-accent) 8%, var(--ql-line)) !important;
-  background:
-    linear-gradient(
-      138deg,
-      rgba(255, 255, 255, 0.62),
-      color-mix(in srgb, var(--ql-accent-2) 4%, rgba(255, 255, 255, 0.48))
-    ) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86) !important;
-}
-
-html.ql-theme-active :is(
-    .echo-button-secondary,
-    .echo-button-outline,
-    .soft-neutral-action,
-    .soft-secondary-action,
-    .action-btn.secondary
-  ):hover:not(:disabled) {
-  border-color: var(--ql-selected-line) !important;
-  background: var(--ql-hover-bg) !important;
-}
-
-html.ql-theme-active :is(
-    .echo-button-secondary,
-    .echo-button-outline,
-    .soft-neutral-action,
-    .soft-secondary-action,
-    .action-btn.secondary
-  ):active:not(:disabled) {
-  background: var(--ql-pressed-bg) !important;
-}
-
-/* 详情页操作行：收藏/强调动作保留语义红，不被通用 secondary 样式覆盖。 */
-html.ql-theme-active .action-btn.secondary.favorite {
-  color: var(--ql-heart) !important;
-  border-color: color-mix(in srgb, var(--ql-heart) 18%, transparent) !important;
-  background: color-mix(in srgb, var(--ql-heart) 9%, rgba(255, 255, 255, 0.52)) !important;
-  box-shadow: none !important;
-}
-
-html.ql-theme-active .action-btn.secondary.favorite:hover {
-  color: color-mix(in srgb, var(--ql-heart) 88%, #7d2636) !important;
-  background: color-mix(in srgb, var(--ql-heart) 14%, rgba(255, 255, 255, 0.52)) !important;
-}
-
-html.ql-theme-active .action-btn.secondary.emphasized {
-  color: var(--state-danger, #d94e68) !important;
-  border-color: color-mix(in srgb, var(--state-danger, #d94e68) 18%, transparent) !important;
-  background: color-mix(in srgb, var(--state-danger, #d94e68) 9%, rgba(255, 255, 255, 0.52)) !important;
-  box-shadow: none !important;
 }
 
 html.ql-theme-active .echo-button-ghost {
@@ -2112,16 +1795,6 @@ html.ql-theme-active .echo-button-ghost:hover:not(:disabled) {
 html.ql-theme-active .echo-button-ghost:active:not(:disabled) {
   color: var(--ql-accent-strong) !important;
   background: var(--ql-pressed-bg) !important;
-}
-
-html.ql-theme-active :is(
-    .settings-input,
-    .echo-input,
-    .song-search-input,
-    .shortcut-input
-  ):hover:not(:disabled) {
-  border-color: var(--ql-selected-line) !important;
-  background: rgba(255, 255, 255, 0.54) !important;
 }
 
 html.ql-theme-active a:not(.echo-button-control):hover {
@@ -2200,7 +1873,7 @@ html.ql-theme-active .title-bar .window-caption-close:hover:not(:disabled) {
 /* 顶栏和搜索页共享相同的关键词、焦点和榜单层次。 */
 html.ql-theme-active :is(.tb-search-input-wrap, .search-input-wrap) {
   border: 1px solid var(--ql-field-line) !important;
-  border-radius: 999px !important;
+  border-radius: 11px !important;
   background: var(--ql-field-bg) !important;
   box-shadow: none !important;
   transition: background-color 150ms ease, border-color 150ms ease;
@@ -2391,14 +2064,13 @@ html.ql-theme-active :is(.titlebar-more-item, .tb-suggest-item, .sidebar-create-
   background: transparent !important;
 }
 
-/* 播放栏：常态完全继承宿主，只在 hover / 选中时换成主题色，不绘制底板。 */
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-player='on'] .player-bar :is(.playback-action, .bar-action):hover:not(:disabled),
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-player='on'] .player-bar :is(.playback-action, .bar-action):active:not(:disabled) {
+/* 播放栏辅助键只在 hover / 选中时换色，主播放键有独立的交互反馈。 */
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-player='on'] .player-bar :is(.playback-action, .bar-action):not(.player-toggle, :disabled):is(:hover, :active) {
   color: var(--ql-accent) !important;
   background: transparent !important;
 }
 
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-player='on'] .player-bar .playback-action.is-active {
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-player='on'] .player-bar .playback-action.is-active:not(.player-toggle) {
   color: var(--ql-accent) !important;
   background: transparent !important;
 }
@@ -2649,165 +2321,35 @@ html.ql-theme-active.dark {
   --ql-neutral-hover: rgba(255, 255, 255, 0.085);
 }
 
-html.ql-theme-active.dark :is(
-    .user-info-card,
-    .theme-select-card,
-    .echo-button-secondary,
-    .echo-button-outline,
-    .soft-neutral-action,
-    .soft-secondary-action
+/* 输入面低于键面，焦点时才出现高对比边缘。 */
+html.ql-theme-active :is(
+    .settings-input, .echo-input, .echo-input-control, .echo-select-trigger,
+    .song-search-input, .shortcut-input
   ) {
-  color: var(--ql-text) !important;
-  background: rgba(255, 255, 255, 0.075) !important;
-}
-
-html.ql-theme-active.dark :is(
-    .user-info-card,
-    .theme-select-card,
-    .echo-button-secondary,
-    .echo-button-outline,
-    .soft-neutral-action,
-    .soft-secondary-action
-  ):hover {
-  background: var(--ql-hover-bg) !important;
-}
-
-/* ── 1.6.1 细节打磨 ───────────────────────────────────────────────────── */
-
-/*
- * 主按钮的前景色必须随主题深浅切换：
- * 浅色主题使用深色主题色按钮 + 白字，深色主题使用亮色按钮 + 深字。
- */
-html.ql-theme-active :is(
-    .soft-accent-action,
-    .echo-button-primary,
-    .echo-button-soft-primary,
-    .echo-button-solid-primary,
-    .action-btn.primary,
-    .batch-action.primary,
-    .settings-action-primary,
-    .style-play-btn,
-    .marketplace-install-btn
-  ) {
-  color: var(--ql-on-primary) !important;
-}
-
-html.ql-theme-active :is(
-    .soft-accent-action,
-    .echo-button-primary,
-    .echo-button-soft-primary,
-    .echo-button-solid-primary,
-    .action-btn.primary,
-    .batch-action.primary,
-    .settings-action-primary,
-    .style-play-btn,
-    .marketplace-install-btn
-  ) :is(svg, .plugin-icon) {
-  color: currentColor !important;
-}
-
-html.ql-theme-active :is(
-    .soft-accent-action,
-    .echo-button-primary,
-    .echo-button-soft-primary,
-    .echo-button-solid-primary,
-    .action-btn.primary,
-    .batch-action.primary,
-    .settings-action-primary,
-    .style-play-btn,
-    .marketplace-install-btn
-  ):hover:not(:disabled) {
-  color: var(--ql-on-primary) !important;
-}
-
-html.ql-theme-active.dark :is(
-    .soft-accent-action,
-    .echo-button-primary,
-    .echo-button-soft-primary,
-    .action-btn.primary,
-    .batch-action.primary,
-    .settings-action-primary,
-    .style-play-btn,
-    .marketplace-install-btn
-  ):hover:not(:disabled) {
-  background-color: color-mix(in srgb, var(--ql-accent) 92%, #ffffff) !important;
-}
-
-html.ql-theme-active.dark :is(
-    .soft-accent-action,
-    .echo-button-primary,
-    .echo-button-soft-primary,
-    .action-btn.primary,
-    .batch-action.primary,
-    .settings-action-primary,
-    .style-play-btn,
-    .marketplace-install-btn
-  ):active:not(:disabled) {
-  color: var(--ql-on-primary) !important;
-  background-color: color-mix(in srgb, var(--ql-accent) 86%, #082a32) !important;
-}
-
-html.ql-theme-active.dark .echo-button-solid-primary {
-  color: var(--ql-on-primary) !important;
-  background:
-    linear-gradient(
-      135deg,
-      var(--ql-accent) 0%,
-      color-mix(in srgb, var(--ql-accent) 84%, #ffffff) 100%
-    ) !important;
-  border-color: color-mix(in srgb, var(--ql-accent) 46%, transparent) !important;
-}
-
-/* 输入框和选择器共用一套可读的雾面材质，避免深色模式出现浅灰实块。 */
-html.ql-theme-active :is(
-    .settings-input,
-    .echo-input,
-    .echo-input-control,
-    .echo-select-trigger,
-    .song-search-input,
-    .shortcut-input
-  ) {
-  border: 1px solid var(--ql-field-line) !important;
-  background-color: var(--ql-field-bg) !important;
-  background-image: none !important;
+  border: 1px solid var(--ql-key-edge) !important;
+  border-radius: 10px !important;
+  background: var(--ql-field-bg) !important;
   color: var(--ql-text) !important;
   box-shadow: none !important;
-}
-
-html.ql-theme-active :is(
-    .settings-input,
-    .echo-input,
-    .echo-input-control,
-    .echo-select-trigger,
-    .song-search-input,
-    .shortcut-input
-  ):hover:not(:disabled) {
-  border-color: var(--ql-line-strong) !important;
-  background-color: var(--ql-field-bg-hover) !important;
-}
-
-html.ql-theme-active :is(
-    .settings-input,
-    .echo-input,
-    .echo-input-control,
-    .echo-select-trigger,
-    .song-search-input,
-    .shortcut-input
-  ):focus,
-html.ql-theme-active :is(.echo-input, .song-search-input, .shortcut-input):focus-within {
-  border-color: color-mix(in srgb, var(--ql-accent) 46%, transparent) !important;
-  background-color: var(--ql-field-bg-hover) !important;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ql-accent) 11%, transparent) !important;
+  &:hover:not(:disabled, [aria-disabled='true'], [aria-invalid='true']) {
+    border-color: var(--ql-line-strong) !important;
+    background-color: var(--ql-field-bg-hover) !important;
+  }
+  &:is(:focus-within, [data-state='open']):not(:disabled, [aria-disabled='true'], [aria-invalid='true']) {
+    border-color: var(--ql-ridge-tint) !important;
+    background-color: var(--ql-field-bg-hover) !important;
+    box-shadow: 0 0 0 3px var(--ql-key-wash) !important;
+  }
+  &[aria-invalid='true'] {
+    border-color: var(--ql-heart) !important;
+    background-color: color-mix(in srgb, var(--ql-heart) 9%, var(--ql-field-bg)) !important;
+    &:focus-within { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ql-heart) 12%, transparent) !important; }
+  }
 }
 
 html.ql-theme-active :is(input, textarea)::placeholder {
   color: var(--ql-placeholder) !important;
   opacity: 1 !important;
-}
-
-/* 深色主题的选中卡降低双环亮度，强调色仍在，但不再抢过主题内容。 */
-html.ql-theme-active.dark .theme-select-card[aria-pressed='true'] {
-  border-color: color-mix(in srgb, var(--ql-accent) 40%, transparent) !important;
 }
 
 /* 抽屉底部操作与滚动内容留出呼吸空间。 */
@@ -2957,33 +2499,6 @@ html.ql-theme-active .player-bar-container::after {
   display: none !important;
 }
 
-html.ql-theme-active :is(
-    .echo-button-secondary,
-    .echo-button-outline,
-    .soft-neutral-action,
-    .soft-secondary-action,
-    .action-btn.secondary
-  ) {
-  border-color: var(--ql-mica-border) !important;
-  background: var(--ql-mica-control) !important;
-  background-image: none !important;
-  box-shadow: none !important;
-}
-
-html.ql-theme-active .plugin-header .action-icon {
-  border-color: var(--ql-mica-border) !important;
-  background: var(--ql-mica-control) !important;
-  background-image: none !important;
-  box-shadow: none !important;
-}
-
-html.ql-theme-active .plugin-safe-mode-control {
-  border-color: var(--ql-mica-border) !important;
-  background: var(--ql-mica-control) !important;
-  background-image: none !important;
-  box-shadow: none !important;
-}
-
 html.ql-theme-active .plugin-card::before {
   display: none !important;
 }
@@ -3034,293 +2549,310 @@ html.ql-theme-active .drawer-panel:is(
   }
 }
 
-@media (max-width: 900px) {
-  html.ql-theme-active .home-feature-card {
-    border-radius: 14px !important;
-  }
-}
-
-/* ── V3 卡片材质 ────────────────────────────────────────────────────────── */
-
-/*
- * 背景继续保留主题色场；内容层分为四种稳定材质：
- * 1. 内容卡：近实色哑光面，负责承载内容；
- * 2. 功能卡：实色面 + 内部局部柔光，允许比普通卡多一层氛围；
- * 3. 控制面：轻透膜，负责搜索、标签和可点击小控件；
- * 4. 浮层：继续使用玻璃与更高一级的阴影。
- *
- * 它们共享同一套中性受光方向、圆角和阴影色，而不是共享同一个外观。
- */
-
-/* 内容卡：冷调奶雾玻璃，保留环境色与轻微密度过渡，不增加卡片级模糊。 */
+/* 内容是摊开的纸页；只有可以整张操作的对象才整体升亮。 */
 html.ql-theme-active :is(
-    .style-recommend-panel,
-    .card-container,
-    .ranking-card,
-    .mv-source-card,
-    .detail-section,
-    .comment-composer,
-    .settings-card,
-    .plugin-settings-section,
-    .login-panel-card,
-    .profile-archive-card,
-    .cloud-info-card
+    .style-recommend-panel, .recommendation-panel, .playlist-collection-section,
+    .profile-memberships-section, .profile-details
   ) {
-  border: 1px solid var(--ql-card-edge) !important;
-  border-radius: 18px !important;
-  background-color: transparent !important;
-  background-image: var(--ql-frost-card-surface) !important;
-  box-shadow: var(--ql-frost-card-shadow) !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  transition:
-    border-color 180ms ease,
-    background-color 180ms ease,
-    box-shadow 180ms ease,
-    transform 180ms ease !important;
-}
-
-html.ql-theme-active .style-recommend-panel {
+  border: 1px solid var(--ql-panel-edge) !important;
   border-radius: 20px !important;
-  border-color: var(--ql-panel-edge) !important;
-  background-image: var(--ql-frost-panel-surface) !important;
+  background: var(--ql-frost-panel-surface) !important;
   box-shadow: var(--ql-panel-shadow) !important;
 }
 
-/* 可点击的封面卡悬停时提高一点奶雾密度，不改变受光方向。 */
-html.ql-theme-active :is(.card-container, .ranking-card, .mv-source-card):hover {
-  border-color: var(--ql-card-edge) !important;
-  background-color: transparent !important;
-  background-image: var(--ql-frost-card-surface-hover) !important;
-  box-shadow: var(--ql-frost-card-shadow-hover) !important;
-  transform: none !important;
-}
-
-/* 首页功能卡与内容卡共用同一套材质，只保留更大方的层叠关系。 */
-html.ql-theme-active .home-feature-card {
-  border: 1px solid var(--ql-card-edge) !important;
-  border-radius: 20px !important;
-  background-color: transparent !important;
-  background-image: var(--ql-frost-card-surface) !important;
-  box-shadow: var(--ql-frost-card-shadow) !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  transition:
-    border-color 180ms ease,
-    background-color 180ms ease,
-    box-shadow 180ms ease,
-    transform 180ms ease !important;
-}
-
-html.ql-theme-active .home-feature-card:hover {
-  border-color: var(--ql-card-edge-hover) !important;
-  background-color: transparent !important;
-  background-image: var(--ql-frost-card-surface-hover) !important;
-  box-shadow: var(--ql-frost-card-shadow-hover) !important;
-  transform: translateY(-1px) !important;
-}
-
-/* 插件卡是内容卡里更独立的一档，但仍与大面积内容面板共享同一材质。 */
-html.ql-theme-active .plugin-card {
+html.ql-theme-active :is(
+    .card-container, .ranking-card, .mv-source-card, .detail-section, .comment-composer,
+    .settings-card, .plugin-settings-section, .login-panel-card, .profile-archive-card,
+    .cloud-info-card, .home-feature-card, .plugin-card, .theme-select-card, .user-info-card,
+    .profile-overview
+  ) {
+  position: relative;
   border: 1px solid var(--ql-card-edge) !important;
   border-radius: 18px !important;
-  background-color: transparent !important;
-  background-image: var(--ql-frost-card-surface) !important;
+  background: var(--ql-frost-card-surface) !important;
   box-shadow: var(--ql-frost-card-shadow) !important;
-  -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
 }
-
-html.ql-theme-active .plugin-card:hover {
-  border-color: var(--ql-card-edge) !important;
-  background-color: transparent !important;
+html.ql-theme-active :is(.home-feature-card, .card-container, .ranking-card, .mv-source-card,
+    .theme-select-card, .user-info-card):is(:hover, :focus-visible) {
+  border-color: var(--ql-card-edge-hover) !important;
   background-image: var(--ql-frost-card-surface-hover) !important;
   box-shadow: var(--ql-frost-card-shadow-hover) !important;
   transform: none !important;
 }
-
-/* 账号卡是侧栏里的独立实体，体量更小，阴影与圆角也收一档。 */
-html.ql-theme-active .user-info-card {
-  border: 1px solid var(--ql-card-edge) !important;
-  border-radius: 15px !important;
-  background-color: transparent !important;
-  background-image: var(--ql-frost-card-surface) !important;
-  box-shadow: var(--ql-frost-card-shadow) !important;
-}
-
-html.ql-theme-active .user-info-card:hover {
-  border-color: var(--ql-card-edge) !important;
-  background-color: transparent !important;
-  background-image: var(--ql-frost-card-surface-hover) !important;
-  box-shadow: var(--ql-frost-card-shadow-hover) !important;
-  transform: none !important;
-}
-
-/* 主题选择卡属于设置内容，不需要和首页大卡抢层次。 */
-html.ql-theme-active .theme-select-card {
-  border: 1px solid var(--ql-card-edge) !important;
-  border-radius: 16px !important;
-  background-color: transparent !important;
-  background-image: var(--ql-frost-card-surface) !important;
-  box-shadow: var(--ql-frost-card-shadow) !important;
-}
-
-html.ql-theme-active .theme-select-card:hover {
-  border-color: var(--ql-card-edge) !important;
-  background-color: transparent !important;
-  background-image: var(--ql-frost-card-surface-hover) !important;
-  box-shadow: var(--ql-frost-card-shadow-hover) !important;
-  transform: none !important;
-}
-
 html.ql-theme-active .theme-select-card[aria-pressed='true'] {
-  border-color: color-mix(in srgb, var(--ql-accent) 40%, transparent) !important;
-  background-color: transparent !important;
-  background-image: var(--ql-frost-card-surface-active) !important;
-  box-shadow: var(--ql-frost-card-shadow) !important;
-}
-
-/* 深色沿用药雾材质，色相由当前主题强调色驱动，晴空不会回混薄荷绿。 */
-html.ql-theme-active.dark :is(
-    .recommendation-panel,
-    .playlist-collection-section,
-    .style-recommend-panel,
-    .card-container,
-    .plugin-card,
-    .home-feature-card,
-    .ranking-card,
-    .mv-source-card,
-    .detail-section,
-    .comment-composer,
-    .settings-card,
-    .plugin-settings-section,
-    .login-panel-card,
-    .profile-archive-card,
-    .cloud-info-card,
-    .theme-select-card,
-    .user-info-card
-  ) {
-  border-color: var(--ql-card-edge) !important;
-  background-color: transparent !important;
-  background-image: var(--ql-frost-card-surface) !important;
-}
-
-html.ql-theme-active.dark .home-feature-card {
-  background-image: var(--ql-frost-card-surface) !important;
-}
-
-html.ql-theme-active.dark :is(.recommendation-panel, .playlist-collection-section, .style-recommend-panel) {
-  background-image: var(--ql-frost-panel-surface) !important;
-}
-
-html.ql-theme-active.dark .home-feature-card:hover {
-  border-color: var(--ql-card-edge-hover) !important;
-  background-color: transparent !important;
-  background-image: var(--ql-frost-card-surface-hover) !important;
-  box-shadow: var(--ql-frost-card-shadow-hover) !important;
-  transform: translateY(-1px) !important;
-}
-
-html.ql-theme-active.dark :is(
-    .card-container,
-    .ranking-card,
-    .mv-source-card,
-    .plugin-card,
-    .user-info-card,
-    .theme-select-card:not([aria-pressed='true'])
-  ):hover {
-  border-color: var(--ql-card-edge-hover) !important;
-  background-color: transparent !important;
-  background-image: var(--ql-frost-card-surface-hover) !important;
-  box-shadow: var(--ql-frost-card-shadow-hover) !important;
-  transform: none !important;
-}
-
-html.ql-theme-active.dark :is(
-    .style-recommend-panel,
-    .card-container,
-    .ranking-card,
-    .mv-source-card,
-    .detail-section,
-    .comment-composer,
-    .settings-card,
-    .plugin-settings-section,
-    .login-panel-card,
-    .profile-archive-card,
-    .cloud-info-card,
-    .theme-select-card,
-    .user-info-card
-  ) {
-  box-shadow: var(--ql-frost-card-shadow) !important;
-}
-
-html.ql-theme-active.dark .plugin-card {
-  box-shadow: var(--ql-frost-card-shadow) !important;
-}
-
-html.ql-theme-active.dark .plugin-card:hover {
-  box-shadow: var(--ql-frost-card-shadow-hover) !important;
-}
-
-html.ql-theme-active.dark .home-feature-card {
-  box-shadow: var(--ql-frost-card-shadow) !important;
-}
-
-html.ql-theme-active.dark .theme-select-card[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--ql-accent) 46%, transparent) !important;
   background-image: var(--ql-frost-card-surface-active) !important;
 }
-
-html.ql-theme-active .plugin-header {
-  border-bottom-color: var(--ql-hairline) !important;
-  background: transparent !important;
-}
-
-/* ── 选择性卡片立体阴影 ─────────────────────────────────────────────────── */
-
-/*
- * 阴影只用于“独立对象”和“真实悬浮层”。
- * 导航、列表行、标签、徽章、输入框、评论条目和卡片内部的子分组不参与，
- * 避免把整个界面铺成一层层浮起的卡片。
- */
-html.ql-theme-active :is(
-    .style-recommend-panel,
-    .card-container,
-    .ranking-card,
-    .mv-source-card,
-    .detail-section,
-    .comment-composer,
-    .settings-card,
-    .plugin-settings-section,
-    .login-panel-card,
-    .profile-archive-card,
-    .cloud-info-card,
-    .theme-select-card,
-    .user-info-card
-  ) {
-  box-shadow: var(--ql-frost-card-shadow) !important;
+html.ql-theme-active :is(.sliver-header-shell, .sliver-header-root) .cover-container {
   border-color: var(--ql-card-edge) !important;
-}
-
-html.ql-theme-active :is(
-    .sliver-header-shell .cover-container,
-    .sliver-header-root .cover-container
-  ) {
   box-shadow: var(--ql-elevation-2) !important;
 }
 
-html.ql-theme-active .plugin-card {
-  box-shadow: var(--ql-frost-card-shadow) !important;
+html.ql-theme-active .plugin-card { overflow: hidden; }
+html.ql-theme-active .plugin-card:is(:hover, :focus-within) {
+  border-color: var(--ql-card-edge-hover) !important;
+  transform: none !important;
+}
+html.ql-theme-active .plugin-card.is-warning { border-color: color-mix(in srgb, var(--ql-medal) 32%, transparent) !important; }
+html.ql-theme-active .plugin-card.is-error { border-color: color-mix(in srgb, var(--ql-heart) 36%, transparent) !important; }
+html.ql-theme-active .plugin-header {
+  background: transparent !important;
+  border-bottom-color: var(--ql-rule) !important;
 }
 
-html.ql-theme-active :is(
-    .home-feature-card,
-    .plugin-card,
-    .user-info-card,
-    .sliver-header-shell .cover-container,
-    .sliver-header-root .cover-container
-  ) {
-  border-color: var(--ql-card-edge) !important;
+/* 身份是同一幅风景的两个取景。轮廓跟随色温，前景文字、头像、等级均为原生元素。 */
+html.ql-theme-active :is(.user-info-card, .profile-overview) {
+  --ql-shore: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 820 220' preserveAspectRatio='none'%3E%3Cpath opacity='.28' d='M0 169L90 145Q114 139 155 151L203 159Q258 168 311 143L405 99Q438 83 464 93L534 113Q567 122 600 108L722 57Q751 44 774 50L820 63V220H0Z'/%3E%3Cpath opacity='.36' d='M0 200Q44 178 107 180Q175 183 236 166L350 142Q388 133 422 140L510 157Q550 164 615 146L761 100Q790 92 820 93V220H0Z'/%3E%3Cpath opacity='.52' d='M146 220L288 181Q334 166 387 174L506 193Q578 205 653 163L820 70V220Z'/%3E%3Cpath opacity='.48' d='M0 135L68 159Q116 179 184 185L397 205Q487 212 586 190L820 141V220H0Z'/%3E%3Cpath fill='none' stroke='black' opacity='.65' d='M225 170L311 143L405 99Q438 83 464 93L534 113Q567 122 600 108L722 57Q751 44 774 50L820 63M350 209Q535 229 653 163L820 70'/%3E%3C/svg%3E");
+  --ql-shore-strength: .35;
+  isolation: isolate;
+  color: var(--ql-text);
+  font-variant-numeric: tabular-nums;
 }
+html.ql-theme-active.dark :is(.user-info-card, .profile-overview) { --ql-shore-strength: .20; }
+html.ql-theme-active[data-ql-perf='off'] :is(.user-info-card, .profile-overview)::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: auto 0 0;
+  height: min(100%, 230px);
+  z-index: -1;
+  border-radius: inherit;
+  mask: var(--ql-shore) center / 100% 100% no-repeat;
+  background: linear-gradient(107deg, var(--ql-ridge-light) -42%, transparent 27%,
+    var(--ql-ridge-light) 66%, var(--ql-ridge-mid) 100%);
+  opacity: calc(var(--ql-shore-strength) * min(1.25, var(--ql-glow-alpha) * 1.65));
+}
+html.ql-theme-active .user-info-card {
+  border-radius: 16px !important;
+  & .sidebar-profile-name { font-weight: 650; }
+  & .sidebar-profile-level { color: var(--ql-accent-strong); font-weight: 600; }
+  & .sidebar-account-divider { background: none !important; }
+  & .sidebar-user-link:is(:hover, :focus-visible) .sidebar-profile-name { color: var(--ql-accent-strong); }
+  & button.account-trigger {
+    border-radius: 11px !important;
+    color: var(--ql-accent-strong) !important;
+  }
+}
+html.ql-theme-active :is(.sidebar-profile-avatar, .profile-avatar-button) {
+  outline: 2px solid var(--ql-card-edge);
+  box-shadow: var(--ql-frost-control-shadow);
+}
+
+html.ql-theme-active .profile-overview {
+  border-radius: 21px !important;
+  background-image:
+    radial-gradient(ellipse 50% 115% at 95% 6%, var(--ql-accent-haze), transparent),
+    var(--ql-frost-card-surface) !important;
+  & .profile-growth-card { position: relative; background: transparent; }
+  & .profile-growth-level { color: var(--ql-key-ink); font-weight: 700; letter-spacing: -.045em; }
+  & .profile-growth-track { background: var(--ql-rule); }
+  & .profile-growth-fill {
+    background: linear-gradient(100deg, var(--ql-ridge-mid), var(--ql-ridge-light));
+  }
+  & .profile-growth-times dd { font-size: 14px; font-weight: 600; }
+  & .profile-stat-value { font-size: 20px; font-weight: 600; }
+  & .profile-social-stat {
+    border: none;
+    border-radius: 11px;
+    transition: color 140ms ease, background-color 140ms ease;
+    &:is(:hover, :focus-visible) { color: var(--ql-accent-strong); background: var(--ql-key-wash); }
+    &:active { background: var(--ql-pressed-bg); }
+  }
+  & .profile-identity-labels .ui-tag {
+    color: var(--ql-muted);
+    background: var(--ql-key-wash);
+    border-radius: 6px;
+    box-shadow: none;
+  }
+}
+/* 日月锚在成长区而非整卡。两列折成一列后依旧位于进度条上方，不会挤到访客数字。 */
+html.ql-theme-active[data-ql-perf='off'] .profile-overview .profile-growth-card::after {
+  content: '';
+  position: absolute;
+  top: 45px;
+  left: calc(54% - 16px);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(#ffdc92, #fff5ce 72%, #fff9e7);
+  opacity: min(1, calc(var(--ql-glow-alpha) * 1.45));
+}
+html.ql-theme-active.dark[data-ql-perf='off'] .profile-overview .profile-growth-card::after {
+  mask: radial-gradient(circle at 74% 28%, transparent 13px, black 14px);
+  background: linear-gradient(138deg, #f3fbff 20%, var(--ql-ridge-light) 110%);
+}
+@container profile-overview (max-width: 699px) {
+  html.ql-theme-active .profile-overview .profile-growth-card { border-top: 1px solid var(--ql-rule); }
+  html.ql-theme-active[data-ql-perf='off'] .profile-overview::before {
+    height: 205px;
+    mask-size: 136% 100%;
+    mask-position: right bottom;
+  }
+}
+@container profile-overview (max-width: 355px) {
+  html.ql-theme-active .profile-overview .profile-growth-card::after { display: none; }
+}
+
+/* 权益做成一张分栏清单。未开通项无底，已拥有项才有浅色洗染。 */
+html.ql-theme-active .profile-memberships-section {
+  & .profile-memberships-head { gap: 6px 14px; flex-wrap: wrap; }
+  & .profile-membership-grid { gap: 10px; }
+  & .profile-membership-card {
+    position: relative;
+    border-radius: 12px;
+    background: none;
+    padding: 12px;
+    gap: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  & .profile-membership-card.is-active {
+    background: linear-gradient(125deg, var(--ql-key-wash), transparent 132%);
+  }
+  & .profile-membership-card:not(.is-active) + .profile-membership-card:not(.is-active)::before {
+    content: '';
+    position: absolute;
+    inset: 16px auto 16px -5px;
+    width: 1px;
+    background: var(--ql-rule);
+  }
+  & .profile-membership-paid { color: var(--ql-accent-strong); }
+  & .profile-expiry-info:is(:hover, :focus-visible) { color: var(--ql-accent-strong); }
+}
+@container profile-memberships (max-width: 760px) {
+  html.ql-theme-active .profile-membership-grid > .profile-membership-card:nth-child(odd)::before { display: none; }
+}
+@container profile-memberships (max-width: 300px) {
+  html.ql-theme-active .profile-membership-grid { grid-template-columns: minmax(0, 1fr); }
+  html.ql-theme-active .profile-membership-grid > .profile-membership-card::before { display: none; }
+}
+html.ql-theme-active .profile-details {
+  background: var(--ql-key-rest) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  & .profile-account-summary dd { font-weight: 550; font-variant-numeric: tabular-nums; }
+}
+
+/* 插件管理：页签有一枚可移动的亮面，状态和元数据不再层层套框。 */
+html.ql-theme-active .plugin-management-page {
+  --ql-plugin-danger: color-mix(in srgb, var(--ql-heart) 78%, var(--ql-text));
+
+  & .plugin-header-icon {
+    border-radius: 11px;
+    color: var(--ql-accent-strong);
+    background: linear-gradient(145deg, var(--ql-key-cap),
+      color-mix(in srgb, var(--ql-ridge-light) 22%, var(--ql-key-rest)));
+  }
+  & .plugin-header-copy h1 { font-size: 20px; font-weight: 700; line-height: 1.35; }
+  & .plugin-header-navigation .plugin-safe-mode-control {
+    padding-inline: 0;
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    & > svg { color: var(--ql-muted); }
+    &:has([aria-checked='true']) > svg { color: var(--ql-medal); }
+  }
+  & .plugin-view-tabs {
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--ql-muted) 10%, transparent);
+    --row-hover-bg: var(--ql-key-hover);
+    & .custom-tab-slider {
+      border-radius: 10px;
+      background: var(--ql-key-cap);
+      box-shadow: var(--ql-frost-control-shadow);
+    }
+    & .custom-tab-item { border-radius: 10px; color: var(--ql-muted); font-weight: 500; }
+    & .custom-tab-item.active { color: var(--ql-accent-strong); font-weight: 650; }
+    & .badge {
+      padding-inline: 3px;
+      background: transparent;
+      box-shadow: none;
+      color: inherit;
+      font: inherit;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  & .plugin-content-heading h2 { font-size: 15px; }
+  & .plugin-content-heading span { font-weight: 500; font-variant-numeric: tabular-nums; }
+  & .plugin-card-name { font-size: 15px; font-weight: 650; }
+  & .plugin-card-description { color: color-mix(in srgb, var(--ql-text) 23%, var(--ql-muted)); }
+  & .plugin-card-version { font-variant-numeric: tabular-nums; }
+  & .plugin-card-media:not(.has-icon) {
+    border-radius: 13px;
+    border-color: transparent;
+    background: linear-gradient(145deg, color-mix(in srgb, var(--plugin-accent) 16%, transparent),
+      color-mix(in srgb, var(--plugin-accent) 6%, transparent));
+  }
+  & .plugin-card-initial { color: color-mix(in srgb, var(--plugin-accent) 74%, var(--ql-text)); }
+  & .plugin-card.is-disabled { opacity: 1; }
+  & .plugin-card.is-disabled .plugin-card-media { opacity: .58; }
+  & .plugin-card.is-disabled .plugin-card-name { color: var(--ql-muted); }
+  & .plugin-feature-tags > .ui-tag {
+    color: var(--ql-muted);
+    font-weight: 500;
+    background: color-mix(in srgb, var(--ql-muted) 8%, transparent);
+    border-radius: 6px;
+    box-shadow: none;
+  }
+  & .plugin-status-badge {
+    padding-inline: 0;
+    gap: 6px;
+    color: var(--ql-muted);
+    font-weight: 500;
+    background: transparent;
+    box-shadow: none;
+    &::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ql-status-dot, currentColor);
+    }
+    &.is-active { color: var(--ql-accent-strong); --ql-status-dot: var(--ql-ridge-tint); }
+    &:is(.is-warning, .is-safe) { color: var(--ql-medal); --ql-status-dot: currentColor; }
+    &.is-error { color: var(--ql-plugin-danger); --ql-status-dot: currentColor; }
+  }
+  & .marketplace-stats { font-weight: 500; }
+  & .marketplace-stat-item {
+    background: transparent;
+    border-radius: 0;
+    & + .marketplace-stat-item { border-inline-start: 1px solid var(--ql-rule); }
+  }
+  & .marketplace-card.is-shared-target { outline: 2px solid var(--ql-accent); outline-offset: -2px; }
+  & .plugin-card-actions { border-top-color: var(--ql-rule); }
+  & .plugin-card-primary-actions button:is(.plugin-settings-btn, .plugin-share-btn, .ql-repo-action) {
+    gap: 4px;
+    border-radius: 10px !important;
+    border-color: transparent !important;
+    background: color-mix(in srgb, var(--ql-accent) 7%, var(--ql-key-rest)) !important;
+    color: var(--ql-text) !important;
+    box-shadow: none !important;
+    &:is(:hover, :focus-visible):enabled {
+      color: var(--ql-accent-strong) !important;
+      background: var(--ql-key-hover) !important;
+    }
+    &:active:enabled { background: var(--ql-pressed-bg) !important; }
+    &.is-unavailable { color: var(--ql-muted) !important; }
+  }
+  & .plugin-card-primary-actions .plugin-remove-btn {
+    background: transparent;
+    color: var(--ql-plugin-danger);
+    box-shadow: none;
+    &:is(:hover, :focus-visible):enabled { background: color-mix(in srgb, currentColor 9%, transparent); }
+    &:active:enabled { background: color-mix(in srgb, currentColor 15%, transparent); }
+  }
+  & .plugin-card-actions .plugin-card-failure-btn {
+    color: var(--ql-plugin-danger) !important;
+    &:is(.is-historical, .is-warning) { color: var(--ql-medal) !important; }
+    &:hover:enabled { background: color-mix(in srgb, currentColor 12%, transparent) !important; }
+  }
+}
+
 
 html.ql-theme-active :is(
     .drawer-panel,
@@ -3404,13 +2936,19 @@ html.ql-theme-active[data-ql-perf='on'] {
   --ql-blur-sm: none;
   --ql-blur-md: none;
   --ql-blur-lg: none;
+  --ql-fm-blur: none;
   --ql-player-blur: none;
 }
 
-/* 装饰层与呼吸动画完全退出合成。 */
+/* 性能模式不绘制额外的柔光。 */
 html.ql-theme-active[data-ql-perf='on'] :is(.ql-atmosphere, .ql-halo, .ql-wash) {
   display: none !important;
-  animation: none !important;
+}
+
+/* 续播卡堆的宿主滤镜是逐卡设置的，不经过主题的模糊变量。 */
+html.ql-theme-active[data-ql-perf='on'] .resume-deck .resume-card {
+  --surface-card-opacity: 100%;
+  backdrop-filter: none !important;
 }
 
 /* 不再模糊时，浮层必须自己遮住其后的文字。 */
@@ -3507,36 +3045,8 @@ html.ql-theme-active.dark[data-ql-tint='sky'] {
       color-mix(in srgb, var(--ql-accent) 6%, #122137) 52%,
       color-mix(in srgb, var(--ql-accent-2) 9%, #0f1b2f) 100%
     );
-  --ql-card-fill: color-mix(in srgb, var(--ql-accent) 6%, rgba(23, 38, 59, 0.90));
-  --ql-card-fill-hover: color-mix(in srgb, var(--ql-accent) 5%, rgba(25, 42, 66, 0.93));
-  --ql-frost-panel-surface:
-    linear-gradient(
-      152deg,
-      color-mix(in srgb, var(--ql-accent) 4%, rgba(25, 41, 65, calc(0.89 + var(--ql-fog-adjust)))) 0%,
-      color-mix(in srgb, var(--ql-accent) 6%, rgba(20, 36, 59, calc(0.86 + var(--ql-fog-adjust)))) 48%,
-      color-mix(in srgb, var(--ql-accent) 7%, rgba(17, 31, 52, calc(0.84 + var(--ql-fog-adjust)))) 100%
-    );
-  --ql-frost-card-surface:
-    linear-gradient(
-      152deg,
-      color-mix(in srgb, var(--ql-accent) 5%, rgba(26, 43, 68, calc(0.91 + var(--ql-fog-adjust)))) 0%,
-      color-mix(in srgb, var(--ql-accent) 7%, rgba(21, 38, 62, calc(0.89 + var(--ql-fog-adjust)))) 48%,
-      color-mix(in srgb, var(--ql-accent) 8%, rgba(18, 33, 55, calc(0.87 + var(--ql-fog-adjust)))) 100%
-    );
-  --ql-frost-card-surface-hover:
-    linear-gradient(
-      152deg,
-      color-mix(in srgb, var(--ql-accent) 5%, rgba(26, 44, 69, calc(0.94 + var(--ql-fog-adjust)))) 0%,
-      color-mix(in srgb, var(--ql-accent) 6%, rgba(21, 39, 63, calc(0.92 + var(--ql-fog-adjust)))) 48%,
-      color-mix(in srgb, var(--ql-accent) 7%, rgba(18, 34, 56, calc(0.90 + var(--ql-fog-adjust)))) 100%
-    );
-  --ql-frost-card-surface-active:
-    linear-gradient(
-      152deg,
-      color-mix(in srgb, var(--ql-accent) 8%, rgba(26, 44, 69, calc(0.92 + var(--ql-fog-adjust)))) 0%,
-      color-mix(in srgb, var(--ql-accent) 10%, rgba(21, 39, 63, calc(0.90 + var(--ql-fog-adjust)))) 50%,
-      color-mix(in srgb, var(--ql-accent) 11%, rgba(18, 34, 56, calc(0.88 + var(--ql-fog-adjust)))) 100%
-    );
+  --ql-sheet-light: 32 52 80;
+  --ql-sheet-shade: 17 31 51;
   --scrollbar-thumb-bg: rgba(174, 201, 236, 0.16);
   --scrollbar-thumb-bg-hover: rgba(174, 201, 236, 0.27);
   --scrollbar-thumb-bg-active: rgba(174, 201, 236, 0.36);
@@ -3624,6 +3134,21 @@ html.ql-theme-active.dark[data-ql-tint='sky'][data-ql-perf='on'] .sidebar {
   background: rgba(11, 22, 36, 0.76) !important;
 }
 
+/* 宿主已把箭头与面板裁成一个材质层，不在外层矩形上再做一次背景采样。 */
+html.ql-theme-active[data-ql-tint] .echo-popover-content.floating-surface-unified {
+  background: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  & > .floating-surface-material {
+    --shadow-elevated: var(--ql-elevation-3);
+  }
+}
+html.ql-theme-active[data-ql-perf='on'] .echo-popover-content.floating-surface-unified > .floating-surface-material {
+  --floating-surface-bg: var(--ql-update-surface);
+  --floating-surface-filter: none;
+}
+
 /* ── EchoMusic 2.3.4 新版界面适配 ────────────────────────────────────── */
 
 /*
@@ -3652,95 +3177,12 @@ html.ql-theme-active :is(.home-subtitle, .explore-subtitle) {
   color: var(--ql-muted) !important;
 }
 
-html.ql-theme-active .home-add-card {
-  border: 1px solid var(--ql-card-edge) !important;
-  border-radius: 12px !important;
-  color: color-mix(in srgb, var(--ql-accent-strong) 72%, var(--ql-muted)) !important;
-  background-color: transparent !important;
-  background-image: var(--ql-frost-card-surface) !important;
-  box-shadow: var(--ql-frost-control-shadow) !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  transition:
-    border-color 160ms ease,
-    color 160ms ease,
-    box-shadow 160ms ease,
-    transform 160ms ease !important;
-}
-
-html.ql-theme-active .home-add-card:hover {
-  border-color: color-mix(in srgb, var(--ql-accent) 26%, transparent) !important;
-  color: var(--ql-accent-strong) !important;
-  background-color: transparent !important;
-  background-image: var(--ql-frost-card-surface-hover) !important;
-  box-shadow: var(--ql-frost-control-shadow-hover) !important;
-}
-
-html.ql-theme-active .home-add-card:active {
-  background-image: var(--ql-frost-card-surface-active) !important;
-}
-
 html.ql-theme-active .explore-categories-entry {
   color: var(--ql-accent-strong) !important;
 }
 
 html.ql-theme-active .explore-categories-entry:hover {
   background: var(--ql-hover-bg) !important;
-}
-
-/* 2.3.4 首页推荐面板与推荐歌单分组使用更轻薄的大面积奶雾材质。 */
-html.ql-theme-active :is(.recommendation-panel, .playlist-collection-section) {
-  border: 1px solid var(--ql-panel-edge) !important;
-  border-radius: 18px !important;
-  background-color: transparent !important;
-  background-image: var(--ql-frost-panel-surface) !important;
-  box-shadow: var(--ql-panel-shadow) !important;
-}
-
-html.ql-theme-active.dark :is(.recommendation-panel, .playlist-collection-section, .style-recommend-panel) {
-  border-color: var(--ql-panel-edge) !important;
-  background-color: transparent !important;
-  background-image: var(--ql-frost-panel-surface) !important;
-  box-shadow: var(--ql-panel-shadow) !important;
-}
-
-html.ql-theme-active .recommendation-panel button[aria-label='播放'][style] {
-  color: var(--ql-accent-strong) !important;
-  background: color-mix(in srgb, var(--ql-accent) 13%, transparent) !important;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ql-accent) 10%, transparent) !important;
-}
-
-html.ql-theme-active .recommendation-panel button[aria-label='播放'][style]:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--ql-accent) 20%, transparent) !important;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ql-accent) 18%, transparent) !important;
-}
-
-html.ql-theme-active .recommendation-panel h3 + span {
-  color: var(--ql-accent-strong) !important;
-  background: color-mix(in srgb, var(--ql-accent) 11%, transparent) !important;
-}
-
-html.ql-theme-active .recommendation-panel button[aria-expanded] {
-  border-color: color-mix(in srgb, var(--ql-accent) 18%, transparent) !important;
-  color: var(--ql-accent-strong) !important;
-  background: color-mix(in srgb, var(--ql-accent) 8%, transparent) !important;
-}
-
-html.ql-theme-active .recommendation-panel button[aria-expanded]:hover {
-  background: color-mix(in srgb, var(--ql-accent) 14%, transparent) !important;
-}
-
-html.ql-theme-active .recommendation-panel button[aria-label='更多']:hover {
-  color: var(--ql-accent-strong) !important;
-}
-
-html.ql-theme-active .recommendation-panel .recommendation-song-row {
-  border-radius: 12px !important;
-}
-
-html.ql-theme-active .recommendation-panel .recommendation-song-row:hover {
-  background: var(--ql-hover-bg) !important;
-  box-shadow: var(--ql-hover-ring) !important;
 }
 
 html.ql-theme-active .recommendation-panel button[aria-label='收藏'] svg {
@@ -4107,27 +3549,94 @@ html.ql-theme-active .home-subtitle {
   line-height: 18px;
 }
 
+/* 推荐标题和实际操作在同一条基线上；只有播放用切面实形。 */
 html.ql-theme-active .recommendation-panel h3 {
   color: var(--ql-text);
   font-size: 17px;
   font-weight: 700;
   letter-spacing: .01em;
 }
-
+html.ql-theme-active .recommendation-panel h3 + span {
+  color: var(--ql-muted) !important;
+  background: var(--ql-key-wash) !important;
+  font-variant-numeric: tabular-nums;
+}
+html.ql-theme-active .recommendation-panel h3 ~ button[aria-label='播放'] {
+  --ql-ridge-size: 17px;
+  color: var(--ql-accent-strong) !important;
+  background: var(--ql-key-wash) !important;
+  border-radius: 10px;
+  transition: background-color 140ms ease, box-shadow 140ms ease;
+  &:is(:hover, :focus-visible):enabled {
+    background: var(--ql-key-tint) !important;
+    box-shadow: var(--ql-frost-control-shadow);
+  }
+  &:active:enabled { background: var(--ql-pressed-bg) !important; box-shadow: none; }
+}
 html.ql-theme-active .recommendation-panel button[aria-label='更多'] {
   font-size: 12px;
   font-weight: 500;
   color: var(--ql-muted);
+  border-radius: 8px;
+  padding: 5px 7px;
+  &:is(:hover, :focus-visible):enabled {
+    color: var(--ql-accent-strong) !important;
+    background: var(--ql-key-wash);
+  }
+}
+html.ql-theme-active .recommendation-panel button[aria-expanded] {
+  border-color: transparent !important;
+  color: var(--ql-accent-strong) !important;
+  background: var(--ql-key-wash) !important;
+  &:is([aria-expanded='true'], :hover:enabled) { background: var(--ql-accent-soft) !important; }
 }
 
+/* 日推内页：五线只留在页眉空白处，内容区不放图案、描边或常驻底。 */
+html.ql-theme-active .recommendation-panel[data-card='daily'] {
+  position: relative;
+  isolation: isolate;
+  background-image:
+    radial-gradient(ellipse 68% 88px at 83% 0%, var(--ql-key-wash), transparent),
+    var(--ql-frost-panel-surface) !important;
+}
+@media (min-width: 940px) {
+  html.ql-theme-active[data-ql-perf='off'] .recommendation-panel[data-card='daily']::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    top: 0;
+    right: 8%;
+    width: 37%;
+    height: 60px;
+    opacity: calc(var(--ql-glow-alpha) * .55);
+    background: linear-gradient(90deg, transparent, var(--ql-ridge-light) 45%, var(--ql-ridge-mid) 69%, transparent);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 60' preserveAspectRatio='none' fill='none' stroke='black' stroke-width='.8'%3E%3Cpath d='M0 36C71 36 82 6 134 27S204 49 242 20S277 8 300 13M0 37C71 37 84 12 134 29S201 45 242 24S277 11 300 14M0 38C71 38 86 18 134 31S198 41 242 28S277 14 300 15M0 39C71 39 88 24 134 33S195 37 242 32S277 17 300 16M0 40C71 40 90 30 134 35S192 33 242 36S277 20 300 17'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  }
+}
+html.ql-theme-active .recommendation-panel .recommendation-song-row {
+  border-radius: 14px !important;
+  &:is(:hover, :focus-within) {
+    background: var(--ql-key-wash) !important;
+    box-shadow: none !important;
+  }
+  &:active { background: var(--ql-accent-soft) !important; }
+  & > .relative.overflow-hidden:first-child {
+    border-radius: 11px;
+    box-shadow: var(--ql-frost-control-shadow);
+  }
+  & button:is([aria-label='收藏'], [aria-label='取消收藏']):is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--ql-heart) 10%, transparent);
+  }
+}
 html.ql-theme-active .recommendation-panel[data-card='daily'] > .flex-col {
   padding-inline: clamp(14px, 2vw, 20px);
-  gap: 10px;
+  gap: 12px;
 }
 
 /* 让日期、首数、播放键直接在同一行排版。日期保留原始文本，窄窗可换行。 */
 html.ql-theme-active .recommendation-panel[data-card='daily'] > .flex-col > .flex:first-child {
-  align-items: baseline;
+  align-items: center;
 }
 
 html.ql-theme-active .recommendation-panel[data-card='daily'] > .flex-col > .flex:first-child > .flex-col {
@@ -4147,7 +3656,7 @@ html.ql-theme-active .recommendation-panel[data-card='daily'] h3 + span {
   background: none !important;
   color: var(--ql-muted) !important;
   font-size: 12px;
-  font-weight: 400;
+  font-variant-numeric: tabular-nums;
 }
 
 html.ql-theme-active .recommendation-panel[data-card='daily'] h3 + span::after { content: ' 首'; }
@@ -4202,6 +3711,10 @@ html.ql-theme-active .recommendation-song-row .row-play-btn:focus-visible {
 html.ql-theme-active {
   --ql-medal: #965909;
   --ql-play-key: color-mix(in srgb, var(--ql-accent) 74%, #004c43);
+  --ql-ridge-light: #36c5a0;
+  --ql-ridge-mid: #15977e;
+  --ql-ridge-deep: #006555;
+  --ql-ridge-tint: #118c71;
   --ql-fm-horizon: #d7f6ef;
   --ql-fm-center: #eefef9bf;
   --ql-fm-fog: #fcfeffef;
@@ -4216,9 +3729,14 @@ html.ql-theme-active {
 }
 
 html.ql-theme-active:not(.dark)[data-ql-tint='sky'] {
+  --ql-sheet-shade: 240 247 255;
   --ql-text: #142f47;
   --ql-muted: #4d637a;
   --ql-play-key: color-mix(in srgb, var(--ql-accent) 73%, #0144c6);
+  --ql-ridge-light: #4caef5;
+  --ql-ridge-mid: #3579dc;
+  --ql-ridge-deep: #164caa;
+  --ql-ridge-tint: #2874d9;
   --ql-fm-horizon: #dbeeff;
   --ql-fm-center: #f1fbffba;
   --ql-fm-glass: #e9f4ff82;
@@ -4227,6 +3745,10 @@ html.ql-theme-active:not(.dark)[data-ql-tint='sky'] {
 html.ql-theme-active.dark {
   --ql-medal: #ffcf77;
   --ql-play-key: var(--ql-accent);
+  --ql-ridge-light: #c3ffe6;
+  --ql-ridge-mid: #78e2bf;
+  --ql-ridge-deep: #3bb29e;
+  --ql-ridge-tint: #78e2c0;
   --ql-fm-horizon: #20484e;
   --ql-fm-center: #123639;
   --ql-fm-fog: #163238;
@@ -4239,6 +3761,10 @@ html.ql-theme-active.dark {
 }
 
 html.ql-theme-active.dark[data-ql-tint='sky'] {
+  --ql-ridge-light: #ceeaff;
+  --ql-ridge-mid: #80c5ff;
+  --ql-ridge-deep: #6599ef;
+  --ql-ridge-tint: #8eccff;
   --ql-fm-horizon: #214266;
   --ql-fm-center: #163253fa;
   --ql-fm-fog: #20354fe6;
@@ -4283,21 +3809,66 @@ html.ql-theme-active .player-bar .player-bar-center .echo-slider-range {
   background: var(--ql-play-key) !important;
 }
 
+/* 岚声：所有明确的播放入口共用切面。仅播放器与 FM 根据各自状态变为暂停。 */
+html.ql-theme-active {
+  --ql-ridge-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M6 7.3C6 3.1 8.45 1.55 12.06 3.51L30.1 13.57C34.58 16.05 34.58 19.95 30.1 22.43L12.06 32.49C8.45 34.45 6 32.9 6 28.7Z'/%3E%3C/svg%3E");
+}
+
 html.ql-theme-active .player-bar button.player-toggle,
 html.ql-theme-active .radio-hero .radio-play {
-  background: var(--ql-play-key) !important;
-  color: var(--ql-on-primary) !important;
+  --ql-ridge-size: 24px;
+  background: transparent !important;
+  color: var(--ql-ridge-tint) !important;
+  border-color: transparent !important;
   box-shadow: none !important;
+  scale: 1 !important;
 }
 
-html.ql-theme-active .player-bar button.player-toggle svg,
-html.ql-theme-active .radio-hero .radio-play svg {
-  color: var(--ql-on-primary) !important;
+/* 独立 FM 的播放键没有 aria-label；两处当前唱片的操作名都由 isPersonalFmPlaying 决定。
+   不用全局播放状态，也不等待换盘过渡结束后才出现的 is-spinning。 */
+html.ql-theme-active .player-bar button.player-toggle[aria-label='暂停'],
+html.ql-theme-active .radio-hero .radio-play[aria-label='暂停私人 FM']:not(.is-loading, [aria-busy='true']),
+html.ql-theme-active .radio-hero:has(.radio-disc.is-current:not(.fm-disc-leave-active) > .radio-vinyl[aria-label^='暂停 '])
+  .radio-play:not([aria-label], .is-loading, [aria-busy='true']) {
+  --ql-ridge-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M6.5 7a3.85 3.85 0 0 1 7.7 0v22a3.85 3.85 0 0 1-7.7 0ZM21.8 7a3.85 3.85 0 0 1 7.7 0v22a3.85 3.85 0 0 1-7.7 0Z'/%3E%3C/svg%3E");
+  --ql-wave-motion: ql-fm-pulse;
+  --ql-wave-color: var(--ql-ridge-tint);
+  --ql-wave-opacity: 1;
 }
 
-html.ql-theme-active .player-bar button.player-toggle:hover:not(:disabled),
-html.ql-theme-active .radio-hero .radio-play:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--ql-play-key) 90%, var(--ql-text)) !important;
+@media (forced-colors: none) {
+  html.ql-theme-active :is(
+    .player-bar button.player-toggle:is([aria-label='播放'], [aria-label='暂停']),
+    .radio-hero button.radio-play,
+    .action-row-wrap > button.action-btn.primary,
+    .batch-actions > button.batch-action.primary,
+    .sliver-collapsed-actions > button.action-icon.text-primary-text,
+    button.free-listen-btn.echo-button-soft-primary,
+    .recommendation-panel h3 ~ button[aria-label='播放']
+  ):not(.is-loading, [aria-busy='true']) > svg {
+    width: var(--ql-ridge-size, 18px) !important;
+    height: var(--ql-ridge-size, 18px) !important;
+    margin: 0 !important;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M2 17C10 12 17.5 22 24 21L35 33V36H2Z' fill='%23002363' opacity='.14'/%3E%3Cpath d='M1 26C16 29 20 11 36 15V37H1Z' fill='%23d5fcff' fill-opacity='.13' stroke='%23d5fcff' stroke-opacity='.75' stroke-width='1.05'/%3E%3Cpath d='M0 30C12 25 18 34 35 19V37H0Z' fill='%23002556' opacity='.18'/%3E%3C/svg%3E") center / contain no-repeat,
+      linear-gradient(149deg, var(--ql-ridge-light) 8%, var(--ql-ridge-mid) 64%, var(--ql-ridge-deep) 94%);
+    mask: var(--ql-ridge-shape) center / contain no-repeat;
+    pointer-events: none;
+
+    & > * { visibility: hidden; }
+  }
+}
+
+html.ql-theme-active .player-bar button.player-toggle:not(:disabled, .is-loading, [aria-busy='true']):is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--ql-ridge-tint) 10%, transparent) !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.ql-theme-active :is(.player-bar button.player-toggle, .radio-hero button.radio-play):not(:disabled, .is-loading, [aria-busy='true']) {
+    & > svg { transition: scale .18s cubic-bezier(.2, .7, .25, 1); }
+    &:hover > svg { scale: 1.065; }
+    &:active > svg { scale: .94; transition-duration: 70ms; }
+  }
 }
 
 html.ql-theme-active[data-ql-tint='mint'] {
@@ -4400,12 +3971,20 @@ html.ql-theme-active .radio-hero .radio-card {
   border-radius: 18px !important;
   background: linear-gradient(100deg, #fffffffa, #f8fcfff0 50%, var(--ql-fm-glass)) !important;
   box-shadow: var(--ql-fm-shadow) !important;
-  -webkit-backdrop-filter: var(--ql-blur-sm);
-  backdrop-filter: var(--ql-blur-sm);
+  /* 静止时使用原有磨砂；播放时改用唱片自己的雾面小样，避免每帧重算整张卡。 */
+  -webkit-backdrop-filter: var(--ql-fm-blur);
+  backdrop-filter: var(--ql-fm-blur);
 }
 
 html.ql-theme-active.dark .radio-hero .radio-card {
   background: linear-gradient(103deg, var(--ql-fm-fog), color-mix(in srgb, var(--ql-fm-fog) 72%, transparent) 65%, var(--ql-fm-glass)) !important;
+}
+
+html.ql-theme-active .radio-hero:has(
+  .radio-play[aria-label='暂停私人 FM'],
+  .radio-disc.is-current:not(.fm-disc-leave-active) > button.radio-vinyl[aria-label^='暂停 ']
+) .radio-card {
+  --ql-fm-blur: none;
 }
 
 html.ql-theme-active .radio-hero .radio-mode-switch {
@@ -4481,13 +4060,83 @@ html.ql-theme-active .radio-subtitle[data-ql-song]::after {
 }
 
 html.ql-theme-active .radio-card .radio-footer { margin-top: 8px; }
-html.ql-theme-active .radio-card .radio-bars span {
-  background: var(--ql-accent-strong) !important;
-  opacity: .6;
+
+/* 旧波形是不可点的装饰。把新波形和符号都绘在同一个原生播放键内，
+   留出“不喜欢”的独立热区；卡片变窄时先让波形收缩。 */
+html.ql-theme-active .radio-hero .radio-footer > .radio-bars { display: none; }
+html.ql-theme-active .radio-hero .radio-actions {
+  width: 100%;
+  min-width: 0;
+  justify-content: space-between;
 }
 
-html.ql-theme-active .radio-bars span:nth-child(3n) { opacity: .3; }
-html.ql-theme-active .radio-bars span:nth-child(4n+2) { opacity: .85; }
+html.ql-theme-active .radio-hero .radio-play {
+  --ql-ridge-size: 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--ql-ridge-size);
+  place-items: center;
+  column-gap: 12px;
+  flex: 0 1 156px;
+  min-width: 62px;
+  box-sizing: border-box;
+  padding: 0 10px 0 8px;
+  border-block: 4px solid transparent;
+  border-radius: 15px / 19px;
+
+  & > :is(svg, .radio-play-spinner) { grid-area: 1 / 2; }
+
+  & > .radio-play-spinner {
+    border-color: color-mix(in srgb, currentColor 25%, transparent);
+    border-top-color: currentColor;
+  }
+
+  &:is(.is-loading, [aria-busy='true']) { --ql-wave-opacity: .4; }
+
+  &:not(:disabled, .is-loading, [aria-busy='true']):is(:hover, :focus-visible) {
+    --ql-wave-color: var(--ql-ridge-tint);
+    --ql-wave-opacity: 1;
+    background: linear-gradient(105deg, transparent,
+      color-mix(in srgb, var(--ql-ridge-tint) 7%, transparent) 42%,
+      color-mix(in srgb, var(--ql-ridge-tint) 12%, transparent)) padding-box !important;
+  }
+
+  /* 两组交错的圆头声纹共用一个网格位置，只动这两层，不逐帧改 DOM。 */
+  &::before,
+  &::after {
+    content: '';
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 26px;
+    pointer-events: none;
+    background: var(--ql-wave-color, var(--ql-accent));
+    opacity: var(--ql-wave-opacity, .8);
+    mask: var(--ql-wave-bars) center / 100% 100% no-repeat,
+      linear-gradient(90deg, #0002, #000b 32%, #000 55% 78%, #0006);
+    mask-composite: intersect;
+  }
+
+  &::before {
+    --ql-wave-bars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 94 26' preserveAspectRatio='none'%3E%3Cpath stroke='black' stroke-width='2.6' stroke-linecap='round' d='M1.5 12.3v1.4M12.2 7.3v11.4M22.9 11.3v3.4M33.6 5.3v15.4M44.3 8.3v9.4M55 9.8v6.4M65.7 7.8v10.4M76.4 9.8v6.4M87.1 11.3v3.4'/%3E%3C/svg%3E");
+  }
+  &::after {
+    --ql-wave-bars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 94 26' preserveAspectRatio='none'%3E%3Cpath stroke='black' stroke-width='2.6' stroke-linecap='round' d='M6.85 10.3v5.4M17.55 9.3v7.4M28.25 8.3v9.4M38.95 2.8v20.4M49.65 11.3v3.4M60.35 5.8v14.4M71.05 11.8v2.4M81.75 7.8v10.4M92.45 12.8v.4'/%3E%3C/svg%3E");
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.ql-theme-active[data-ql-perf='off'] .radio-hero .radio-play:not(:disabled, .is-loading, [aria-busy='true']) {
+    &::before { animation: var(--ql-wave-motion, none) .8s steps(4, end) infinite alternate; }
+    &::after { animation: var(--ql-wave-motion, none) .6s -.2666667s steps(3, end) infinite alternate; }
+  }
+}
+
+@keyframes ql-fm-pulse {
+  0% { transform: scaleY(.48); }
+  33.3333% { transform: scaleY(1.08); }
+  66.6667% { transform: scaleY(.76); }
+  100% { transform: scaleY(1.18); }
+}
+
 html.ql-theme-active .radio-hero .radio-dislike {
   color: var(--ql-muted) !important;
   background: transparent !important;
@@ -4504,10 +4153,62 @@ html.ql-theme-active .radio-hero .radio-vinyl {
   box-shadow: var(--ql-disc-shadow);
 }
 
-html.ql-theme-active .radio-hero .radio-disc.is-current .radio-vinyl {
-  background: linear-gradient(135deg, var(--ql-fm-disc), var(--ql-play-key), var(--ql-fm-disc));
+/* 外壳保留静止的光源、投影与宿主 hover。把 6px 唱片边移入旋转层，
+ * 封面仍为 162px，暂停时外缘回到和候选唱片完全相同的底色。 */
+html.ql-theme-active .radio-hero button.radio-vinyl { padding: 0; }
+
+/* 只有卡片遮住的左半张需要雾化。外层固定分界，内部小样跟随原盘旋转。 */
+html.ql-theme-active .radio-hero .ql-fm-haze {
+  position: absolute;
+  inset: -12px 50% -12px -12px;
+  pointer-events: none;
+  visibility: hidden;
+  overflow: clip;
+
+  & > canvas {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: auto;
+    height: calc(100% - 24px);
+    max-width: none;
+    border-radius: 50%;
+    background: var(--ql-fm-fog);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(100% 50% at right center, transparent 72%,
+      color-mix(in srgb, var(--ql-fm-fog) 75%, var(--ql-play-key)) 88%, transparent 100%);
+  }
+}
+
+html.ql-theme-active[data-ql-perf='off'] .radio-hero .radio-disc.is-current:not(
+  .fm-disc-leave-active, .fm-disc-move, .fm-disc-enter-active
+) > button.radio-vinyl[aria-label^='暂停 '] > .ql-fm-haze {
+  visibility: visible;
+}
+
+html.ql-theme-active .radio-hero .radio-vinyl-core {
+  box-sizing: border-box;
+  padding: 6px;
+  animation: none !important;
+  will-change: auto;
+  transform: none;
+}
+
+/* .is-current 也代表待机首张；切歌时宿主会短暂保留旧的 .is-spinning。
+ * 两个 FM 入口都以唱片按钮的「暂停 曲名」表示当前队列和曲目确实在播放。 */
+html.ql-theme-active .radio-hero .radio-disc.is-current:not(.fm-disc-leave-active)
+  > button.radio-vinyl[aria-label^='暂停 ']:has(> .radio-vinyl-core.is-spinning) {
   box-shadow: var(--ql-disc-current);
-  scale: 1.08;
+  --ql-disc-motion: running;
+
+  & > .radio-vinyl-core {
+    background: linear-gradient(135deg, var(--ql-fm-disc), var(--ql-play-key), var(--ql-fm-disc));
+  }
 }
 
 html.ql-theme-active .radio-vinyl .cover-container { box-shadow: none !important; }
@@ -4519,29 +4220,32 @@ html.ql-theme-active[data-ql-perf='on'] {
   --ql-disc-current: none;
 }
 
-html.ql-theme-active[data-ql-perf='on'] .radio-hero .radio-vinyl-core {
-  animation: none !important;
-  will-change: auto;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html.ql-theme-active .radio-hero .radio-vinyl-core { animation: none !important; }
-}
-
+/* 每圈仍是 18 秒。盘面每秒 30 步，声纹每秒 15 步，不跟随高刷屏持续满帧合成。
+   保留同一首歌的暂停角度；独立 rotate 不参与宿主的换位、离场与 transform 回正。 */
 @media (prefers-reduced-motion: no-preference) {
+  html.ql-theme-active[data-ql-perf='off'] .radio-hero .radio-disc.is-current .ql-fm-haze > canvas,
   html.ql-theme-active[data-ql-perf='off'] .radio-hero .radio-disc.is-current .radio-vinyl-core {
-    animation: ql-fm-vinyl-spin 18s linear infinite paused !important;
+    animation: ql-fm-vinyl-spin 18s steps(540, end) infinite paused !important;
+    animation-play-state: var(--ql-disc-motion, paused) !important;
     transform-origin: center;
   }
 
-  html.ql-theme-active[data-ql-perf='off'] .radio-hero .radio-disc.is-current .radio-vinyl-core.is-spinning {
-    animation-play-state: running !important;
+  /* 歌词页是盖在主界面上的，几何上 FM 仍在视口内。只在完全遮住时冻结，
+     和离屏一样保留相位，不接管宿主的加载、换曲与歌词转场。 */
+  html.ql-theme-active[data-ql-perf='off'] [data-ql-fm-sleep] .radio-hero,
+  html.ql-theme-active[data-ql-perf='off'] body:has(> .lyric-overlay-host:not([data-entering], [data-leaving])) .main-layout .radio-hero {
+    & .radio-disc.is-current .radio-vinyl-core,
+    & .radio-disc.is-current .ql-fm-haze > canvas,
+    & .radio-play::before,
+    & .radio-play::after {
+      animation-play-state: paused !important;
+    }
   }
 }
 
 @keyframes ql-fm-vinyl-spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from { rotate: 0deg; }
+  to { rotate: 360deg; }
 }
 
 /* 媒体网格沿用宿主的封面比例、边框占位与行高。仅歌单保留完整的雾面卡。 */
@@ -5724,9 +5428,9 @@ html.ql-theme-active .ql-appearance .ql-link-button {
   min-height: 34px;
   box-sizing: border-box;
   padding: 0 14px;
-  border: 1px solid var(--ql-field-line);
-  border-radius: 999px;
-  background: var(--ql-field-bg);
+  border: 1px solid var(--ql-key-edge);
+  border-radius: 11px;
+  background: var(--ql-key-rest);
   color: var(--ql-text);
   font-size: 13px;
   font-weight: 600;
@@ -5740,25 +5444,273 @@ html.ql-theme-active .ql-appearance .ql-link-button {
 }
 
 html.ql-theme-active .ql-appearance .ql-link-button-primary {
-  border-color: color-mix(in srgb, var(--ql-accent) 25%, transparent);
-  background: color-mix(in srgb, var(--ql-accent) 11%, transparent);
-  color: var(--ql-accent-strong);
+  border-color: transparent;
+  background: var(--ql-key-tint);
+  color: var(--ql-key-ink);
 }
 
 html.ql-theme-active .ql-appearance .ql-link-button:hover {
-  border-color: var(--ql-line-strong);
-  background: var(--ql-hover-bg);
+  border-color: var(--ql-key-edge);
+  background: var(--ql-key-hover);
   color: var(--ql-accent-strong) !important;
-  box-shadow: var(--ql-hover-ring);
+  box-shadow: var(--ql-frost-control-shadow);
   text-decoration: none;
 }
 
 html.ql-theme-active .ql-appearance .ql-link-button-primary:hover {
-  border-color: color-mix(in srgb, var(--ql-accent) 34%, transparent);
-  background: color-mix(in srgb, var(--ql-accent) 17%, transparent);
+  border-color: transparent;
+  background: color-mix(in srgb, var(--ql-ridge-light) 37%, var(--ql-key-cap));
 }
 
 html.ql-theme-active .ql-appearance .ql-link-button:focus-visible {
   outline: 2px solid var(--ql-accent-strong);
   outline-offset: 2px;
+}
+
+/* ── 入口与配置面板 ──────────────────────────────────────────────────────
+ * 宿主在浮层内部重新计算控件底色。只在有配置列表的面板接回主题，
+ * 不改变其它弹窗、歌词、右键菜单。管理推荐至少有一行原生可排序项。
+ */
+html.ql-theme-active :is(
+    .dialog-content:is(
+      .shortcut-picker, .import-playlist-dialog, .cloud-upload-dialog,
+      .listening-preferences-dialog, .account-switcher-dialog, .task-panel-dialog,
+      .playlist-order-dialog
+    ),
+    .dialog-content:has([data-card-key] > button[data-card-action]),
+    .echo-popover-content.sidebar-layout-popover
+  ) {
+  --ql-choice-ink: color-mix(in srgb, var(--ql-accent-strong) 65%, var(--ql-text));
+  --ql-choice-tint: color-mix(in srgb, var(--ql-accent) 10%, transparent);
+  --control-muted-bg: var(--ql-mica-control);
+  --control-hover-bg: color-mix(in srgb, var(--ql-accent) 8%, var(--ql-mica-control));
+  --control-active-bg: color-mix(in srgb, var(--ql-accent) 15%, var(--ql-update-surface));
+  --control-border: var(--ql-hairline);
+  --row-hover-bg: var(--control-hover-bg);
+  --field-bg: var(--ql-field-bg);
+  --field-hover-bg: var(--ql-field-bg-hover);
+  /* 让封面和暗色遮罩不再透过控件；只在标题附近留一点本色的光。 */
+  background:
+    radial-gradient(110% 250px at 0 0, var(--ql-choice-tint), transparent 78%),
+    color-mix(in srgb, var(--ql-accent) 3%, var(--ql-update-surface)) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html.ql-theme-active :is(
+    .shortcut-picker .shortcut-reset,
+    .sidebar-layout-popover .sidebar-layout-reset,
+    .dialog-content:has([data-card-key] > button[data-card-action]) .dialog-body > div > div > button
+  ) {
+  min-height: 28px;
+  height: auto;
+  padding: 5px 11px;
+  border: 0 !important;
+  border-radius: var(--radius-control) !important;
+  box-shadow: none !important;
+  background: var(--ql-choice-tint) !important;
+  color: var(--ql-choice-ink) !important;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  &:enabled:hover { background: var(--control-active-bg) !important; }
+  &:focus-visible {
+    outline: 2px solid var(--ql-accent-strong);
+    outline-offset: -2px;
+  }
+}
+
+/* 快捷入口是整块可点的多选项；艺人头像、歌单封面与功能图标使用同一套状态。 */
+html.ql-theme-active .shortcut-picker {
+  & :is(.shortcut-functions-heading h3, .shortcut-picker-section h3) {
+    color: var(--ql-text);
+    font-size: 15px;
+    font-weight: 650;
+  }
+  & :is(.shortcut-candidates, .shortcut-artists, .shortcut-playlists) > button {
+    background: var(--control-muted-bg);
+    color: var(--ql-text);
+    outline: 1px solid var(--ql-hairline);
+    outline-offset: -1px;
+    transition: background-color 140ms ease, outline-color 140ms ease;
+
+    & > :is(svg:last-child, .shortcut-resource-action) {
+      flex: none;
+      box-sizing: border-box;
+      width: 22px;
+      height: 22px;
+      padding: 3px;
+      border-radius: 50%;
+      background: var(--ql-choice-tint);
+      color: var(--ql-choice-ink);
+    }
+    &[aria-pressed='true'] {
+      background: var(--control-active-bg);
+      color: var(--ql-choice-ink);
+      font-weight: 600;
+      outline-color: var(--ql-selected-line);
+      & > :is(svg:last-child, .shortcut-resource-action) {
+        background: var(--ql-mica-control);
+        color: var(--ql-muted);
+      }
+    }
+    &:enabled:hover {
+      background: var(--control-hover-bg);
+      outline-color: var(--ql-selected-line);
+    }
+    &[aria-pressed='true']:enabled:hover,
+    &:enabled:active {
+      background: color-mix(in srgb, var(--ql-accent) 21%, var(--ql-update-surface));
+    }
+    &:focus-visible {
+      outline: 2px solid var(--ql-accent-strong);
+      outline-offset: -2px;
+    }
+    &:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+  }
+  & .shortcut-picker-empty {
+    color: var(--ql-muted);
+  }
+}
+
+/* 已选项可以整行拖动，候选项只有加号可以点击。保留宿主滚动和拖动的几何数据。 */
+html.ql-theme-active .dialog-content:has([data-card-key] > button[data-card-action]) {
+  & .dialog-body > div {
+    gap: 12px;
+  }
+  & .dialog-body > div > p {
+    color: var(--ql-muted);
+    line-height: 1.6;
+  }
+  & .dialog-body > div > div > span {
+    color: var(--ql-text);
+    font-size: 15px;
+    font-weight: 650;
+  }
+  & [data-card-key] {
+    background: var(--control-muted-bg);
+    outline: 1px solid var(--ql-hairline);
+    outline-offset: -1px;
+    &::after {
+      content: '';
+      flex: 0 0 10px;
+      height: 16px;
+      /* 六个实心圆共享同一张矢量蒙版，避免 5px 渐变平铺时退化成十字。 */
+      background-color: var(--ql-muted);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 16'%3E%3Ccircle cx='2' cy='2' r='1.5'/%3E%3Ccircle cx='8' cy='2' r='1.5'/%3E%3Ccircle cx='2' cy='8' r='1.5'/%3E%3Ccircle cx='8' cy='8' r='1.5'/%3E%3Ccircle cx='2' cy='14' r='1.5'/%3E%3Ccircle cx='8' cy='14' r='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
+      opacity: .63;
+      pointer-events: none;
+    }
+    &:is(:hover, :focus-within) {
+      background: var(--control-hover-bg);
+      outline-color: var(--ql-line);
+    }
+    &.sortable-chosen {
+      background: var(--control-active-bg);
+      outline-color: var(--ql-selected-line);
+    }
+  }
+  & div:has(> button[title='添加推荐']) {
+    background: transparent;
+    &:is(:hover, :focus-within) { background: var(--control-hover-bg); }
+  }
+  & button:is([data-card-action], [title='添加推荐']) {
+    background: var(--ql-choice-tint);
+    color: var(--ql-choice-ink);
+    &:enabled:hover {
+      background: var(--ql-accent-strong);
+      color: var(--ql-on-primary);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--ql-accent-strong);
+      outline-offset: 1px;
+    }
+  }
+  & button[data-card-action] {
+    /* 把握柄放在减号左侧，让上下两组的语义图标与标题对齐。 */
+    order: 1;
+    background: color-mix(in srgb, var(--ql-muted) 9%, transparent);
+    color: var(--ql-muted);
+    &:enabled:hover {
+      background: var(--control-danger-hover-bg);
+      color: var(--control-danger-text);
+    }
+  }
+}
+
+/* 导入、云盘和偏好：经过另一选项时，当前选择仍要一眼可辨。 */
+html.ql-theme-active :is(.import-playlist-dialog, .cloud-upload-dialog, .listening-preferences-dialog) {
+  & .preferences-card { background: transparent; }
+  & :is(.import-mode-card, .cloud-upload-option, .preference-tag) {
+    border-color: var(--ql-hairline);
+    &:enabled:hover:not(.is-active, [aria-pressed='true']) {
+      background: var(--control-hover-bg);
+      border-color: var(--ql-line);
+      color: var(--ql-text);
+    }
+    &:is(.is-active, [aria-pressed='true']) {
+      background: var(--control-active-bg);
+      border-color: var(--ql-selected-line);
+      color: var(--ql-choice-ink);
+      & strong { color: inherit; }
+    }
+    &:focus-visible {
+      outline: 2px solid var(--ql-accent-strong);
+      outline-offset: -2px;
+    }
+  }
+  & :is(.import-textarea, .cloud-manual-input) {
+    background: var(--field-bg);
+    border-color: var(--ql-field-line);
+    &:focus {
+      background: var(--field-hover-bg);
+      border-color: var(--ql-accent-strong);
+    }
+  }
+  & .cloud-upload-option-icon {
+    background: var(--ql-choice-tint);
+    color: var(--ql-choice-ink);
+  }
+}
+
+/* 下面几组是信息行或拖动项，不给整行添加点击反馈。 */
+html.ql-theme-active .account-switcher-dialog .saved-account.is-current .saved-account-name strong,
+html.ql-theme-active .playlist-order-dialog .order-row.selected .order-number {
+  color: var(--ql-choice-ink);
+}
+html.ql-theme-active .task-panel-dialog :is(.task-icon, .task-empty-icon) {
+  background: var(--ql-choice-tint);
+  color: var(--ql-choice-ink);
+}
+html.ql-theme-active .playlist-order-dialog {
+  & .order-row.selected { background: var(--control-active-bg); }
+  & .order-drag-preview {
+    background: var(--ql-update-surface);
+    border-color: var(--ql-selected-line);
+  }
+}
+html.ql-theme-active .sidebar-layout-popover {
+  & .sidebar-layout-section {
+    background: var(--control-muted-bg);
+    box-shadow: none;
+    outline: 1px solid var(--ql-hairline);
+    outline-offset: -1px;
+  }
+  & :is(.sidebar-layout-section, .sidebar-layout-item-row).is-hidden {
+    color: var(--ql-muted);
+    background: transparent;
+  }
+  & :is(.sidebar-layout-item-handle, .sidebar-layout-section-handle) {
+    background: transparent;
+  }
+  & :is(.sidebar-layout-item-row, .sidebar-layout-icon-button):hover {
+    background: var(--control-hover-bg);
+  }
+  & :is(.sidebar-layout-icon-button.active, .sidebar-layout-sort-chosen) {
+    color: var(--ql-choice-ink);
+    background: var(--control-active-bg);
+  }
 }
