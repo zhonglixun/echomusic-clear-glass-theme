@@ -166,7 +166,7 @@ test("choice panels use local surfaces and keep native selection and sorting sem
   assert.ok(controls.includes(manager));
   for (const host of [".shortcut-picker", ".sidebar-layout-popover", ".import-playlist-dialog",
     ".listening-preferences-dialog", ".cloud-upload-dialog", ".account-switcher-dialog",
-    ".task-panel-dialog", ".playlist-order-dialog"]) {
+    ".task-panel-dialog", ".playlist-order-dialog", ".favorite-classification-dialog"]) {
     assert.ok(controls.includes(host), host);
   }
   assert.match(controls, /--control-muted-bg: var\(--ql-mica-control\)/);
@@ -488,12 +488,43 @@ test("static play keys stay separate from row overlays and the global pause stat
   const block = css.match(/@media \(forced-colors: none\)\s*\{\s*html\.ql-theme-active :is\(([^{}]+?)\):not\(\.is-loading, \[aria-busy='true'\]\) > svg/);
   assert.ok(block);
   for (const key of [".action-row-wrap > button.action-btn.primary", ".batch-actions > button.batch-action.primary",
-    ".sliver-collapsed-actions > button.action-icon.text-primary-text", ".recommendation-panel h3 ~ button[aria-label='播放']"]) {
+    ".sliver-collapsed-actions > button.action-icon.text-primary-text:not([aria-haspopup], [aria-pressed])",
+    ".recommendation-panel h3 ~ button[aria-label='播放']"]) {
     assert.ok(block[1].includes(key), key);
   }
   assert.doesNotMatch(block[1], /row-play-btn|recommendation-song-row/);
+  // A selected Favorites filter has the very same accent classes as Play.
+  assert.equal(block[1].match(/\.sliver-collapsed-actions/g)?.length, 1);
   assert.doesNotMatch(css, /\.profile-growth-fill\s*\{[^}]*\bwidth:/);
   assert.doesNotMatch(css, /\.recommendation-song-row\s*\{[^{}]*\b(?:height|padding|transform):/);
+});
+
+test("cover lyrics keep their own text polarity when it differs from the library", () => {
+  assert.match(css, /\.song-list-row \.song-title\)\s*\{\s*color: var\(--ql-text\)/);
+  assert.doesNotMatch(css, /(?:html\.ql-theme-active\s+|:is\(|,\s*)\.song-title\b/);
+  assert.match(css, /\.song-list-row\.is-active \.song-title\s*\{\s*color: var\(--ql-accent-strong\)/);
+});
+
+test("beta.5 classification, cast and daily actions keep host geometry and state", () => {
+  const cards = css.slice(css.indexOf("html.ql-theme-active .favorite-classification-dialog {")).split("\n}")[0];
+  assert.match(cards, /\.classification-card\s*\{/);
+  assert.match(cards, /&\.is-selected/);
+  assert.match(cards, /\[aria-busy='true'\]/);
+  assert.match(cards, /:focus-visible\s*\{\s*border-color: var\(--ql-accent-strong\)/);
+  assert.doesNotMatch(cards, /(?:height|width|gap|padding|margin|position|transform|display):/);
+  assert.doesNotMatch(css, /\.classification-(?:row|virtual-space|native-scroll)\b|\.xiaomi-qr-(?:button|mask)\b/);
+  assert.match(css, /\.cast-groups button\.cast-device, \.cast-panel button\.cast-device-row/);
+  const modes = css.split(".xiaomi-mode-btn {")[1]?.split("\n}")[0];
+  assert.match(modes, /&\.active\s*\{[^}]*--ql-key-cap/);
+  const vip = css.split("[aria-label='加载 VIP 额外 30 首每日推荐']")[1]?.split("\n  }")[0];
+  assert.match(vip, /:disabled:not\(:has\(> \.animate-spin\)\)/);
+  assert.match(vip, /> \.animate-spin\s*\{\s*position: absolute/);
+});
+
+test("FM keeps feedback neutral and reserves danger for the blacklist action", () => {
+  assert.match(css, /\.is-danger,\s*html\.ql-theme-active \.song-context-item\[data-action='blacklist'\]\s*\{[^{}]*--control-danger-text/);
+  assert.doesNotMatch(css, /\[data-action='dislike'\]/);
+  assert.match(css, /&:not\(:disabled, \[aria-disabled='true'\]\):hover\s*\{[^}]*--control-danger-hover-bg/);
 });
 
 test("status badges default to color-only feedback", () => {
@@ -516,7 +547,56 @@ test("status badges default to color-only feedback", () => {
   assert.match(css, /:is\(\.fm-pool-tabs, \.radio-strategy-switch\) \.custom-tab-slider\s*\{\s*visibility: hidden !important/);
   assert.match(css, /\.song-list-row\.is-context-target/);
   assert.match(css, /\.song-search-clear::after/);
-  assert.match(css, /\.is-danger:not\(:disabled/);
+});
+
+test("navigation preserves the current location independently of icon colors", () => {
+  const rail = css.match(/\.sidebar\.is-rail :is\(\.sidebar-rail-item,[^]*?\n}/)?.[0];
+  assert.ok(rail);
+  assert.match(rail, /aria-current='page'/);
+  assert.match(rail, /&::before\s*\{[^}]*pointer-events: none;[^}]*background: var\(--ql-accent-strong\)/);
+  assert.match(css, /:is\(\.sidebar-item-label, \.shortcut-label\) \{ font-weight: 600/);
+  assert.match(css, /:not\(:has\(> \.sidebar-playlist-action:active\)\)/);
+  assert.match(css, /\.comment-main-tab-list,[^{]*> \.tab-trigger/);
+  assert.doesNotMatch(css, /\.comment-page \.comment-main-tab-trigger/);
+});
+
+test("More uses toggle state, not arbitrary accent badges or the visibility setting", () => {
+  const menu = css.match(/\.playerbar-more-popover \.playerbar-use-item,[^]*?\n}/)?.[0];
+  assert.ok(menu);
+  assert.match(menu, /弹幕已开启 · 设置与发送/);
+  assert.match(menu, /:is\(\[aria-label='AB 循环'\], \[aria-label='投放'\]\):has\(> \.playerbar-more-badge\.badge-accent\)/);
+  assert.match(menu, /&:hover \{ background-color: var\(--ql-selected-over\)/);
+  assert.doesNotMatch(menu, /音质|队列|data-ql-badges/);
+  assert.match(css, /\.lyric-bar \.playback-action,[^{]*:focus-visible\s*\{\s*--ql-focus-ink: var\(--color-primary-text\)/);
+});
+
+test("song interactions preserve playing layers, favorite semantics and native row metrics", () => {
+  const current = css.match(/\.song-list-row\.is-active\s*\{([^}]*)}/)?.[1];
+  assert.ok(current);
+  assert.match(current, /background-image: var\(--ql-active-row-bg\)/);
+  assert.doesNotMatch(current, /\b(?:height|padding|margin|transform|background):/);
+  assert.doesNotMatch(css, /\.dark \.song-list-row\.is-active\s*\{[^}]*background:/);
+  assert.match(css, /:active:not\(:has\(button:active, a:active, \.song-list-row-inner \.cursor-pointer:active\)\)/);
+  assert.match(css, /\.song-actions button:not\(\.song-action-favorite\):enabled/);
+  assert.match(css, /\.song-action-favorite\[aria-pressed='true'\] svg\s*\{\s*color: var\(--ql-heart\)/);
+});
+
+test("busy, disabled and keyboard feedback remain distinct without pointer listeners", () => {
+  assert.match(css, /:not\(\s*:where\(\.quality-popover \.pm-item:is\(\.is-pending, \.is-loading, \.is-locked\)\)/);
+  assert.match(css, /cursor: var\(--ql-disabled-cursor, not-allowed\)/);
+  for (const state of ["&:has(> .animate-spin)", "&[aria-busy='true']", "&.connecting"]) {
+    const rule = css.split(state + " {")[1]?.split("}")[0];
+    assert.ok(rule?.includes("--ql-disabled-cursor: wait"), state);
+  }
+  assert.match(css, /@layer base\s*\{[^{}]*\.mini-queue-item:focus-visible[^{}]*\{[^}]*outline: 2px solid/);
+  assert.doesNotMatch(script, /addEventListener\(['"](?:pointer|mouse)(?:over|enter|move|leave)/);
+});
+
+test("the welcome choice stays marked when hovering an alternative", () => {
+  assert.match(script, /\.ql-pick\[aria-pressed=false\]:enabled:hover\s*\{[^}]*1px/);
+  assert.match(script, /\.ql-pick\[aria-pressed=true\]\s*\{[^}]*2px var\(--ridge\)/);
+  assert.match(script, /selected \? h\('span', \{ class: 'ql-current-label' \}, '使用中'\)/);
+  assert.match(script, /\.ql-pick:enabled:active \.ql-pick-scenery/);
 });
 
 test("notice keeps the logo and first three highlights visible, with all others expandable", () => {

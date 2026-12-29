@@ -56,6 +56,19 @@ const DISCOVERY_CARD_KEY_BY_TITLE = {
 };
 
 const UPDATE_NOTES = {
+  '2.3.0': {
+    title: '晴岚 · 2.3.0',
+    summary: '适配 EchoMusic 2.3.4-beta.5。鼠标经过、按下和选中各有反馈，移到已选项上也能看清当前选择。',
+    repo: PLUGIN_REPO_URL,
+    items: [
+      '折叠侧栏用短刻线标出当前页面，展开后保留加粗的主题色文字。用键盘切换时，焦点也更清楚。',
+      '深色模式下，当前歌曲恢复渐隐底色。鼠标移到已收藏的红心上时不再变色，点击也不会压暗整行。',
+      '播放栏和歌词页的辅助按钮不再大幅缩放。「更多功能」里已开启的开关保留强调色，隐藏 ON / OFF 后也能辨认。',
+      '修复「我最喜爱」顶部的智能分类筛选键误显示为播放图标，以及歌词页歌名在部分封面背景下看不清的问题。',
+      '适配智能分类、每日推荐 VIP 加歌按钮、投放设备和音量补偿。加载中与不可用的操作有不同提示。',
+      '调整私人 FM 菜单、歌曲详情页签、推荐偏好和主题选色卡片，区分鼠标悬停与当前选择。',
+    ],
+  },
   '2.2.0': {
     title: '晴岚 · 2.2.0',
     summary: '换上日月山岚新图标，重做卡片与播放键。保留渐变柔光，降低浏览和播放私人 FM 时的 CPU 开销。',
@@ -165,6 +178,7 @@ const UPDATE_NOTICE_CSS = `
   }
 
   .qle-update-dialog {
+    --qle-link: var(--ql-accent-strong, #2d60a8);
     position: relative;
     width: min(456px, calc(100vw - 40px));
     max-height: calc(100dvh - 40px);
@@ -202,9 +216,11 @@ const UPDATE_NOTICE_CSS = `
 
   .qle-update-more[open] .qle-update-list { margin-top: 8px; }
 
-  .qle-update-dialog :is(summary, a, button):focus-visible {
-    outline: 2px solid var(--ql-accent-strong, #2d60a8);
-    outline-offset: 2px;
+  @layer base {
+    .qle-update-dialog :is(summary, a, button):focus-visible {
+      outline: 2px solid var(--qle-link) !important;
+      outline-offset: 2px !important;
+    }
   }
 
   html.dark .qle-update-dialog {
@@ -351,6 +367,15 @@ const UPDATE_NOTICE_CSS = `
   .qle-update-close:hover {
     color: inherit;
     background: color-mix(in srgb, var(--ql-accent, #4c87d8) 9%, transparent);
+  }
+
+  .qle-update-dialog :is(.qle-update-repo, .qle-update-close):active {
+    background: color-mix(in srgb, var(--qle-link) 16%, transparent);
+  }
+
+  .qle-update-confirm:active {
+    background: color-mix(in srgb, var(--ql-accent-strong, #2d60a8) 76%, var(--ql-text, #16363d));
+    transition-duration: 75ms;
   }
 `;
 
@@ -562,7 +587,7 @@ function createSettingsComponent(ctx, preset) {
     ['iconSidebar', '音乐菜单与歌单', '含折叠窄轨、菜单布局和歌单工具'],
     ['iconShortcuts', '常用功能', '含「添加快捷入口」面板中的功能图标'],
     ['iconTitlebar', '顶部工具', '含「更多应用」和固定到顶栏的入口'],
-    ['iconPlayer', '播放栏操作', '悬停和激活时使用主题色'],
+    ['iconPlayer', '播放栏操作', '悬停时轻染主题色，已开启的功能保留强调色'],
     ['iconContent', '内容区', '推荐入口和歌曲操作'],
   ];
 
@@ -1300,9 +1325,11 @@ const CHOOSER_CSS = `
     opacity: .6;
   }
 
-  .ql-first button:focus-visible {
-    outline: 2px solid var(--action) !important;
-    outline-offset: 2px !important;
+  @layer base {
+    .ql-first :is(button, .ql-help-link):focus-visible {
+      outline: 2px solid var(--action) !important;
+      outline-offset: 2px !important;
+    }
   }
 
   .ql-first .ql-text-link {
@@ -1312,7 +1339,7 @@ const CHOOSER_CSS = `
     padding-inline: 3px;
   }
 
-  .ql-first .ql-text-link:hover {
+  .ql-first .ql-text-link:enabled:hover {
     color: var(--action);
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -1347,11 +1374,6 @@ const CHOOSER_CSS = `
     text-decoration: none;
   }
 
-  .ql-first .ql-help-link:focus-visible {
-    outline: 2px solid var(--action) !important;
-    outline-offset: 2px !important;
-  }
-
   .ql-picks {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1371,6 +1393,7 @@ const CHOOSER_CSS = `
     color: var(--deep);
     box-shadow: inset 0 0 0 1px var(--edge);
     font-weight: 650;
+    transition: box-shadow 140ms ease;
   }
 
   .ql-first .ql-pick-mint {
@@ -1412,6 +1435,7 @@ const CHOOSER_CSS = `
     inset: 0;
     z-index: -1;
     background: radial-gradient(circle at 77% 32%, #fffffbee 0 6px, #ffffff44 7px, transparent 21px);
+    transition: background-color 140ms ease;
   }
 
   .ql-pick-scenery::before, .ql-pick-scenery::after {
@@ -1439,8 +1463,21 @@ const CHOOSER_CSS = `
     letter-spacing: .03em;
   }
 
-  .ql-first .ql-pick[aria-pressed=true], .ql-first .ql-pick:hover:not(:disabled) {
-    box-shadow: inset 0 0 0 1.5px var(--ridge);
+  .ql-first .ql-pick[aria-pressed=false]:enabled:hover {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--deep) 30%, transparent);
+  }
+
+  .ql-first .ql-pick[aria-pressed=true] {
+    box-shadow: inset 0 0 0 2px var(--ridge);
+  }
+
+  .ql-first .ql-pick:enabled:hover .ql-pick-scenery {
+    background-color: rgb(255 255 255 / 12%);
+  }
+
+  .ql-first .ql-pick:enabled:active .ql-pick-scenery {
+    background-color: rgb(12 41 70 / 10%);
+    transition-duration: 75ms;
   }
 
   .ql-current-label {
@@ -1468,6 +1505,7 @@ const CHOOSER_CSS = `
     border-radius: 10px;
     font-weight: 600;
     padding: 6px 15px;
+    transition: background-color 120ms ease;
   }
 
   .ql-first-actions .ql-done {
@@ -1480,8 +1518,26 @@ const CHOOSER_CSS = `
     background: var(--tint);
   }
 
-  .ql-first-actions button:not(.ql-text-link):hover {
-    filter: brightness(.94);
+  .ql-first-actions .ql-done:enabled:hover {
+    background: color-mix(in srgb, var(--key) 86%, var(--ink));
+  }
+
+  .ql-first-actions .ql-go-adjust:enabled:hover {
+    background: color-mix(in srgb, var(--key) 18%, transparent);
+  }
+
+  .ql-first-actions .ql-done:enabled:active {
+    background-color: color-mix(in srgb, var(--key) 75%, var(--ink));
+    transition-duration: 75ms;
+  }
+
+  .ql-first-actions .ql-go-adjust:enabled:active {
+    background-color: color-mix(in srgb, var(--key) 25%, transparent);
+    transition-duration: 75ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ql-first :is(button, .ql-pick-scenery, .ql-help-link) { transition: none !important; }
   }
 
   @media (max-width: 650px) {
