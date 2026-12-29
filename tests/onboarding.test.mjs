@@ -13,24 +13,38 @@ const management = {
   fullPath: "/main/settings/plugins",
 };
 const originalTheme = JSON.stringify(["other-theme", "night"]);
+const paper = JSON.stringify([manifest.id, "qinglan-paper"]);
 
 // Only mimic host boundaries. The chooser and its event handlers are the actual
 // Vue component returned by the plugin, without running a browser or a clock.
 function host(t, { prior, route = management, hidden = false } = {}) {
   const data = new Map(prior ? [["lastSeenVersion", prior]] : []);
   const changes = [];
+  const patches = [];
+  const modes = [];
   const mounts = [];
+  const mountOptions = new Map();
   const notices = [];
   const timers = new Map();
   const renders = new Map();
   let timerId = 0;
-  let settings;
+  let renderSettings;
 
   const theme = {
     desiredThemeKey: originalTheme,
     effectiveThemeKey: originalTheme,
     isDark: true,
     preview: null,
+    accentMode: "theme",
+    themeSettings: {},
+    updateThemeSettings(patch) {
+      patches.push(patch);
+      this.themeSettings = { ...this.themeSettings, ...patch };
+    },
+    setMode(mode) {
+      modes.push(mode);
+      this.accentMode = mode;
+    },
     selectTheme(key) {
       changes.push(key);
       this.desiredThemeKey = this.effectiveThemeKey = key;
@@ -94,16 +108,20 @@ function host(t, { prior, route = management, hidden = false } = {}) {
     vue: {
       defineComponent: (component) => component,
       ref: (value) => ({ value }),
-      h: (tag, props, children) => ({ tag, props, children: children ?? props }),
+      h(tag, props, children) {
+        if (tag?.name === "QinglanQuickPalette") return tag.setup(props ?? {})();
+        return { tag, props, children: children ?? props };
+      },
       nextTick: (fn) => Promise.resolve().then(fn),
       watch: () => () => {},
       onMounted() {},
       onBeforeUnmount() {},
     },
     ui: {
-      settings: { define: (entry) => { settings = entry; } },
-      mount(target, component) {
+      settings: { define: (entry) => { renderSettings = entry.component.setup(); } },
+      mount(target, component, options) {
         mounts.push(target);
+        mountOptions.set(target, options);
         renders.set(target, component.setup());
         return () => { renders.delete(target); };
       },
@@ -122,44 +140,41 @@ function host(t, { prior, route = management, hidden = false } = {}) {
     await settle();
   }
 
-  function findButton(node, name) {
+  function findNode(node, matches) {
     if (!node) return;
-    if (node.tag === "button" &&
-        (node.props?.["aria-label"] === name || node.children === name)) return node;
+    if (matches(node)) return node;
     if (Array.isArray(node.children)) {
       for (const child of node.children) {
-        const match = findButton(child, name);
+        const match = findNode(child, matches);
         if (match) return match;
       }
     }
   }
 
+  function findButton(node, name) {
+    return findNode(node, (item) => item.tag === "button" &&
+      (item.props?.["aria-label"] === name || item.children === name));
+  }
+
   function findLink(node, href) {
-    if (!node) return;
-    if (node.tag === "a" && node.props?.href === href) return node;
-    if (Array.isArray(node.children)) {
-      for (const child of node.children) {
-        const match = findLink(child, href);
-        if (match) return match;
-      }
-    }
+    return findNode(node, (item) => item.tag === "a" && item.props?.href === href);
   }
 
   return {
     ctx, data, changes, mounts, notices, main, settingsButton, theme, renders, flush,
-    findLink, findButton,
+    findLink, findButton, findNode, patches, modes, mountOptions,
     onboardingMounts: () => mounts.filter((target) => target === main),
     repoMounts: () => mounts.filter((target) => target === settingsButton),
     visible: () => Boolean(renders.get(main)?.()),
     repoVisible: () => Boolean(renders.get(settingsButton)?.()),
     repoTree: () => renders.get(settingsButton)?.(),
-    settingsTree: () => settings?.component.setup()(),
+    settingsTree: () => renderSettings?.(),
     async start() {
       await activate(ctx);
       await flush();
     },
     async click(name, inSettings = false) {
-      const tree = inSettings ? settings?.component.setup()() : renders.get(main)?.();
+      const tree = inSettings ? renderSettings?.() : renders.get(main)?.();
       const button = findButton(tree, name);
       assert.ok(button, "Expected button: " + name);
       assert.ok(!button.props.disabled);
@@ -225,6 +240,70 @@ test("a manual choice respects dark mode and undo restores the exact previous th
   assert.equal(app.notices.length, 0);
 });
 
+test("an existing sky user can try paper and undo without an automatic migration", async (t) => {
+  const app = host(t, { prior: manifest.version });
+  const sky = JSON.stringify([manifest.id, "qinglan-sky"]);
+  app.theme.desiredThemeKey = app.theme.effectiveThemeKey = sky;
+  await app.start();
+  assert.deepEqual(app.changes, []);
+  assert.equal(app.visible(), false);
+  assert.ok(!app.findButton(app.settingsTree(), "主题色 · 风铃蓝"));
+  await app.click("应用留白", true);
+  assert.equal(app.theme.effectiveThemeKey, paper);
+  await app.click("主题色 · 风铃蓝", true);
+  assert.deepEqual(app.patches, [{ paperAccent: "#6292ff" }]);
+  const stale = app.findButton(app.settingsTree(), "主题色 · 新叶绿");
+  // A queued click must not write to a preview or to the theme restored by undo.
+  app.theme.preview = {};
+  await stale.props.onClick();
+  app.theme.preview = null;
+  await app.click("撤销", true);
+  await stale.props.onClick();
+  assert.deepEqual(app.patches, [{ paperAccent: "#6292ff" }]);
+  assert.deepEqual(app.changes, [paper, sky]);
+});
+
+test("first-use paper chooser changes only the paper accent without opening adjustments", async (t) => {
+  const app = host(t);
+  await app.start();
+  await app.click("应用留白");
+  await app.click("主题色 · 新叶绿");
+  const tree = app.renders.get(app.main)();
+  assert.equal(String(app.findButton(tree, "主题色 · 新叶绿").props["aria-pressed"]), "true");
+  const more = app.findNode(tree, (item) => item.props?.class === "ql-quick-more");
+  assert.ok(more?.children.includes("自选色"));
+  assert.deepEqual(app.patches, [{ paperAccent: "#2fbe6f" }]);
+  assert.deepEqual(app.changes, [paper]);
+  assert.deepEqual(app.modes, []);
+});
+
+for (const mode of ["cover", "custom"]) {
+  test(`paper respects the global ${mode} accent until the user chooses to follow the theme`, async (t) => {
+    const app = host(t, { prior: manifest.version });
+    app.theme.accentMode = mode;
+    await app.start();
+    await app.click("应用留白", true);
+    assert.equal(app.theme.accentMode, mode);
+    assert.deepEqual(app.modes, []);
+    await app.click("跟随主题", true);
+    assert.deepEqual(app.modes, ["theme"]);
+    assert.deepEqual(app.patches, []);
+  });
+}
+
+test("active paper mounts its palette after the theme tabs and cleans up on deactivation", async (t) => {
+  const route = { name: "themes", path: "/main/themes", fullPath: "/main/themes" };
+  const app = host(t, { prior: manifest.version, route });
+  app.theme.desiredThemeKey = app.theme.effectiveThemeKey = paper;
+  const tabs = {};
+  document.querySelector = (selector) => selector.endsWith(".theme-browse-tabs") ? tabs : null;
+  await app.start();
+  assert.deepEqual(app.mountOptions.get(tabs), { position: "after", className: "ql-quick-host" });
+  assert.ok(app.findButton(app.renders.get(tabs)(), "主题色 · 风铃蓝"));
+  deactivate();
+  assert.equal(app.renders.has(tabs), false);
+});
+
 test("an existing user sees only one update notice across reloads", async (t) => {
   const app = host(t, { prior: "1.8.0" });
   await app.start();
@@ -237,6 +316,86 @@ test("an existing user sees only one update notice across reloads", async (t) =>
   assert.equal(app.onboardingMounts().length, 0);
   assert.equal(app.repoMounts().length, 2);
   assert.equal(app.notices.length, 1);
+  assert.deepEqual(app.changes, []);
+});
+
+test("3.0 locates the paper card after host navigation without selecting it", async (t) => {
+  const app = host(t, { prior: "2.3.0" });
+  const events = [];
+  let after;
+  app.ctx.manifest = { ...manifest, version: "3.0.0" };
+  app.theme.accentMode = "cover";
+  app.ctx.theme.openThemes = () => events.push("open");
+  app.ctx.router.afterEach = (callback) => {
+    after = callback;
+    return () => { after = null; };
+  };
+  const tab = { textContent: "主题", getAttribute: () => "false", click: () => events.push("tab") };
+  const card = (name) => ({
+    querySelector: () => ({ textContent: name }),
+    click: () => events.push("select"),
+    focus: () => events.push("focus " + name),
+    scrollIntoView: () => events.push("scroll " + name),
+  });
+  await app.start();
+  const render = app.notices[0].setup();
+  const dialog = render();
+  assert.match(app.findNode(dialog, (node) => node.tag === "h2").children, /新增.*主题.*留白/);
+  assert.match(app.findNode(dialog, (node) => node.props?.id === "qle-update-summary").children, /推荐.*留白/);
+  assert.ok(app.findLink(dialog, "https://github.com/zhonglixun/echomusic-clear-glass-theme"));
+  assert.ok(app.findNode(dialog, (node) => node.props?.class === "qle-update-preview"));
+  assert.deepEqual(events, []);
+  app.findButton(dialog, "去看看留白").props.onClick();
+  assert.equal(render(), null);
+  assert.deepEqual(events, ["open"]);
+  document.querySelectorAll = (selector) => selector.includes(".custom-tab-item") ? [tab] :
+    selector.includes(".theme-select-card") ? [card("晴岚 · 留白副本"), card("晴岚 · 留白")] : [];
+  const target = { name: "themes", path: "/main/themes" };
+  app.ctx.router.currentRoute.value = target;
+  after(target, management);
+  await app.flush();
+  assert.equal(after, null);
+  assert.deepEqual(events, ["open", "tab", "scroll 晴岚 · 留白", "focus 晴岚 · 留白"]);
+  assert.deepEqual([app.changes, app.patches, app.modes], [[], [], []]);
+});
+
+test("3.0 does not navigate on dismissal, during preview, or when paper is in use", async (t) => {
+  const app = host(t, { prior: "2.3.0" });
+  app.ctx.manifest = { ...manifest, version: "3.0.0" };
+  const routes = [];
+  await app.start();
+  const render = app.notices[0].setup();
+  const explore = () => app.findButton(render(), "去看看留白");
+  assert.ok(!explore(), "no route API");
+  app.ctx.router.push = (route) => routes.push(route);
+  const stale = explore();
+  app.theme.preview = {};
+  assert.ok(!explore());
+  stale.props.onClick();
+  app.theme.preview = null;
+  app.theme.desiredThemeKey = app.theme.effectiveThemeKey = paper;
+  assert.ok(!explore());
+  assert.doesNotMatch(app.findNode(render(), (node) => node.props?.id === "qle-update-summary").children, /推荐试试/);
+  app.findButton(render(), "知道了").props.onClick();
+  app.theme.desiredThemeKey = app.theme.effectiveThemeKey = originalTheme;
+  stale.props.onClick();
+  assert.equal(render(), null);
+  assert.deepEqual([routes, app.changes, app.patches, app.modes], [[], [], [], []]);
+});
+
+test("the invitation is scoped to the paper release and uses the router on older hosts", async (t) => {
+  const app = host(t, { prior: "2.2.0" });
+  const routes = [];
+  app.ctx.router.push = (route) => routes.push(route);
+  app.ctx.manifest = { ...manifest, version: "2.3.0" };
+  await app.start();
+  assert.ok(!app.findButton(app.notices[0].setup()(), "去看看留白"));
+  deactivate();
+  app.ctx.manifest.version = "3.0.0";
+  await app.start();
+  app.findButton(app.notices[1].setup()(), "去看看留白").props.onClick();
+  await app.flush();
+  assert.deepEqual(routes, [{ name: "themes" }]);
   assert.deepEqual(app.changes, []);
 });
 

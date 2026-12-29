@@ -14,15 +14,15 @@ node --check index.js
 node --test tests/contract.test.mjs tests/onboarding.test.mjs
 ```
 
-测试覆盖版本一致性、两套主题注册、设置、首次引导与升级提示、主题源索引和关键样式。
+测试覆盖版本一致性、三款主题注册、独立配色与切换、设置、首次引导与升级提示、主题源索引和关键样式。
 
 ## 发布
 
-1. 同步更新 `manifest.json`、`package.json`、`index.js` 中的更新说明和 README，检查四套未登录预览图。
+1. 同步更新 `manifest.json`、`package.json`、`index.js` 中的更新说明和 README，检查三款主题的深浅色预览。
 2. 运行全部测试。
 3. 提交并推送当前仓库。
 4. 在线插件源会从同一仓库读取 Manifest，不需要修改 `echo-plugins.json` 的版本字段。
-5. 只有插件 ID、仓库地址或目录位置变化时，才需要更新官方插件源索引。
+5. 插件 ID、仓库地址、目录位置或在线标签发生变化时，需另行更新官方源索引。修改本仓库的标签只影响直接添加本仓库的用户。
 
 官方索引收录后，用户添加：
 

@@ -1,12 +1,12 @@
 /* ─────────────────────────────────────────────────────────────────────────
-   晴岚 · 薄荷青与晴空蓝
+   晴岚 · 薄荷、晴空与留白
    所有规则只在 html.ql-theme-active 下生效。
-   设计重心：背景是浅青白连续过渡，面板只是薄薄一层雾白玻璃；
-   不用大面积中性灰，也不靠重阴影制造层级。
+   薄荷与晴空保留渐变柔光，留白使用中性底和可调强调色。
    ───────────────────────────────────────────────────────────────────────── */
 
 html.ql-theme-active {
   color-scheme: light;
+  --ql-icon-scheme: light;
 
   --ql-accent: #319ca8;
   --ql-accent-strong: #197d89;
@@ -162,6 +162,7 @@ html.ql-theme-active {
 
 html.ql-theme-active.dark {
   color-scheme: dark;
+  --ql-icon-scheme: dark;
 
   --ql-accent: #79d8d2;
   --ql-accent-strong: #a8f0e8;
@@ -1108,7 +1109,7 @@ html.ql-theme-active :is(
     box-shadow: var(--key-raised) !important;
   }
   &:active:not(:disabled, [aria-disabled='true']) {
-    background-color: color-mix(in srgb, var(--key-over) 90%, var(--key-ink)) !important;
+    background-color: var(--ql-key-press, color-mix(in srgb, var(--key-over) 90%, var(--key-ink))) !important;
     box-shadow: none !important;
     transition-duration: 75ms;
   }
@@ -1634,7 +1635,7 @@ html.ql-theme-active .sidebar.is-rail :is(.sidebar-rail-item, .sidebar-rail-cove
   }
 }
 
-html.ql-theme-active .shortcut-list {
+html.ql-theme-active .sidebar .shortcut-list {
   gap: 2px !important;
 }
 
@@ -1950,11 +1951,11 @@ html.ql-theme-active :is(.search-discovery .history-chip, .tb-search-chip):activ
 }
 
 html.ql-theme-active .search-discovery .search-hot-card {
-  background: var(--ql-frost-panel-surface);
+  background: var(--ql-paper-sheet, var(--ql-frost-panel-surface));
   border-radius: 18px;
 }
 
-html.ql-theme-active:not(.dark)[data-ql-perf='off'] .tb-search-panel {
+html.ql-theme-active:not(.dark, [data-ql-tint='paper'])[data-ql-perf='off'] .tb-search-panel {
   background: color-mix(in srgb, var(--ql-update-surface) 90%, transparent) !important;
 }
 
@@ -2622,7 +2623,7 @@ html.ql-theme-active :is(
   ) {
   border: 1px solid var(--ql-panel-edge) !important;
   border-radius: 20px !important;
-  background: var(--ql-frost-panel-surface) !important;
+  background: var(--ql-paper-sheet, var(--ql-frost-panel-surface)) !important;
   box-shadow: var(--ql-panel-shadow) !important;
 }
 
@@ -2635,7 +2636,7 @@ html.ql-theme-active :is(
   position: relative;
   border: 1px solid var(--ql-card-edge) !important;
   border-radius: 18px !important;
-  background: var(--ql-frost-card-surface) !important;
+  background: var(--ql-paper-sheet, var(--ql-frost-card-surface)) !important;
   box-shadow: var(--ql-frost-card-shadow) !important;
   backdrop-filter: none !important;
   transition: border-color 160ms ease, box-shadow 160ms ease;
@@ -3218,7 +3219,7 @@ html.ql-theme-active[data-ql-tint] .echo-popover-content.floating-surface-unifie
     --shadow-elevated: var(--ql-elevation-3);
   }
 }
-html.ql-theme-active[data-ql-perf='on'] .echo-popover-content.floating-surface-unified > .floating-surface-material {
+html.ql-theme-active:is([data-ql-perf='on'], [data-ql-tint='paper']) .echo-popover-content.floating-surface-unified > .floating-surface-material {
   --floating-surface-bg: var(--ql-update-surface);
   --floating-surface-filter: none;
 }
@@ -3413,61 +3414,8 @@ html.ql-theme-active .recommendation-panel h3::before {
   margin-right: 7px;
   vertical-align: -3px;
   background: var(--ql-card-heading-icon, currentColor);
-  -webkit-mask: var(--ql-card-icon, none) center / contain no-repeat;
-  mask: var(--ql-card-icon, none) center / contain no-repeat;
-  content: '';
-}
-
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .recommendation-panel[data-card='fm'] {
-  --ql-card-heading-icon: var(--ql-icon-personal-fm);
-}
-
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .recommendation-panel[data-card='daily'] {
-  --ql-card-heading-icon: var(--ql-icon-recommend);
-}
-
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .recommendation-panel[data-card='style'] {
-  --ql-card-heading-icon: var(--ql-icon-explore);
-}
-
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .recommendation-panel[data-card='3001'] {
-  --ql-card-heading-icon: var(--ql-icon-free-listen);
-}
-
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .recommendation-panel[data-card='3004'] {
-  --ql-card-heading-icon: var(--ql-icon-listen-together);
-}
-
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .recommendation-panel[data-card='3005'] {
-  --ql-card-heading-icon: var(--ql-icon-discover-flow);
-}
-
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .recommendation-panel[data-card='3006'] {
-  --ql-card-heading-icon: var(--ql-icon-new-song);
-}
-
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .recommendation-panel[data-card='3014'] {
-  --ql-card-heading-icon: var(--ql-heart);
-}
-
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .recommendation-panel[data-card='3101'] {
-  --ql-card-heading-icon: var(--ql-star);
-}
-
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .recommendation-panel[data-card='3102'] {
-  --ql-card-heading-icon: var(--ql-icon-explore);
-}
-
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .recommendation-panel[data-card='3103'] {
-  --ql-card-heading-icon: var(--ql-icon-listen-together);
-}
-
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .recommendation-panel[data-card='3107'] {
-  --ql-card-heading-icon: var(--ql-icon-free-listen);
-}
-
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .recommendation-panel[data-card='new'] {
-  --ql-card-heading-icon: var(--ql-icon-new-song);
+  mask: var(--ql-card-icon);
+  content: var(--ql-card-mark, none);
 }
 
 /* 下拉目标列表以上下同一套状态，不再给播放队列单独加虚线。 */
@@ -3496,102 +3444,6 @@ html.ql-theme-active .dialog-content.add-to-dialog button.add-to-item:enabled:ac
   background-color: color-mix(in srgb, currentColor 14%, var(--ql-key-rest)) !important;
   scale: 1;
   transition-duration: 75ms;
-}
-
-html.ql-theme-active .recommendation-panel {
-  --ql-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg%20fill='none'%20stroke='currentColor'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='2'%3E%3Cpath%20d='M3%2017a3%203%200%201%200%206%200a3%203%200%200%200-6%200m10%200a3%203%200%201%200%206%200a3%203%200%200%200-6%200'/%3E%3Cpath%20d='M9%2017V4h10v13M9%208h10'/%3E%3C/g%3E%3C/svg%3E");
-}
-html.ql-theme-active .recommendation-panel[data-card='3001'] {
-  --ql-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg%20fill='none'%20stroke='currentColor'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='2'%3E%3Cpath%20d='M4%2015a2%202%200%200%201%202-2h1a2%202%200%200%201%202%202v3a2%202%200%200%201-2%202H6a2%202%200%200%201-2-2zm11%200a2%202%200%200%201%202-2h1a2%202%200%200%201%202%202v3a2%202%200%200%201-2%202h-1a2%202%200%200%201-2-2z'/%3E%3Cpath%20d='M4%2015v-3a8%208%200%200%201%2016%200v3'/%3E%3C/g%3E%3C/svg%3E");
-}
-html.ql-theme-active .recommendation-panel[data-card='3004'] {
-  --ql-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg%20fill='none'%20stroke='currentColor'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='2'%3E%3Cpath%20d='M6%205h12l3%205l-8.5%209.5a.7.7%200%200%201-1%200L3%2010z'/%3E%3Cpath%20d='M10%2012L8%209.8l.6-1'/%3E%3C/g%3E%3C/svg%3E");
-}
-html.ql-theme-active .recommendation-panel[data-card='3005'] {
-  --ql-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath%20fill='none'%20stroke='currentColor'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='2'%20d='m12%2017.75l-6.172%203.245l1.179-6.873l-5-4.867l6.9-1l3.086-6.253l3.086%206.253l6.9%201l-5%204.867l1.179%206.873z'/%3E%3C/svg%3E");
-}
-html.ql-theme-active .recommendation-panel[data-card='3006'] {
-  --ql-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg%20fill='none'%20stroke='currentColor'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='2'%3E%3Cpath%20d='M3%209a1%201%200%200%201%201-1h16a1%201%200%200%201%201%201v2a1%201%200%200%201-1%201H4a1%201%200%200%201-1-1zm9-1v13'/%3E%3Cpath%20d='M19%2012v7a2%202%200%200%201-2%202H7a2%202%200%200%201-2-2v-7m2.5-4a2.5%202.5%200%200%201%200-5A4.8%208%200%200%201%2012%208a4.8%208%200%200%201%204.5-5a2.5%202.5%200%200%201%200%205'/%3E%3C/g%3E%3C/svg%3E");
-}
-html.ql-theme-active .recommendation-panel[data-card='3014'] {
-  --ql-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath%20fill='none'%20stroke='currentColor'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='2'%20d='M19.5%2012.572L12%2020l-7.5-7.428A5%205%200%201%201%2012%206.006a5%205%200%201%201%207.5%206.572'/%3E%3C/svg%3E");
-}
-html.ql-theme-active .recommendation-panel[data-card='3101'] {
-  --ql-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath%20fill='none'%20stroke='currentColor'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='2'%20d='m12%2017.75l-6.172%203.245l1.179-6.873l-5-4.867l6.9-1l3.086-6.253l3.086%206.253l6.9%201l-5%204.867l1.179%206.873z'/%3E%3C/svg%3E");
-}
-html.ql-theme-active .recommendation-panel[data-card='3102'] {
-  --ql-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath%20fill='none'%20stroke='currentColor'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='2'%20d='M3%2017a3%203%200%201%200%206%200a3%203%200%200%200-6%200m6%200V4h10v9M9%208h10m-3%2014l5-5m0%204.5V17h-4.5'/%3E%3C/svg%3E");
-}
-html.ql-theme-active .recommendation-panel[data-card='3103'] {
-  --ql-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg%20fill='none'%20stroke='currentColor'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='2'%3E%3Cpath%20d='m18%204l3%203l-3%203m0%2010l3-3l-3-3'/%3E%3Cpath%20d='M3%207h3a5%205%200%200%201%205%205a5%205%200%200%200%205%205h5m0-10h-5a4.98%204.98%200%200%200-3%201m-4%208a5%205%200%200%201-3%201H3'/%3E%3C/g%3E%3C/svg%3E");
-}
-html.ql-theme-active .recommendation-panel[data-card='3107'] {
-  --ql-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath%20fill='none'%20stroke='currentColor'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='2'%20d='M3%2017a3%203%200%201%200%206%200a3%203%200%200%200-6%200m6%200V4h10v9M9%208h10m-3%2013l5-5m0%205v.01M16%2016v.01'/%3E%3C/svg%3E");
-}
-html.ql-theme-active .recommendation-panel[data-card='daily'] {
-  --ql-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath%20fill='none'%20stroke='currentColor'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='2'%20d='M4%207a2%202%200%200%201%202-2h12a2%202%200%200%201%202%202v12a2%202%200%200%201-2%202H6a2%202%200%200%201-2-2zm12-4v4M8%203v4m-4%204h16'/%3E%3C/svg%3E");
-}
-html.ql-theme-active .recommendation-panel[data-card='fm'] {
-  --ql-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath%20fill='none'%20stroke='currentColor'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='2'%20d='M14%203L4.629%206.749A1%201%200%200%200%204%207.677V19a1%201%200%200%200%201%201h14a1%201%200%200%200%201-1V8a1%201%200%200%200-1-1H4.5M4%2012h16M7%2012v-2m10%206v.01M13%2016v.01'/%3E%3C/svg%3E");
-}
-html.ql-theme-active .recommendation-panel[data-card='style'] {
-  --ql-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath%20fill='none'%20stroke='currentColor'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='2'%20d='M4%2010a2%202%200%201%200%204%200a2%202%200%200%200-4%200m2-6v4m0%204v8m4-4a2%202%200%201%200%204%200a2%202%200%200%200-4%200m2-12v10m0%204v2m4-13a2%202%200%201%200%204%200a2%202%200%200%200-4%200m2-3v1m0%204v11'/%3E%3C/svg%3E");
-}
-html.ql-theme-active .recommendation-panel[data-card='new'] {
-  --ql-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg%20fill='none'%20stroke='currentColor'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='2'%3E%3Cpath%20d='M16%203.937A9%209%200%201%200%2021%2012'/%3E%3Cpath%20d='M11%2012a1%201%200%201%200%202%200a1%201%200%201%200-2%200m8-8a1%201%200%201%200%202%200a1%201%200%201%200-2%200'/%3E%3Cpath%20d='m20%204l-3.5%2010l-2.5%202'/%3E%3C/g%3E%3C/svg%3E");
-}
-
-/* 管理推荐弹窗内沿用各推荐卡的标题图标色。 */
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .dialog-content [data-ql-card-key='fm'] {
-  --ql-card-heading-icon: var(--ql-icon-personal-fm);
-}
-
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .dialog-content [data-ql-card-key='daily'] {
-  --ql-card-heading-icon: var(--ql-icon-recommend);
-}
-
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .dialog-content [data-ql-card-key='style'] {
-  --ql-card-heading-icon: var(--ql-icon-explore);
-}
-
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .dialog-content [data-ql-card-key='3001'] {
-  --ql-card-heading-icon: var(--ql-icon-free-listen);
-}
-
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .dialog-content [data-ql-card-key='3004'] {
-  --ql-card-heading-icon: var(--ql-icon-listen-together);
-}
-
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .dialog-content [data-ql-card-key='3005'] {
-  --ql-card-heading-icon: var(--ql-icon-discover-flow);
-}
-
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .dialog-content [data-ql-card-key='3006'] {
-  --ql-card-heading-icon: var(--ql-icon-new-song);
-}
-
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .dialog-content [data-ql-card-key='3014'] {
-  --ql-card-heading-icon: var(--ql-heart);
-}
-
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .dialog-content [data-ql-card-key='3101'] {
-  --ql-card-heading-icon: var(--ql-star);
-}
-
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .dialog-content [data-ql-card-key='3102'] {
-  --ql-card-heading-icon: var(--ql-icon-explore);
-}
-
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .dialog-content [data-ql-card-key='3103'] {
-  --ql-card-heading-icon: var(--ql-icon-listen-together);
-}
-
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .dialog-content [data-ql-card-key='3107'] {
-  --ql-card-heading-icon: var(--ql-icon-free-listen);
-}
-
-html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .dialog-content [data-ql-card-key='new'] {
-  --ql-card-heading-icon: var(--ql-icon-new-song);
 }
 
 html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .dialog-content [data-ql-card-key] > svg {
@@ -3725,20 +3577,19 @@ html.ql-theme-active .recommendation-panel[data-card='daily'] > .flex-col > .fle
   display: contents;
 }
 
-html.ql-theme-active .recommendation-panel[data-card='daily'] h3 + span {
-  order: 2;
-  padding: 0;
-  background: none !important;
-  color: var(--ql-muted) !important;
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-}
-
-html.ql-theme-active .recommendation-panel[data-card='daily'] h3 + span::after { content: ' 首'; }
-
-html.ql-theme-active .recommendation-panel[data-card='daily'] h3 ~ button[aria-label='播放'] {
-  order: 3;
-  margin-left: 3px;
+html.ql-theme-active .recommendation-panel[data-card='daily'],
+html.ql-theme-active[data-ql-tint='paper'] .home-cards > .recommendation-panel:not([data-card='fm']) {
+  & h3 + span {
+    order: 2;
+    padding: 0;
+    background: none !important;
+    font-size: 12px;
+    &::after { content: ' 首'; }
+  }
+  & h3 ~ button[aria-label='播放'] {
+    order: 3;
+    margin-left: 3px;
+  }
 }
 
 html.ql-theme-active .recommendation-panel[data-card='daily'] > .flex-col > .flex:first-child > .flex-col > .flex:nth-child(2) {
@@ -3952,6 +3803,8 @@ html.ql-theme-active .radio-hero .radio-play {
 /* 独立 FM 的播放键没有 aria-label；两处当前唱片的操作名都由 isPersonalFmPlaying 决定。
    不用全局播放状态，也不等待换盘过渡结束后才出现的 is-spinning。 */
 html.ql-theme-active .player-bar button.player-toggle[aria-label='暂停'],
+html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-player='on']
+  :is(.playback-action,.playerbar-use-item,.playerbar-layout-chip[data-playerbar-key='play-toggle'])[aria-label='暂停'],
 html.ql-theme-active .radio-hero .radio-play[aria-label='暂停私人 FM']:not(.is-loading, [aria-busy='true']),
 html.ql-theme-active .radio-hero:has(.radio-disc.is-current:not(.fm-disc-leave-active) > .radio-vinyl[aria-label^='暂停 '])
   .radio-play:not([aria-label], .is-loading, [aria-busy='true']) {
@@ -3975,12 +3828,21 @@ html.ql-theme-active .radio-hero:has(.radio-disc.is-current:not(.fm-disc-leave-a
     width: var(--ql-ridge-size, 18px) !important;
     height: var(--ql-ridge-size, 18px) !important;
     margin: 0 !important;
-    background:
+    background: var(--ql-play-fill,
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M2 17C10 12 17.5 22 24 21L35 33V36H2Z' fill='%23002363' opacity='.14'/%3E%3Cpath d='M1 26C16 29 20 11 36 15V37H1Z' fill='%23d5fcff' fill-opacity='.13' stroke='%23d5fcff' stroke-opacity='.75' stroke-width='1.05'/%3E%3Cpath d='M0 30C12 25 18 34 35 19V37H0Z' fill='%23002556' opacity='.18'/%3E%3C/svg%3E") center / contain no-repeat,
-      linear-gradient(149deg, var(--ql-ridge-light) 8%, var(--ql-ridge-mid) 64%, var(--ql-ridge-deep) 94%);
+      linear-gradient(149deg, var(--ql-ridge-light) 8%, var(--ql-ridge-mid) 64%, var(--ql-ridge-deep) 94%));
     mask: var(--ql-ridge-shape) center / contain no-repeat;
     pointer-events: none;
 
+    & > * { visibility: hidden; }
+  }
+  /* 移到左右栏、更多或歌词页时复用主播放键轮廓，前景跟随局部文字。 */
+  html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-player='on']
+    :is(.playback-action:not(.player-toggle), .playerbar-use-item, .playerbar-layout-chip[data-playerbar-key='play-toggle']):is(
+      [aria-label='播放'], [aria-label='暂停']
+    ):not(.is-loading, [aria-busy='true']) svg:not(.animate-spin) {
+    background: currentColor;
+    mask: var(--ql-ridge-shape) center / contain no-repeat;
     & > * { visibility: hidden; }
   }
 }
@@ -4032,7 +3894,7 @@ html.ql-theme-active .personal-fm-view .fm-play-section {
 html.ql-theme-active .personal-fm-view .fm-now-panel {
   border-color: var(--ql-panel-edge);
   border-radius: 18px;
-  background: var(--ql-frost-panel-surface);
+  background: var(--ql-paper-sheet, var(--ql-frost-panel-surface));
   box-shadow: var(--ql-panel-shadow);
   margin-top: 22px;
 }
@@ -4639,7 +4501,8 @@ html.ql-theme-active {
 
 html.ql-theme-active .theme-select-card .theme-thumbnail:is(
   [style*="--preview-shell: #ebf8f1" i], [style*="--preview-shell: #0d2027" i],
-  [style*="--preview-shell: #ecf3fe" i], [style*="--preview-shell: #0c1726" i]
+  [style*="--preview-shell: #ecf3fe" i], [style*="--preview-shell: #0c1726" i],
+  [style*="--preview-shell: #f0f3f8" i], [style*="--preview-shell: #101720" i]
 ) {
   & .preview-albums b,
   & .preview-player b {
@@ -5664,9 +5527,9 @@ html.ql-theme-active :is(
   --field-bg: var(--ql-field-bg);
   --field-hover-bg: var(--ql-field-bg-hover);
   /* 让封面和暗色遮罩不再透过控件；只在标题附近留一点本色的光。 */
-  background:
+  background: var(--ql-picker-surface,
     radial-gradient(110% 250px at 0 0, var(--ql-choice-tint), transparent 78%),
-    color-mix(in srgb, var(--ql-accent) 3%, var(--ql-update-surface)) !important;
+    color-mix(in srgb, var(--ql-accent) 3%, var(--ql-update-surface))) !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
@@ -6002,4 +5865,813 @@ html.ql-theme-active .vol-popover .vol-compensation {
   color: var(--ql-key-ink);
   font-size: 11px;
   font-weight: 600;
+}
+
+/* ── 留白 · 独立的中性底色。主题色用于交互，不给封面、文字和整窗染色。 ── */
+html.ql-theme-active[data-ql-tint='paper'] {
+  --ql-text: #10141e;
+  --ql-muted: #626977;
+  --ql-faint: #737e8f;
+  --ql-on-primary: #fff;
+  --ql-heart: #f04e57;
+  --ql-sheet-light: 255 255 255;
+  --ql-sheet-shade: 249 251 254;
+  --ql-fog-adjust: clamp(-.12, (var(--ql-surface-alpha) - .58) * .58 + .065, .17);
+  --ql-update-surface: #fafbfe;
+  --ql-picker-surface: var(--ql-update-surface);
+  --ql-paper-sheet: rgb(var(--ql-sheet-light) / calc(.86 + var(--ql-fog-adjust)));
+  --ql-paper-inset: color-mix(in srgb, var(--ql-text) 4%, transparent);
+  --ql-card-fill: var(--ql-paper-sheet);
+  --control-muted-bg: var(--ql-paper-inset);
+  --control-active-bg: var(--ql-paper-selection);
+  --ql-blur-sm: none;
+  --ql-blur-md: none;
+  --ql-blur-lg: none;
+  --ql-mica-surface: #fafbfeee;
+  --ql-mica-control: #ffffffb3;
+  --ql-field-bg: #ffffffa6;
+  --ql-field-bg-hover: #ffffffe6;
+  --ql-paper-base: #f0f3f8;
+  --ql-paper-end: #e9eef6;
+  --ql-paper-hover: #e5e9ef;
+  --ql-paper-selection: color-mix(in srgb, var(--ql-accent) 11%, var(--ql-paper-base));
+  --ql-paper-rehover: color-mix(in srgb, var(--ql-accent) 17%, var(--ql-paper-base));
+  --ql-paper-on-tint: color-mix(in srgb, var(--ql-accent-strong) 66%, var(--ql-text));
+  --ql-player-glass-bg: linear-gradient(164deg, #ffffffef, #f6f8fcf2);
+  --ql-player-solid-bg: #f8fafd;
+  --ql-key-rest: #ffffffb3;
+  --ql-key-hover: #fff;
+  --ql-key-cap: #fff;
+  --ql-key-ink: var(--ql-text);
+  --ql-key-tint: var(--ql-paper-selection);
+  --ql-key-solid: var(--ql-accent-strong);
+  --ql-glint: transparent;
+  --ql-card-edge: transparent;
+  --ql-panel-edge: transparent;
+  --ql-card-edge-hover: var(--ql-rule);
+  --ql-line: color-mix(in srgb, var(--ql-text) 11%, transparent);
+  --ql-line-strong: color-mix(in srgb, var(--ql-text) 20%, transparent);
+  --ql-hairline: color-mix(in srgb, var(--ql-text) 6%, transparent);
+  --ql-mica-border: var(--ql-line);
+  --ql-field-line: var(--ql-hairline);
+  --ql-selected-bg: var(--ql-paper-selection);
+  --ql-press-wash: color-mix(in srgb, var(--ql-text) 11%, transparent);
+  --ql-active-row-bg: linear-gradient(90deg, var(--ql-selected-wash), transparent);
+  --ql-hover-ring: none;
+  --ql-mountain: none;
+  --ql-ridge-light: color-mix(in srgb, var(--ql-accent) 77%, white);
+  --ql-ridge-mid: var(--ql-accent);
+  --ql-ridge-deep: color-mix(in srgb, var(--ql-accent) 78%, black);
+  --ql-ridge-tint: var(--ql-accent);
+  --ql-play-key: color-mix(in srgb, var(--ql-accent) 40%, var(--ql-accent-strong));
+  --ql-play-fill: color-mix(in srgb, var(--ql-accent-strong) 90%, var(--ql-text));
+  --ql-accent-2: var(--ql-play-key);
+  --ql-accent-3: var(--ql-heart);
+  --ql-accent-4: var(--ql-accent-strong);
+  --scrollbar-thumb-bg: color-mix(in srgb, var(--ql-muted) 22%, transparent);
+  --scrollbar-thumb-bg-hover: color-mix(in srgb, var(--ql-muted) 33%, transparent);
+  --scrollbar-thumb-bg-active: color-mix(in srgb, var(--ql-muted) 45%, transparent);
+  --ql-icon-home: #fa5c41;
+  --ql-icon-explore: #1687ed;
+  --ql-icon-free-listen: #168fa8;
+  --ql-icon-discover-flow: #8769bd;
+  --ql-icon-personal-fm: #ff574a;
+  --ql-icon-recommend: #de6274;
+  --ql-icon-ranking: #ffa400;
+  --ql-icon-purchased: #57956a;
+  --ql-icon-listen-together: #9462b3;
+  --ql-icon-playlist-categories: #009e92;
+  --ql-icon-new-song: #df783f;
+  --ql-icon-artist-recommendations: #5d83ae;
+}
+
+html.ql-theme-active.dark[data-ql-tint='paper'] {
+  --ql-text: #f4f7fb;
+  --ql-muted: #a5b0c1;
+  --ql-faint: #94a1b4;
+  --ql-on-primary: #101720;
+  --ql-heart: #ff6f77;
+  --ql-sheet-light: 31 43 57;
+  --ql-sheet-shade: 28 40 53;
+  --ql-update-surface: #1d2835;
+  --ql-paper-sheet: rgb(30 41 55 / calc(.94 + var(--ql-fog-adjust)));
+  --ql-paper-inset: color-mix(in srgb, var(--ql-text) 6%, transparent);
+  --ql-mica-surface: #1d2835f5;
+  --ql-mica-control: #ffffff12;
+  --ql-field-bg: #ffffff0e;
+  --ql-field-bg-hover: #ffffff17;
+  --ql-paper-base: #101720;
+  --ql-paper-end: #121e28;
+  --ql-paper-hover: #233041;
+  --ql-paper-selection: color-mix(in srgb, var(--ql-accent) 17%, var(--ql-paper-base));
+  --ql-paper-rehover: color-mix(in srgb, var(--ql-accent) 25%, var(--ql-paper-base));
+  --ql-play-key: var(--ql-accent-strong);
+  --ql-player-glass-bg: linear-gradient(164deg, #24313ef5, #1d2835f2);
+  --ql-player-solid-bg: #212e3b;
+  --ql-key-rest: #ffffff0f;
+  --ql-key-hover: #ffffff1c;
+  --ql-key-cap: #324153;
+  --ql-icon-home: #ff9177;
+  --ql-icon-explore: #6ebaff;
+  --ql-icon-free-listen: #8fd7df;
+  --ql-icon-discover-flow: #bcadff;
+  --ql-icon-personal-fm: #ff8e80;
+  --ql-icon-recommend: #ffa0b1;
+  --ql-icon-ranking: #ffce49;
+  --ql-icon-purchased: #9bcba7;
+  --ql-icon-listen-together: #d2a6ee;
+  --ql-icon-playlist-categories: #4ddbc2;
+  --ql-icon-new-song: #f6ad89;
+  --ql-icon-artist-recommendations: #94b9df;
+}
+
+html.ql-theme-active[data-ql-tint='paper'] {
+  /* 纸面只在接触处落影。菜单独立悬起，内嵌控件靠明度而非投影分层。 */
+  &[data-ql-shadow='on'][data-ql-perf='off'] {
+    --ql-panel-shadow: 0 1px 3px #10141e08;
+    --ql-frost-card-shadow: var(--ql-panel-shadow);
+    --ql-frost-card-shadow-hover: 0 2px 7px #10141e11;
+    --ql-frost-control-shadow: 0 1px 2px #10141e12;
+    --ql-frost-control-shadow-hover: var(--ql-frost-control-shadow);
+    --ql-elevation-3: 0 3px 8px #10141e0a, 0 14px 40px #10141e1c;
+    &.dark {
+      --ql-panel-shadow: 0 1px 3px #0005;
+      --ql-frost-card-shadow-hover: 0 2px 7px #0006;
+      --ql-frost-control-shadow: 0 1px 2px #0004;
+      --ql-elevation-3: 0 3px 8px #0002, 0 14px 40px #0005;
+    }
+  }
+  & .theme-background-base {
+    background: linear-gradient(164deg, var(--ql-paper-base), var(--ql-paper-end)) !important;
+  }
+  & .ql-atmosphere { --ql-ambient-alpha: calc(var(--ql-glow-alpha) * .24); }
+  & .tb-search-input-wrap { border-radius: 999px !important; }
+  & :is(.drawer-panel, .dialog-content, .echo-popover-content:not(.floating-surface-unified),
+      .song-context-menu, .theme-adjustments-drawer, .titlebar-more-menu, .tb-search-panel,
+      .tb-suggestions, .search-suggestions-panel, .sidebar-create-menu, .toast-card) {
+    background: var(--ql-update-surface) !important;
+    border-color: var(--ql-line) !important;
+  }
+  & .ql-material-sample {
+    background: linear-gradient(120deg, var(--ql-paper-end), var(--ql-paper-selection));
+  }
+  /* 轻按钮只染底，实心确认键独立配前景。收藏、危险操作与 VIP 保留语义色。 */
+  & :is(.soft-accent-action, .echo-button-primary, .echo-button-soft-primary, .action-btn.primary,
+      .batch-action.primary, .settings-action-primary, .marketplace-install-btn, .style-play-btn):not(
+      .echo-button-solid-primary, .favorite, .emphasized, .danger, .soft-danger-action, .settings-action-danger,
+      [aria-label='加载 VIP 额外 30 首每日推荐'], [aria-pressed='true']) {
+    --key-fill: var(--ql-paper-selection);
+    --key-over: var(--ql-paper-rehover);
+    --key-light: none;
+  }
+  & .echo-button-solid-primary {
+    --ql-key-press: color-mix(in srgb, var(--ql-key-solid) 75%, var(--ql-text));
+  }
+  & :is(.favorites-classification-button, .custom-picker-option, .artist-letter-item, .song-data-panel .day-switch button)[aria-pressed='true'] {
+    --key-ink: var(--ql-paper-on-tint);
+    --key-fill: var(--ql-paper-selection);
+    --key-over: var(--ql-paper-rehover);
+  }
+  & .ql-appearance .ql-link-button-primary:hover {
+    background: var(--ql-paper-rehover);
+    color: var(--ql-text) !important;
+    &:active { background: var(--ql-paper-selection); }
+  }
+  & .artist-hotword-bubble.is-active {
+    background: var(--ql-paper-selection) !important;
+    border-color: var(--ql-selected-line) !important;
+    color: var(--ql-paper-on-tint) !important;
+    box-shadow: none !important;
+    &:enabled:hover { background: var(--ql-paper-rehover) !important; }
+  }
+  & :is(button.switch-root[data-state='checked'], .ql-theme-switch[aria-checked='true'] .ql-theme-switch-track) {
+    background: var(--ql-accent) !important;
+  }
+  & .player-bar .echo-slider-progress .echo-slider-thumb { background: var(--ql-play-key) !important; }
+  & .lyric-bar .echo-slider-thumb { background: var(--slider-accent, var(--color-primary)) !important; }
+  /* 色板是页签的同级控件，不改宿主的页签宽度、滑块定位或键盘顺序。 */
+  & .theme-center:has(> .ql-quick-host) { position: relative; container-type: inline-size; }
+  & .theme-browse-tabs:has(+ .ql-quick-host) { anchor-name: --ql-theme-tabs; }
+  & .ql-quick-host { display: none; flex: none; margin-bottom: 14px; }
+  & .theme-browse-tabs:has(.custom-tab-item:first-of-type.active) + .ql-quick-host {
+    display: flex;
+    align-items: center;
+  }
+  @supports (position-anchor: auto) {
+    @container (min-width: 440px) {
+      & .ql-quick-host {
+        position: absolute;
+        position-anchor: --ql-theme-tabs;
+        inset: anchor(top) var(--theme-page-inline-padding) anchor(bottom) calc(anchor(right) + 12px);
+        margin: 0;
+      }
+    }
+  }
+  & .ql-quick {
+    container: ql-quick / inline-size;
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    color: var(--ql-text);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  & .ql-first .ql-quick { margin-top: 10px; }
+  & .ql-quick-label { font-weight: 600; }
+  & .ql-quick-source { color: var(--ql-muted); font-size: 12px; text-overflow: ellipsis; overflow: hidden; }
+  & .ql-quick-colors { display: flex; }
+  & .ql-quick .ql-quick-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 12px;
+    height: 34px;
+    border: 1px solid var(--ql-hairline);
+    border-radius: 10px;
+    color: var(--ql-text);
+    background: var(--ql-paper-sheet);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    & i {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--custom, conic-gradient(#ff7684, #f2bd64, #41c597, #2791fa, #9874e7, #ff7684));
+      mask: radial-gradient(circle, transparent 3px, black 3.6px);
+    }
+    &:hover { background: var(--ql-key-hover); }
+    &:active, &:has(+ :popover-open) { background: var(--ql-paper-selection); color: var(--ql-paper-on-tint); }
+  }
+  & .ql-quick-panel {
+    width: min(320px, 100vw - 24px);
+    max-height: calc(100dvh - 24px);
+    padding: 16px;
+    border: 1px solid var(--ql-line);
+    border-radius: 16px;
+    background: var(--ql-update-surface);
+    color: var(--ql-text);
+    box-shadow: var(--ql-elevation-3);
+    white-space: normal;
+    & h3 { font-size: 14px; font-weight: 600; }
+    @supports (position-anchor: auto) {
+      position-anchor: auto;
+      margin: 0;
+      inset: calc(anchor(bottom) + 8px) clamp(12px, anchor(right), 100vw - 332px) auto auto;
+      position-try-fallbacks: flip-block;
+    }
+  }
+  /* 空间不足时先收起次选色，保留当前颜色和自选入口。 */
+  @container ql-quick (max-width: 357px) {
+    & .ql-quick-colors button:nth-child(n+3):nth-child(-n+5)[aria-pressed='false'] { display: none; }
+  }
+  @container ql-quick (max-width: 295px) {
+    & .ql-quick-label { display: none; }
+  }
+  @container ql-quick (max-width: 215px) {
+    & .ql-quick-colors button[aria-pressed='false'] { display: none; }
+  }
+  & .ql-appearance h3 { color: var(--ql-text); }
+  & .ql-palette { display: grid; gap: 10px; }
+  & :is(.ql-palette-header, .ql-palette-custom, .ql-palette-custom label) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  & .ql-palette-header {
+    & h3 { margin: 0; }
+    & span { font-size: 12px; color: var(--ql-muted); }
+    & button {
+      margin-inline-start: auto;
+      background: none;
+      border: 0;
+      padding: 4px;
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--ql-accent-strong);
+      &:hover:enabled { text-decoration: underline; }
+      &:disabled { color: var(--ql-muted); cursor: default; }
+    }
+  }
+  & .ql-palette-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    justify-items: center;
+    gap: 5px 0;
+  }
+  & :is(.ql-palette-grid, .ql-quick-colors) {
+    & button {
+      display: grid;
+      place-items: center;
+      width: min(100%, 36px);
+      aspect-ratio: 1;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      &::before {
+        content: '';
+        width: 68%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: var(--swatch);
+      }
+      &:enabled:hover { background: var(--ql-hover-wash); }
+      &[aria-pressed='true']::before { outline: 2px solid var(--ql-text); outline-offset: 2px; }
+    }
+  }
+  & .ql-quick-colors button {
+    width: 30px;
+    &::before { width: 18px; }
+    &[aria-pressed='true']::before { outline-color: var(--swatch); }
+  }
+  & .ql-palette-custom {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    & label, input[type=color] { cursor: pointer; }
+    & input[type=color] {
+      width: 30px;
+      height: 30px;
+      padding: 2px;
+      background: transparent;
+      border: 1px solid var(--ql-line-strong);
+      border-radius: 9px;
+      &::-webkit-color-swatch-wrapper { padding: 0; }
+      &::-webkit-color-swatch { border: 0; border-radius: 6px; }
+    }
+    & input[type=text] {
+      max-width: 100%;
+      width: 100px;
+      padding: 6px 8px;
+      background: var(--ql-key-rest);
+      border: 1px solid var(--ql-line);
+      border-radius: 8px;
+      font: 13px/18px Consolas, monospace;
+      text-align: center;
+      color: var(--ql-text);
+      &:focus { border-color: var(--ql-accent-strong); }
+      &[aria-invalid='true'] { border-color: var(--ql-heart); }
+    }
+  }
+  & .ql-palette small { font-size: 12px; color: var(--ql-muted); }
+}
+
+@layer base {
+  html.ql-theme-active[data-ql-tint='paper'] :is(.ql-palette, .ql-quick) button:focus-visible {
+    outline: 2px solid var(--ql-focus-ink) !important;
+    outline-offset: 1px !important;
+  }
+}
+
+/* 留白 · 侧栏。只在真实入口绘制状态，保留拖拽、折叠、移除按钮与账号操作。 */
+html.ql-theme-active[data-ql-tint='paper'] {
+  & .sidebar, &[data-ql-perf='on'] .sidebar, & .sidebar-decoration, & .sidebar-boundary {
+    background: transparent !important;
+    border-right-color: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+  & .sidebar {
+    --ql-nav-current-bg: var(--ql-paper-selection);
+    --ql-hover-wash: var(--ql-paper-hover);
+    --ql-paper-tray: #fcfdff;
+    --ql-paper-label: #393e49;
+  }
+  &.dark .sidebar {
+    --ql-paper-tray: #232e3e;
+    --ql-paper-label: #d0d8e3;
+  }
+  & .sidebar:not(.is-rail) { --sidebar-section-gap: 18px; }
+  & .sidebar-profile { padding: 0 var(--ql-sidebar-inset) 12px; }
+  & .sidebar .user-info-card {
+    padding: 7px 6px 7px 10px;
+    border-radius: 16px !important;
+    background: var(--ql-paper-tray) !important;
+    box-shadow: var(--ql-panel-shadow) !important;
+    border-color: transparent !important;
+    &::before { content: none !important; }
+    & .sidebar-profile-avatar { outline: none; box-shadow: none; }
+    & .sidebar-profile-name { font-weight: 650; }
+    & .sidebar-user-link { gap: 10px; }
+    & button.account-trigger:not(:hover, :active) { color: var(--ql-muted) !important; }
+  }
+  & .sidebar.is-rail .sidebar-rail-avatar-btn:not(:hover, :active) { background: var(--ql-paper-tray); }
+  & .sidebar .shortcut-header-toggle {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: normal;
+  }
+  & .sidebar :is(.shortcut-label, .sidebar-item-label) { font-size: 14px; }
+  & .sidebar .sidebar-playlist-header {
+    padding-inline-start: 24px;
+    & .sidebar-playlist-tab {
+      font-size: 12px;
+      letter-spacing: normal;
+      white-space: nowrap;
+      &.text-primary-text { color: var(--ql-text) !important; font-weight: 700; }
+    }
+  }
+  & .sidebar :is(.shortcut-header .shortcut-add-btn, .shortcut-list .shortcut-add,
+      .sidebar-playlist-header button.sidebar-section-action.sidebar-icon-btn, .sidebar-app-tools .sidebar-app-tool) {
+    & svg { color: var(--ql-muted) !important; }
+    &:enabled:is(:hover, :focus-visible) svg { color: var(--ql-text) !important; }
+    &:enabled:is(:active, [aria-expanded='true']) svg { color: var(--ql-accent-strong) !important; }
+  }
+  & .sidebar :is(.sidebar-nav-item, .sidebar-library-item, .shortcut-activate,
+      .sidebar-rail-item, .sidebar-rail-cover-btn) {
+    --ql-muted: var(--ql-paper-label);
+    border-radius: 10px !important;
+    &:where(.is-active, [aria-current='page'], .shortcut-card.is-active > .shortcut-activate) {
+      --ql-nav-ink: var(--ql-text);
+      --ql-nav-hover: var(--ql-paper-rehover);
+      & :is(.shortcut-label, .sidebar-item-label) { font-weight: 700 !important; }
+    }
+  }
+  /* 乐库只增加共用底面，名称、顺序和单列布局都交给宿主。内缩后对齐常用功能的图标轴。 */
+  & .sidebar:not(.is-rail) .sidebar-section-body[aria-label='我的乐库'] > div {
+    padding: 4px;
+    border-radius: 16px;
+    background: var(--ql-paper-tray);
+    box-shadow: var(--ql-panel-shadow);
+    & > .sidebar-nav-item {
+      padding-inline: 10px;
+      & > svg { flex: none; }
+      & .sidebar-item-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    }
+  }
+  & .sidebar:not(.is-rail) .sidebar-library-item {
+    padding-inline-start: 9px;
+    gap: 9px;
+    & > .cover-container { border-radius: 6px !important; }
+  }
+}
+
+html.ql-theme-active[data-ql-tint='paper'] {
+  & .sidebar .sidebar-app-tool > svg { width: 20px; height: 20px; }
+  & .sidebar .sidebar-playlist-header button.sidebar-section-action > svg,
+  & .sidebar .shortcut-add-btn > svg { width: 14px; height: 14px; }
+}
+
+/* 留白 · 资料、听歌统计与一起听。保留封面本身的色彩与状态信息。 */
+html.ql-theme-active[data-ql-tint='paper'] {
+  & .profile-overview { background-image: none !important; }
+  & .profile-overview::before, & .profile-overview .profile-growth-card::after,
+  & .listen-hero::after, & .listen-room-card::before { content: none !important; }
+  & .listen-hero-glow, & .error-ambient { display: none; }
+  & .profile-overview .profile-growth-fill { background: var(--ql-accent); }
+  & :is(.grade-card, .profile-social-user, .profile-chat-bubble, .profile-rank-own-card,
+      .listen-search-shell, .listen-chat-composer, .error-meta-card) {
+    background: var(--ql-paper-inset);
+    border-color: var(--ql-hairline);
+  }
+  & :is(.profile-chat-message.is-self .profile-chat-bubble, .listen-message.is-self > div > span,
+      .profile-memberships-section .profile-membership-card.is-active, .listen-queue-item.is-current,
+      .listen-browser-panel .listen-tag-button.is-active, .listen-room-type-tabs button.is-active) {
+    background: var(--ql-paper-selection);
+    color: var(--ql-paper-on-tint);
+  }
+  & :is(.listen-hero, .listen-now-playing, .listen-panel, .listen-browser-panel, .listen-room-card,
+      .stats-overview .hero-card, .share-resolve-shell, .plugin-share-shell, .error-shell, .route-error-card) {
+    background: var(--ql-paper-sheet);
+    box-shadow: var(--ql-panel-shadow);
+    border-color: transparent;
+  }
+  & :is(.listen-room-card:not(.is-skeleton), .stats-rankings .song-tile:not(:disabled)) {
+    &:is(:hover, :focus-visible) {
+      transform: none;
+      background: var(--ql-card-fill-hover);
+      box-shadow: var(--ql-frost-card-shadow-hover);
+    }
+    &:active { background: var(--ql-paper-hover); box-shadow: none; }
+  }
+  & .stats-rankings :is(.tile-rank, .tile-hover-play) { background: #101720b8; }
+
+  /* 识曲只收敛待机状态；录音保留红色停止键。 */
+  & :is(.rec-orb:not(.is-recording), .rec-circle-primary, .rec-source-menu-item.is-active) {
+    background: var(--ql-paper-selection);
+    color: var(--ql-paper-on-tint);
+    box-shadow: none;
+    &:enabled:hover { background: var(--ql-paper-rehover); transform: none; }
+    &:enabled:active { background: var(--ql-selected-over); }
+  }
+  & .rec-match-item {
+    background: var(--ql-paper-sheet);
+    &:is(:hover, :focus-within) { background: var(--ql-card-fill-hover); }
+  }
+  &[data-ql-perf='on'] {
+    & .rec-orb-bg, & .rec-ripple { display: none; }
+    & .rec-orb.is-recording { animation: none; box-shadow: none; }
+  }
+}
+
+/* 留白 · 设置与管理。分类以底色指示当前位置，明细只在选中时染色。 */
+html.ql-theme-active[data-ql-tint='paper'] {
+  & .settings-nav-item {
+    color: var(--ql-muted);
+    &:is(:hover, :focus-visible) { background: var(--ql-hover-wash); color: var(--ql-text); }
+    &.is-active {
+      background: var(--ql-paper-selection);
+      color: var(--ql-paper-on-tint);
+      &:hover { background: var(--ql-paper-rehover); }
+    }
+  }
+  & :is(.settings-page .settings-search, .settings-card .settings-color-item, .backup-options .backup-option,
+      .provider-backup-entry, .settings-page .engine-card, .settings-page .cast-device, .affinity-score-row,
+      .plugin-source-list .plugin-source-row, .task-panel-dialog .task-card) {
+    background: var(--ql-paper-inset);
+    border-color: var(--ql-hairline);
+  }
+  & :is(.settings-search:focus-within, .settings-page .shortcut-input.recording) {
+    background: var(--ql-paper-sheet);
+    border-color: var(--ql-selected-line);
+    box-shadow: 0 0 0 2px var(--ql-selected-wash);
+  }
+  & :is(.provider-backup-entry, .affinity-network-option, .settings-page .cast-device):where(:enabled:hover) {
+    background: var(--ql-hover-wash);
+    border-color: var(--ql-line);
+  }
+  & :is(.provider-backup-entry.is-selected, .affinity-network-option.is-selected,
+      .settings-page .engine-card.is-active, .settings-page .cast-device:is(.active, .connecting)) {
+    background: var(--ql-paper-selection);
+    border-color: var(--ql-selected-line);
+    &:enabled:hover { background: var(--ql-paper-rehover); }
+  }
+
+  /* 不对缩略图、调色样本、品牌登录方式或任务状态做统一着色。 */
+  & .theme-selection-grid .theme-select-card[aria-pressed='true'] {
+    background: var(--ql-paper-selection) !important;
+    border-color: var(--ql-selected-line) !important;
+    & .theme-card-title { color: var(--ql-paper-on-tint); }
+    &:enabled:hover:not(:active) { background: var(--ql-paper-rehover) !important; }
+  }
+  & .plugin-management-page .plugin-header-icon,
+  & .login-method-list .login-method-trigger[data-tone='primary'][data-state='active'],
+  & .task-panel-dialog :is(.task-icon, .task-empty-icon) {
+    background: var(--ql-paper-selection);
+    color: var(--ql-paper-on-tint);
+    border-color: transparent;
+  }
+  & .plugin-management-page .plugin-card-media:not(.has-icon) {
+    background: color-mix(in srgb, var(--plugin-accent) 10%, var(--ql-paper-inset));
+  }
+  & .plugin-management-page .plugin-view-tabs { background: var(--ql-paper-inset); }
+  & .plugin-management-page .plugin-view-tabs .custom-tab-slider {
+    background: var(--ql-paper-sheet);
+    box-shadow: var(--ql-frost-card-shadow);
+  }
+}
+
+html.ql-theme-active[data-ql-tint='paper'] {
+  /* 资料页只留一层纸面；正文、嵌套指标和楼中楼不再各自投影。 */
+  & :is(.song-data-panel .data-card, .song-data-panel .rank-card, .song-interaction-panel .memory-card,
+      .artist-hotword-hero, .mv-detail-wrap .card-block, .comment-item) {
+    background: var(--ql-paper-sheet) !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+  & .detail-section.detail-section--plain {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+  & .comment-composer:focus-within { border-color: var(--ql-selected-line) !important; }
+  & :is(.song-data-panel .metrics-grid, .song-data-panel .day-switch, .song-interaction-panel .memory-metrics,
+      .artist-intro-summary, .album-intro-summary, .artist-memory-overview, .song-achievement-item,
+      .comment-floor-inline, .mv-detail-wrap .mv-stat-item, .mv-detail-wrap .mv-version-button,
+      .ab-loop-preview, .spatial-provider-card, .stem-mix-card,
+      .playerbar-more-popover .playerbar-layout-board, .playerbar-more-popover .playerbar-layout-more-shelf) {
+    background: var(--ql-paper-inset);
+    border-color: transparent;
+    box-shadow: none;
+  }
+  & :is(.song-data-panel, .song-interaction-panel) .section-header h2::before { content: none; }
+  & :is(.album-detail-page .album-artist-avatar, .song-interaction-panel .singer-memory-avatar) { box-shadow: none; }
+  & :is(.song-data-panel .metric-value, .song-data-panel .rank-value,
+      .song-interaction-panel .memory-metric-value, .song-interaction-panel .singer-memory-metric dd,
+      .artist-intro-label, .album-intro-label, .detail-intro-dialog .artist-intro-section-title, .stem-mix-copy strong) {
+    color: var(--ql-text) !important;
+  }
+  & .song-data-panel :is(.value-prefix, .value-unit) { color: var(--ql-muted); }
+  & .artist-memory-progress-fill { background: var(--ql-accent); }
+  & .artist-hotword-hero .artist-hotword-bubble:not(.is-active) {
+    color: var(--ql-text);
+    background: var(--ql-paper-inset);
+    border-color: transparent;
+    box-shadow: none;
+    &:enabled:hover:not(:active) {
+      color: var(--ql-text) !important;
+      background: var(--ql-hover-wash) !important;
+      border-color: var(--ql-line) !important;
+      box-shadow: none;
+    }
+  }
+
+  /* 片源、歌词皮肤只处理选择框，不给影片和预览图叠色。 */
+  & :is(.mv-detail-wrap .mv-source-card, .lyric-settings-panel .skin-card) {
+    background: var(--ql-paper-inset) !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    &:not(.unavailable, :disabled):is(:hover, :focus-visible) {
+      background: var(--ql-hover-wash) !important;
+      border-color: var(--ql-line) !important;
+    }
+    &:is(.is-active, .active) {
+      background: var(--ql-paper-selection) !important;
+      border-color: var(--ql-selected-line) !important;
+      &:not(.unavailable, :disabled):hover { background: var(--ql-paper-rehover) !important; }
+    }
+  }
+  & .mv-detail-wrap .mv-version-button:enabled {
+    &:hover { background: var(--ql-hover-wash); }
+    &:active { background: var(--ql-press-wash); }
+  }
+  & :is(.mv-tag-btn.is-active, .lyric-source-dialog .preview-line.active) {
+    color: var(--ql-paper-on-tint);
+    background: var(--ql-paper-selection);
+  }
+  & .lyric-source-dialog .candidate-item {
+    &:hover { background: var(--ql-hover-wash); }
+    &.active {
+      border-color: var(--ql-selected-line);
+      background: var(--ql-paper-selection);
+      &:hover { background: var(--ql-paper-rehover); }
+    }
+  }
+
+  /* 歌词页随封面取色，不能用应用的深浅模式替换局部前景。 */
+  & .lyric-bar .bar-play-btn:enabled:not(.is-loading, [aria-busy='true']) {
+    color: var(--color-text-main);
+    background: color-mix(in srgb, currentColor 10%, transparent);
+    &:hover { background: color-mix(in srgb, currentColor 16%, transparent); }
+    &:active { background: color-mix(in srgb, currentColor 22%, transparent); }
+  }
+  & .queue-drawer .queue-row:not(.queue-sortable-ghost, .queue-sortable-drag) {
+    &:hover { background: var(--ql-hover-wash); }
+    &.is-current {
+      background: var(--ql-paper-selection);
+      &:hover { background: var(--ql-paper-rehover); }
+    }
+  }
+  & .playerbar-more-popover :is(.playerbar-layout-preview, .playerbar-layout-zone) {
+    background: var(--ql-paper-sheet);
+  }
+  & .stem-mix-card.is-enabled,
+  & .sleep-timer-popover :is(.sleep-timer-action, .sleep-timer-preset, .sleep-timer-custom).is-selected {
+    border-color: var(--ql-selected-line);
+  }
+}
+
+/* 留白：让封面和唱片承担主色。保留宿主的标题、问候、日期与可配置顺序。 */
+html.ql-theme-active[data-ql-tint='paper'] {
+  --ql-fm-fog: #f8fafd;
+  --ql-fm-edge: #ffffffed;
+  --ql-fm-disc: #ffffff82;
+  --ql-fm-switch: #fff;
+  --ql-fm-track: #dce3ed66;
+  --ql-paper-player-key: #f5f7fb;
+  --ql-recommend-ink: color-mix(in srgb, var(--ql-accent) 60%, var(--ql-accent-strong));
+  --ql-recommend-face: color-mix(in srgb, var(--ql-accent) 15%, white);
+  --ql-recommend-hover: color-mix(in srgb, var(--ql-accent) 22%, white);
+
+  &.dark {
+    --ql-fm-fog: #222d3b;
+    --ql-fm-edge: #ffffff30;
+    --ql-fm-disc: #d9eeff23;
+    --ql-fm-switch: #40505d;
+    --ql-fm-track: #080f1e45;
+    --ql-paper-player-key: #354353;
+    --ql-recommend-ink: var(--ql-on-accent);
+    --ql-recommend-face: var(--ql-accent);
+    --ql-recommend-hover: color-mix(in srgb, var(--ql-accent) 92%, var(--ql-text));
+  }
+
+  & .home-recommend-header { margin-bottom: 16px; }
+  & .home-recommend-header button.home-add-card[aria-label='管理推荐'] {
+    --tool-ink: var(--ql-text) !important;
+    --tool-fill: transparent !important;
+    --tool-hover: var(--ql-paper-hover) !important;
+    box-shadow: none !important;
+  }
+  & .recommendation-panel h3 {
+    font-size: clamp(18px, 1.8vw, 22px);
+    line-height: 1.32;
+    letter-spacing: 0;
+    &::before { content: none; }
+  }
+  & :is(.home-cards > .recommendation-panel, .personal-fm-view .fm-play-section) {
+    border-color: transparent !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    &::before { content: none; }
+  }
+
+  /* 除 FM 外，首页全部复用 RecommendationPanel。卡头在外，底面跟随正文实高，不碰列数和轮播。 */
+  & .home-cards > .recommendation-panel:not([data-card='fm']) {
+    & > .flex-col { padding: 0 16px 6px; gap: 18px; }
+    & > .flex-col > .flex:first-child {
+      margin-inline: -16px;
+      align-items: flex-start;
+      & .flex:has(> h3) { gap: 8px; }
+    }
+    & > .flex-col > .relative {
+      isolation: isolate;
+      &::before {
+        content: '';
+        position: absolute;
+        inset: -5px -16px;
+        z-index: -1;
+        border-radius: 18px;
+        background: var(--ql-paper-sheet);
+        pointer-events: none;
+      }
+    }
+    & h3 + span { font-size: 13px; font-weight: 500; }
+    & h3 ~ button[aria-label='播放'] {
+      --ql-ridge-size: 15px;
+      --ql-play-fill: currentColor;
+      width: 41px;
+      border-radius: 999px;
+      color: var(--ql-recommend-ink) !important;
+      background: var(--ql-recommend-face) !important;
+      &:enabled:is(:hover, :focus-visible) { background: var(--ql-recommend-hover) !important; }
+      &:enabled:active { background: var(--ql-recommend-face) !important; }
+    }
+    & .recommendation-song-row > .relative.overflow-hidden:first-child {
+      border-radius: 9px;
+      box-shadow: none;
+    }
+  }
+
+  /* 两处 FM 共用雾面；播放时原有的低分辨率小样接管，不能在旋转层上持续模糊。 */
+  & .recommendation-panel[data-card='fm'] > .flex-col { padding: 0; gap: 16px; }
+  & .personal-fm-view .fm-play-section { padding: 0; }
+  & :is(.fm-pool-tabs, .radio-strategy-switch) .custom-tab-item.active {
+    color: var(--ql-text) !important;
+    font-weight: 700;
+    &::after { inset-inline: 24%; height: 3px; }
+  }
+  & .radio-hero .radio-card {
+    border-radius: 20px !important;
+    background: linear-gradient(96deg, var(--ql-fm-fog) 44%,
+      color-mix(in srgb, var(--ql-fm-fog) 60%, transparent)) !important;
+  }
+  /* 宿主用 160 + 176 + n × (176 + 28) 决定可见唱片数，保留它的档位和行原点。
+     换档临界处将间距压到 16px 给首张封面让位；有富余时再均分，不干预离场。 */
+  & .radio-hero { container-type: inline-size; }
+  & .radio-hero .radio-disc-row {
+    --ql-peers: 0;
+    &:has(> :nth-child(2 of .radio-disc:not(.fm-disc-leave-active))) { --ql-peers: 1; }
+    &:has(> :nth-child(3 of .radio-disc:not(.fm-disc-leave-active))) { --ql-peers: 2; }
+    &:has(> :nth-child(4 of .radio-disc:not(.fm-disc-leave-active))) { --ql-peers: 3; }
+    --radio-disc-gap: 16px;
+    --ql-reel-size: calc(336px + var(--ql-peers) * (var(--radio-disc-size) + var(--radio-disc-gap)));
+    --ql-reveal: clamp(0px, (100cqi - var(--ql-reel-size)) * .75, 52px);
+    padding-left: var(--ql-reveal);
+    right: clamp(0px, (100cqi - var(--ql-reel-size)) * .12, 20px);
+    max-width: calc(var(--ql-reel-size) + 44px);
+    justify-content: space-between;
+    /* 播放时的预模糊小样也要退到卡片边缘，不能盖住露出的封面。 */
+    & .ql-fm-haze { right: calc(50% + var(--ql-reveal)); }
+  }
+  &[data-ql-perf='off'] { --ql-fm-blur: blur(12px); }
+  &[data-ql-perf='on'] .radio-hero .radio-card { background: var(--ql-fm-fog) !important; }
+  & .radio-hero .radio-vinyl { background: var(--ql-fm-disc); }
+  & .radio-card .radio-title { font-size: clamp(22px, 2.3vw, 26px); }
+  & .radio-hero .radio-mode-switch {
+    --color-primary-text: var(--ql-paper-on-tint);
+    border-radius: 14px !important;
+  }
+  & .radio-hero .radio-play { --ql-play-fill: var(--ql-accent); }
+  & .radio-mode-switch .custom-tab-slider { border-radius: 11px !important; }
+
+  /* 保留宿主的裁切与边距：投影落在外壳，内层只画一次玻璃。 */
+  & .skin-player-panel { background: transparent; backdrop-filter: none; }
+  & .player-bar-container { box-shadow: none !important; }
+  & .player-bar button.player-toggle {
+    --ql-ridge-size: 21px;
+    --ql-play-fill: currentColor;
+    color: var(--ql-text) !important;
+    background: var(--ql-paper-player-key) !important;
+    border-color: var(--ql-key-rest) !important;
+    &:enabled:not(.is-loading, [aria-busy='true']):is(:hover, :focus-visible) {
+      background: var(--ql-paper-selection) !important;
+    }
+    &:enabled:not(.is-loading, [aria-busy='true']):active {
+      background: var(--ql-paper-rehover) !important;
+    }
+  }
+  &[data-ql-shadow='on'][data-ql-perf='off'] {
+    --ql-fm-shadow: 0 6px 16px #07142510;
+    --ql-disc-shadow: 0 9px 16px #0714251b;
+    --ql-disc-current: var(--ql-disc-shadow);
+    &.dark { --ql-fm-shadow: 0 6px 16px #030a1233; --ql-disc-shadow: 0 9px 16px #030a1261; }
+    & .main-player-panel { box-shadow: var(--ql-disc-shadow); }
+    & .player-bar button.player-toggle { box-shadow: 0 2px 4px #07142522 !important; }
+  }
+
 }

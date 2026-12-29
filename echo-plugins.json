@@ -1,5 +1,5 @@
 {
-  "name": "晴岚 · 双色清透主题",
+  "name": "晴岚 · 主题集",
   "homepage": "https://github.com/zhonglixun/echomusic-clear-glass-theme",
   "plugins": [
     {
@@ -10,9 +10,11 @@
       "tags": [
         "appearance",
         "theme",
+        "留白",
+        "深浅色适配",
+        "自定义配色",
         "薄荷绿",
         "晴空蓝",
-        "深浅色适配",
         "glass"
       ]
     }

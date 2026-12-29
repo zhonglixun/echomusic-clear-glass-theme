@@ -11,6 +11,8 @@ const source = JSON.parse(
 );
 const css = await readFile(new URL("../style.css", import.meta.url), "utf8");
 const script = await readFile(new URL("../index.js", import.meta.url), "utf8");
+const fm = await import("data:text/javascript;base64," +
+  Buffer.from(script + "\nexport { fmTrackParts, observeFmLabels, ICON_CSS, TOOL_SIGNS, NAV_SIGNS, CARD_SIGNS, DISCOVERY_CARD_KEY_BY_TITLE };").toString("base64"));
 
 const mockVue = {
   defineComponent: (value) => value,
@@ -24,6 +26,7 @@ const mockVue = {
 
 test("manifest and plugin source are consistent", () => {
   assert.equal(manifest.id, "clear-glass-theme");
+  assert.equal(manifest.name, source.name);
   assert.equal(manifest.capabilities?.theme, true);
   assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
   const entry = source.plugins.find((plugin) => plugin.id === manifest.id);
@@ -38,7 +41,7 @@ test("plugin files required by the manifest exist", async () => {
   }
 });
 
-test("registers exactly the two public themes", async () => {
+test("keeps both existing themes and registers paper as a separate opt-in theme", async () => {
   const plugin = await import("../index.js");
   const registrations = [];
   plugin.activate({
@@ -52,7 +55,7 @@ test("registers exactly the two public themes", async () => {
 
   assert.deepEqual(
     registrations.map((theme) => theme.id),
-    ["qinglan-mint", "qinglan-sky"],
+    ["qinglan-mint", "qinglan-sky", "qinglan-paper"],
   );
   for (const theme of registrations) {
     assert.ok(theme.variants.light);
@@ -61,7 +64,30 @@ test("registers exactly the two public themes", async () => {
     assert.equal(theme.settings.defaults.performanceMode, false);
     assert.equal(theme.settings.defaults.showStatusBadges, false);
   }
-  const [mint, sky] = registrations;
+  const [mint, sky, paper] = registrations;
+  for (const legacy of [mint, sky]) {
+    assert.equal("paperAccent" in legacy.settings.defaults, false);
+    assert.equal(legacy.resolve, undefined);
+  }
+  assert.equal(paper.title, "晴岚 · 留白");
+  assert.equal(paper.settings.defaults.paperAccent, "#008df6");
+  for (const paperAccent of ["", "#123", "blue", "#000000ff", "var(--ink)", null, 0]) {
+    assert.equal(paper.settings.validate({ ...paper.settings.defaults, paperAccent }), false);
+  }
+  const resolve = (paperAccent, isDark) =>
+    paper.resolve({ isDark, settings: { ...paper.settings.defaults, paperAccent } }).accent;
+  assert.equal(resolve("#008DF6", false), paper.variants.light.accent);
+  assert.equal(resolve("#008df6", true), paper.variants.dark.accent);
+  assert.equal(resolve("#15ad89", true), "#5ce1bc");
+  assert.equal(resolve("#6292ff", true), "#a3c3ff");
+  assert.equal(resolve("#2fbe6f", true), "#8be9ae");
+  for (const { variants } of [sky, mint]) {
+    // Removed swatches remain valid custom HEX values, not aliases for the new colors.
+    assert.equal(resolve(variants.light.accent, false), variants.light.accent);
+  }
+  assert.equal(resolve("#8A318B", false), "#8a318b");
+  assert.notEqual(resolve("#ffffff", false), "#ffffff");
+  assert.notEqual(resolve("#000000", true), "#000000");
   assert.notEqual(mint.variants.dark.tokens.shell, sky.variants.dark.tokens.shell);
   assert.notEqual(
     mint.variants.dark.background.gradient,
@@ -91,6 +117,8 @@ test("shortcut palette keeps twelve unique functional colors", () => {
     "html.ql-theme-active[data-ql-tint='sky']",
     "html.ql-theme-active.dark[data-ql-tint='mint']",
     "html.ql-theme-active.dark[data-ql-tint='sky']",
+    "html.ql-theme-active[data-ql-tint='paper']",
+    "html.ql-theme-active.dark[data-ql-tint='paper']",
   ]) {
     const start = css.indexOf(`${selector} {`);
     assert.ok(start >= 0, `missing palette: ${selector}`);
@@ -108,6 +136,58 @@ test("shortcut palette keeps twelve unique functional colors", () => {
       [...keys].sort(),
     );
   }
+  const ink = fm.ICON_CSS;
+  for (const key of keys) {
+    assert.ok(ink.includes(`.shortcut-card[data-shortcut-key='${key}']`), key);
+    assert.ok(ink.includes(`.shortcut-candidates button[data-ql-shortcut-key='${key}']`), key);
+  }
+});
+
+test("redrawn icons are opt-out per region and share one definition across themes and menus", () => {
+  const ink = fm.ICON_CSS;
+  assert.match(ink, /^@media \(forced-colors:none\)/);
+  assert.doesNotMatch(ink, /data-ql-tint|undefined|NaN/);
+  const areas = new Set(["sidebar", "shortcuts", "titlebar", "player", "content"]);
+  for (const rule of ink.split("\n")) {
+    assert.match(rule, /html\.ql-theme-active\[data-ql-icons='colorful'\]\[data-ql-icon-(sidebar|shortcuts|titlebar|player|content)='on'\]/);
+    if (rule.includes("display:none")) assert.ok(rule.includes(":not(.animate-spin,.is-loading"));
+  }
+  for (const [area, selector, line, fill] of fm.TOOL_SIGNS) {
+    assert.ok(areas.has(area) && (line || fill), selector);
+    assert.ok(ink.includes(`[data-ql-icon-${area}='on'] svg:is(${selector})`), selector);
+  }
+  for (const key of ["favorites", "cloud", "history", "personal-fm", "local", "purchased", "download"]) {
+    assert.ok(fm.NAV_SIGNS[key] && ink.includes(`.sidebar-layout-item-row[data-sidebar-item-key='${key}']`));
+  }
+  for (const key of Object.values(fm.DISCOVERY_CARD_KEY_BY_TITLE)) {
+    assert.ok(fm.CARD_SIGNS[key]);
+    assert.ok(ink.includes(`.recommendation-panel[data-card='${key}'], .dialog-content [data-ql-card-key='${key}']`));
+  }
+  for (const key of ["listen-together", "free-listen", "discover-flow"]) {
+    assert.ok(ink.includes(`[data-titlebar-key='[null,"${key}"]'].titlebar-action`));
+  }
+  assert.match(ink, /正在读取收藏状态/);
+  assert.match(ink, /正在切换至/);
+  assert.match(ink, /返回更多功能/);
+});
+
+test("favorite controls use the same outline before and after filling the heart", () => {
+  const heart = fm.NAV_SIGNS.favorites[2];
+  const icon = (part) => fm.TOOL_SIGNS.find(([, selector]) => selector.includes(part)).slice(2);
+  assert.equal(fm.CARD_SIGNS["3014"][1], heart);
+  assert.deepEqual(icon(".sidebar-rail-tab[aria-label='收藏歌单']"), [heart]);
+  assert.deepEqual(icon(".recommendation-panel button[aria-label='收藏']"), [heart]);
+  assert.deepEqual(icon(".recommendation-panel button[aria-label='取消收藏']"), [heart, heart]);
+  assert.deepEqual(icon("正在读取收藏状态"), [heart]);
+  assert.deepEqual(icon(".playerbar-chip-icon).is-favorite"), [heart, heart]);
+});
+
+test("paper preserves host library names, stacked layout and native cover dimensions", () => {
+  const sidebar = css.slice(css.indexOf("/* 留白 · 侧栏"), css.indexOf("/* 留白 · 资料"));
+  assert.match(sidebar, /\.sidebar \.user-info-card \{[^}]*background: var\(--ql-paper-tray\)/);
+  assert.match(sidebar, /\[aria-label='我的乐库'\] > div \{[^}]*background: var\(--ql-paper-tray\)/);
+  assert.doesNotMatch(sidebar, /--ql-caption|\.sidebar-item-label::after|display:\s*grid|font-size:\s*0\b|38px/);
+  assert.match(css, /--ql-picker-surface: var\(--ql-update-surface\)/);
 });
 
 test("critical CSS contracts remain active", () => {
@@ -184,9 +264,6 @@ test("choice panels use local surfaces and keep native selection and sorting sem
     assert.match(value, /^none\b/);
   }
 });
-
-const fm = await import("data:text/javascript;base64," +
-  Buffer.from(script + "\nexport { fmTrackParts, observeFmLabels };").toString("base64"));
 
 test("FM uses the full current title as the delimiter and leaves empty tips alone", () => {
   const split = fm.fmTrackParts;
@@ -445,7 +522,105 @@ test("material settings expose effective states without losing stored preference
   }
 });
 
-test("both tints use the same adjustable sheet recipe with independent day and night colors", () => {
+test("paper swatches, picker and HEX commit through per-theme settings only", async () => {
+  const { activate } = await import("../index.js");
+  const entries = [];
+  const settings = { value: {} };
+  const h = (tag, props, children) => ({ tag, props, children: children ?? props });
+  const useTheme = () => ({ settings, updateSettings: (value) => { settings.value = value; } });
+  activate({ vue: { ...mockVue, h }, theme: { useTheme, register: (entry) => entries.push(entry) } });
+  const walk = (node) => node?.tag
+    ? [node, ...(Array.isArray(node.children) ? node.children.flatMap(walk) : [])] : [];
+  for (const entry of entries.slice(0, 2)) {
+    settings.value = entry.settings.defaults;
+    assert.ok(!walk(entry.settings.component.setup()()).some((el) => el.props?.class === "ql-palette"));
+  }
+  const paper = entries[2];
+  settings.value = { ...paper.settings.defaults, performanceMode: true };
+  const render = paper.settings.component.setup();
+  const find = (name) => walk(render()).find((el) =>
+    el.props?.["aria-label"] === name || el.children === name).props;
+  const swatches = () => walk(render()).filter((el) => el.props?.["aria-label"]?.startsWith("主题色 · "));
+  assert.equal(swatches().length, 14);
+  assert.equal(new Set(swatches().map((el) => el.props.style["--swatch"])).size, 14);
+  assert.equal(find("主题色 · 风铃蓝").style["--swatch"], "#6292ff");
+  assert.equal(find("主题色 · 新叶绿").style["--swatch"], "#2fbe6f");
+  for (const { variants } of entries.slice(0, 2)) {
+    assert.ok(!swatches().some(({ props }) => props.style["--swatch"] === variants.light.accent));
+  }
+  for (const { props } of swatches()) {
+    props.onClick();
+    assert.equal(settings.value.paperAccent, props.style["--swatch"]);
+    assert.equal(paper.settings.validate(settings.value), true);
+    assert.equal(swatches().filter((el) => el.props["aria-pressed"] === "true").length, 1);
+  }
+  find("自定义留白主题色").onChange({ target: { value: "#975214" } });
+  const field = find("主题色 HEX");
+  field.onInput({ target: { value: "not-hex" } });
+  field.onBlur();
+  assert.equal(settings.value.paperAccent, "#975214");
+  assert.equal(find("主题色 HEX")["aria-invalid"], "true");
+  field.onInput({ target: { value: "B730AE" } });
+  field.onKeydown({ key: "Enter", preventDefault() {} });
+  assert.equal(settings.value.paperAccent, "#b730ae");
+  const reopened = walk(paper.settings.component.setup()());
+  assert.equal(reopened.find((el) => el.props?.["aria-label"] === "主题色 HEX").props.value, "#B730AE");
+  find("恢复默认").onClick();
+  assert.deepEqual(settings.value, { ...paper.settings.defaults, performanceMode: true });
+});
+
+test("paper follows explicit host overrides and releases its colors when switching themes", async (t) => {
+  const { activate } = await import("../index.js");
+  const { document } = fmFixture(t);
+  const root = document.documentElement;
+  const styles = new Map();
+  root.style = {
+    setProperty: styles.set.bind(styles), getPropertyValue: styles.get.bind(styles),
+    removeProperty: styles.delete.bind(styles),
+  };
+  root.classList = { contains: () => false, add() {}, remove() {} };
+  document.getElementById = () => null;
+  document.querySelectorAll = () => [];
+  const entries = [];
+  const host = { accentMode: "theme" };
+  const theme = { settings: { value: { paperAccent: "#8054dd" } }, accentColor: { value: "#008df6" } };
+  let apply, clear;
+  activate({
+    vue: { ...mockVue, onMounted: (fn) => { apply = fn; }, onBeforeUnmount: (fn) => { clear = fn; } },
+    theme: { register: (entry) => entries.push(entry), useTheme: () => theme },
+    stores: { theme: host },
+  });
+  const mount = (entry) => {
+    const render = entry.decorations.background.setup();
+    assert.equal(render()[2].find(([tag]) => tag === "style")?.[2], fm.ICON_CSS);
+    apply();
+    return clear;
+  };
+  const [mint, sky, paper] = entries;
+  const releaseMint = mount(mint);
+  const releasePaper = mount(paper);
+  releaseMint();
+  assert.equal(styles.get("--ql-accent"), "#8054dd");
+  assert.equal(styles.has("--ql-accent-2"), false);
+  for (const source of ["cover", "custom"]) {
+    host.accentMode = source;
+    apply();
+    assert.equal(styles.get("--ql-accent"), theme.accentColor.value);
+    assert.equal(theme.settings.value.paperAccent, "#8054dd");
+  }
+  host.accentMode = "theme";
+  apply();
+  assert.equal(styles.get("--ql-accent"), "#8054dd");
+  const releaseSky = mount(sky);
+  releasePaper();
+  assert.equal(root.dataset.qlTint, "sky");
+  assert.equal(styles.has("--ql-on-accent"), false);
+  assert.equal(styles.has("--ql-accent-2"), true);
+  releaseSky();
+  assert.equal(styles.size, 0);
+});
+
+test("all three themes share the adjustable sheet recipe with independent day and night colors", () => {
   for (const surface of ["panel-surface", "card-surface", "card-surface-hover"]) {
     const recipes = [...css.matchAll(new RegExp(`--ql-frost-${surface}:\\s*([^;]+);`, "g"))];
     assert.equal(recipes.length, 1, `avoid divergent ${surface} rules for individual tints`);
@@ -457,7 +632,7 @@ test("both tints use the same adjustable sheet recipe with independent day and n
   const shades = new Map();
   for (const [, selector, rgb] of css.matchAll(/(html\.ql-theme-active[^{]*?)\s*\{[^{}]*?--ql-sheet-shade:\s*([\d ]+);/g)) {
     const mode = selector.includes(".dark") && !selector.includes(":not(.dark)") ? "dark" : "light";
-    const tint = selector.includes("data-ql-tint='sky'") ? "sky" : "mint";
+    const tint = selector.match(/data-ql-tint='(\w+)'/)?.[1] ?? "mint";
     shades.set(`${mode}/${tint}`, rgb.trim().split(/\s+/).map(Number));
   }
   for (const mode of ["dark", "light"]) {
@@ -466,7 +641,7 @@ test("both tints use the same adjustable sheet recipe with independent day and n
     assert.ok(mint && sky);
     assert.ok(sky[2] - sky[1] > mint[2] - mint[1], `${mode}: sky must be bluer than mint`);
   }
-  for (const tint of ["mint", "sky"]) {
+  for (const tint of ["mint", "sky", "paper"]) {
     assert.ok(Math.max(...shades.get(`dark/${tint}`)) < Math.min(...shades.get(`light/${tint}`)));
   }
 });
@@ -482,6 +657,15 @@ test("illustrations never intercept clicks or animate, and disappear in performa
     assert.match(body, /var\(--ql-glow-alpha\)/);
     assert.doesNotMatch(body, /\b(?:animation|filter|backdrop-filter):/);
   }
+});
+
+test("paper shares one recommendation header and body across the home catalog except FM", () => {
+  const panels = css.match(/& \.home-cards > \.recommendation-panel:not\(\[data-card='fm'\]\) \{[^]*?\n  }/)?.[0];
+  assert.ok(panels, "style the shared panel, not just the daily key");
+  assert.doesNotMatch(panels, /data-card='(?:daily|3001)'/);
+  assert.match(panels, /& > \.flex-col > \.relative \{\s*isolation: isolate;\s*&::before \{[^}]*background: var\(--ql-paper-sheet\);[^}]*pointer-events: none/);
+  assert.match(panels, /& h3 ~ button\[aria-label='播放'\] \{[^}]*width: 41px/);
+  assert.doesNotMatch(panels, /\b(?:height|grid-template-columns|overflow):/);
 });
 
 test("static play keys stay separate from row overlays and the global pause state", () => {
@@ -604,7 +788,6 @@ test("notice keeps the logo and first three highlights visible, with all others 
   assert.match(script, /list\(note\.items\.slice\(0, 3\)\)/);
   assert.match(script, /list\(note\.items\.slice\(3\)\)/);
   assert.match(script, /h\('details', \{ class: 'qle-update-more'/);
-  assert.match(script, /href: note\.repo/);
   assert.match(script, /lastSeenVersion/);
 });
 
@@ -613,6 +796,15 @@ test("release metadata and upgrade notice stay in sync", async () => {
   assert.equal(pkg.version, manifest.version);
   assert.ok(script.includes("'" + manifest.version + "': {"));
   assert.ok(script.includes("title: '晴岚 · " + manifest.version + "'"));
+});
+
+test("README uses the current plugin name and ships its local previews", async () => {
+  const readme = await readFile(new URL("../README.md", import.meta.url), "utf8");
+  assert.ok(readme.includes("# " + manifest.name));
+  const images = new Set(Array.from(readme.matchAll(/(?:src(?:set)?="|\]\()(\.\/[^")]+\.(?:svg|webp|png))/g),
+    (match) => match[1]));
+  assert.ok(images.has("./" + manifest.icon));
+  for (const file of images) await access(new URL("../" + file, import.meta.url));
 });
 
 test("FM controls and discs share one presentation on both routes", () => {
