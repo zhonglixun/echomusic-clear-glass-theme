@@ -12,7 +12,7 @@ const source = JSON.parse(
 const css = await readFile(new URL("../style.css", import.meta.url), "utf8");
 const script = await readFile(new URL("../index.js", import.meta.url), "utf8");
 const fm = await import("data:text/javascript;base64," +
-  Buffer.from(script + "\nexport { fmTrackParts, observeFmLabels, ICON_CSS, TOOL_SIGNS, NAV_SIGNS, CARD_SIGNS, DISCOVERY_CARD_KEY_BY_TITLE };").toString("base64"));
+  Buffer.from(script + "\nexport { fmTrackParts, observeFmLabels, finishModeColors, ICON_CSS, TOOL_SIGNS, NAV_SIGNS, CARD_SIGNS, DISCOVERY_CARD_KEY_BY_TITLE };").toString("base64"));
 
 const mockVue = {
   defineComponent: (value) => value,
@@ -274,6 +274,40 @@ test("FM uses the full current title as the delimiter and leaves empty tips alon
   assert.equal(split("播放 新歌", "新歌 · "), null);
 });
 
+function installGlobals(t, env) {
+  const saved = Object.keys(env).map((key) => [key, globalThis[key]]);
+  t.after(() => {
+    for (const [key, value] of saved) {
+      if (value === undefined) delete globalThis[key];
+      else globalThis[key] = value;
+    }
+  });
+  Object.assign(globalThis, env);
+}
+
+test("mode changes read all states before settling only running color transitions", (t) => {
+  const colors = ["color", "background-color", "border-top-color", "box-shadow", "fill", "stroke", "filter"];
+  const finished = [];
+  const motions = [...colors, "opacity", "transform", undefined].map((transitionProperty) => ({
+    transitionProperty,
+    get playState() {
+      assert.equal(finished.length, 0, "reading after finish() forces another style recalculation");
+      return "running";
+    },
+    finish: () => finished.push(transitionProperty),
+  }));
+  motions.push({ transitionProperty: "color", playState: "paused", finish: assert.fail });
+  motions.push({ transitionProperty: "fill", playState: "running", playbackRate: 0, finish: assert.fail });
+  installGlobals(t, { document: { getAnimations: () => motions } });
+  fm.finishModeColors();
+  assert.deepEqual(finished, colors);
+});
+
+test("light and dark switches leave selection to the host without a full-window snapshot", () => {
+  assert.doesNotMatch(script, /startViewTransition|\.display-mode-row/);
+  assert.doesNotMatch(css, /:active-view-transition-type\(ql-mode/);
+});
+
 function fmFixture(t) {
   const mutations = new Map(), intersections = new Map();
   const observer = (targets) => class {
@@ -309,15 +343,7 @@ function fmFixture(t) {
     document.hidden = hidden;
     document.dispatchEvent(new Event("visibilitychange"));
   };
-  const env = { document, MutationObserver: observer(mutations), IntersectionObserver: observer(intersections) };
-  const saved = Object.keys(env).map((key) => [key, globalThis[key]]);
-  t.after(() => {
-    for (const [key, value] of saved) {
-      if (value === undefined) delete globalThis[key];
-      else globalThis[key] = value;
-    }
-  });
-  Object.assign(globalThis, env);
+  installGlobals(t, { document, MutationObserver: observer(mutations), IntersectionObserver: observer(intersections) });
   return { home, page, document, hide, outlet, routes, mutations, intersections, sleep, node };
 }
 
@@ -457,6 +483,8 @@ test("FM spins the cover and colored rim together only while the current track i
 });
 
 test("ridge keys follow the native transport and FM independently without replacing loading spinners", () => {
+  assert.match(css, /& \.radio-hero \.radio-play,\s*& \.player-bar button\.player-toggle \{ --ql-play-fill: var\(--ql-accent\);/);
+  assert.match(css, /\.player-toggle:is\(:hover, :focus-visible, :active\) \{\s*--ql-play-fill: var\(--ql-play-key\);/);
   const pause = css.match(/\.player-toggle\[aria-label='暂停'\],([^{}]+)\{([^{}]+)\}/);
   assert.ok(pause, "the bottom bar follows the global transport");
   assert.match(pause[1], /\.radio-play\[aria-label='暂停私人 FM'\]/);
@@ -659,12 +687,29 @@ test("illustrations never intercept clicks or animate, and disappear in performa
   }
 });
 
+test("discovery pages keep the player gap at the end of scrollable content in all themes", () => {
+  assert.match(css, /html\.ql-theme-active \.main-content :is\(\.home-view, \.explore-view\) \{\s*padding-bottom: 16px;/);
+  assert.match(css, /\.main-workspace \{\s*gap: 0 !important;/);
+});
+
+test("paper separates page and section headings without resizing media or collapsing titles", () => {
+  const titles = css.match(/html\.ql-theme-active\[data-ql-tint='paper'\] \{\s*& :is\(\s*\.home-title,[^]*?\n}/)?.[0];
+  assert.ok(titles);
+  assert.match(titles, /\.explore-title[^{]*\{[^}]*26px\);[^}]*font-weight: 700;/);
+  assert.match(titles, /\.recommendation-panel [^{]*h3,[^{]*\.playlist-collection-section [^{]*h2[^{]*\{[^}]*19px\);[^}]*font-weight: 600;/);
+  assert.match(titles, /\.home-recommend-header,[^{]*\{[^}]*margin-bottom: 24px;/);
+  assert.match(titles, /\.fm-pool-tabs \{ margin-inline-start: 0;/);
+  assert.doesNotMatch(titles, /\.sliver-header|\.song-title|\.radio-title|[,(]\s*h[123]\b/);
+});
+
 test("paper shares one recommendation header and body across the home catalog except FM", () => {
   const panels = css.match(/& \.home-cards > \.recommendation-panel:not\(\[data-card='fm'\]\) \{[^]*?\n  }/)?.[0];
   assert.ok(panels, "style the shared panel, not just the daily key");
   assert.doesNotMatch(panels, /data-card='(?:daily|3001)'/);
   assert.match(panels, /& > \.flex-col > \.relative \{\s*isolation: isolate;\s*&::before \{[^}]*background: var\(--ql-paper-sheet\);[^}]*pointer-events: none/);
   assert.match(panels, /& h3 ~ button\[aria-label='播放'\] \{[^}]*width: 41px/);
+  assert.match(panels, /\.grid > :has\(> \.recommendation-song-row\) \{\s*align-content: center;/);
+  assert.match(panels, /\.flex-col:has\(button\[aria-expanded\]\) \{\s*flex-flow: row wrap;/);
   assert.doesNotMatch(panels, /\b(?:height|grid-template-columns|overflow):/);
 });
 
@@ -742,6 +787,10 @@ test("navigation preserves the current location independently of icon colors", (
   assert.match(css, /:not\(:has\(> \.sidebar-playlist-action:active\)\)/);
   assert.match(css, /\.comment-main-tab-list,[^{]*> \.tab-trigger/);
   assert.doesNotMatch(css, /\.comment-page \.comment-main-tab-trigger/);
+});
+
+test("all themes exclude only the empty favorites count slot from the underline", () => {
+  assert.match(css, /html\.ql-theme-active \.favorites-tab-list > \.tab-trigger:has\(> \.badge-label > \.count-slot:empty\) > \.active-line \{\s*width: calc\(100% - 30px - 4px\);\s*}/);
 });
 
 test("More uses toggle state, not arbitrary accent badges or the visibility setting", () => {

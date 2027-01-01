@@ -1727,6 +1727,11 @@ html.ql-theme-active :is(
   }
 }
 
+/* 收藏页为异步计数预留 30px + 4px 间距。空槽不计入指示线，保留页签宽度防止加载时跳动。 */
+html.ql-theme-active .favorites-tab-list > .tab-trigger:has(> .badge-label > .count-slot:empty) > .active-line {
+  width: calc(100% - 30px - 4px);
+}
+
 /* 分段控件保留原生滑块，只叠一层交互色。限定页面，避免覆盖 FM、设置、音效面板。 */
 html.ql-theme-active .sidebar-rail-tabs .sidebar-rail-tab {
   border-radius: var(--radius-item) !important;
@@ -2473,9 +2478,13 @@ html.ql-theme-active.dark .sliver-header-shell .cover-container img[src^='data:i
   filter: brightness(0.8) saturate(0.82);
 }
 
-/* 主内容直接与播放栏相接，避免中间露出一条像被裁掉的空带。 */
+/* 滚动时不留固定空带；只给宿主将底距清零的两页补上内容末尾的留白。 */
 html.ql-theme-active .main-workspace {
   gap: 0 !important;
+}
+
+html.ql-theme-active .main-content :is(.home-view, .explore-view) {
+  padding-bottom: 16px;
 }
 
 /*
@@ -3452,7 +3461,7 @@ html.ql-theme-active[data-ql-icons='colorful'][data-ql-icon-content='on'] .dialo
 
 /* ── 首页私人 FM：主题化唱片与浅色玻璃卡 ─────────────────────────────── */
 
-/* 首页排版只碰标题。内容的测量、分页和虚拟网格由宿主维护。 */
+/* 内容的测量、分页和虚拟网格由宿主维护。 */
 html.ql-theme-active .home-view {
   padding-top: 18px;
 }
@@ -6317,6 +6326,40 @@ html.ql-theme-active[data-ql-tint='paper'] {
   & .sidebar .shortcut-add-btn > svg { width: 14px; height: 14px; }
 }
 
+/* 留白 · 只排静态页标题与分区标题。吸顶标题的字号参与宿主的滚动缩放。 */
+html.ql-theme-active[data-ql-tint='paper'] {
+  & :is(
+    .home-title, .explore-title, .playlist-categories-title, .artist-recommendations-title,
+    .discover-reel-header > h1, .search-view h1, .rec-page-title, .profile-page-header > h1,
+    .listen-hero-content > h1, .listen-session-title h1, .mv-detail-wrap .mv-title,
+    .theme-center-heading h1, .plugin-header-copy > h1, .settings-page-shell:not(.is-embedded) .settings-heading > h1
+  ) {
+    font-size: clamp(23px, 2.5vw, 26px);
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+  & :is(
+    .recommendation-panel > .flex-col > .flex:first-child h3, .playlist-collection-section > .flex > h2,
+    .personal-fm-view .fm-panel-title, .search-section-title, .profile-memberships-head > h3,
+    .listen-list-heading h2, .stats-overview .head-title, .stats-panel .panel-heading,
+    .new-song-toolbar-title, .free-listen-toolbar-title, .recommendation-detail-toolbar-title,
+    :is(.song-data-panel, .song-interaction-panel) .section-header > h2,
+    .detail-block > .detail-title, .comment-content-wrap .comment-section-title, .mv-detail-wrap .section-title,
+    .theme-palette-heading > h2, .theme-catalog-heading, .plugin-content-heading > h2,
+    .settings-page-shell:not(.is-embedded) .settings-section > .flex > h2
+  ) {
+    font-size: clamp(18px, 1.8vw, 19px);
+    line-height: 1.32;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  & :is(.home-recommend-header, .explore-heading) { align-items: center; margin-bottom: 24px; }
+  & .explore-subtitle { font-size: 13px; line-height: 18px; }
+  & .recommendation-panel h3::before { content: none; }
+  & .fm-pool-tabs { margin-inline-start: 0; }
+}
+
 /* 留白 · 资料、听歌统计与一起听。保留封面本身的色彩与状态信息。 */
 html.ql-theme-active[data-ql-tint='paper'] {
   & .profile-overview { background-image: none !important; }
@@ -6550,18 +6593,11 @@ html.ql-theme-active[data-ql-tint='paper'] {
     --ql-recommend-hover: color-mix(in srgb, var(--ql-accent) 92%, var(--ql-text));
   }
 
-  & .home-recommend-header { margin-bottom: 16px; }
   & .home-recommend-header button.home-add-card[aria-label='管理推荐'] {
     --tool-ink: var(--ql-text) !important;
     --tool-fill: transparent !important;
     --tool-hover: var(--ql-paper-hover) !important;
     box-shadow: none !important;
-  }
-  & .recommendation-panel h3 {
-    font-size: clamp(18px, 1.8vw, 22px);
-    line-height: 1.32;
-    letter-spacing: 0;
-    &::before { content: none; }
   }
   & :is(.home-cards > .recommendation-panel, .personal-fm-view .fm-play-section) {
     border-color: transparent !important;
@@ -6577,6 +6613,11 @@ html.ql-theme-active[data-ql-tint='paper'] {
       margin-inline: -16px;
       align-items: flex-start;
       & .flex:has(> h3) { gap: 8px; }
+      & > .flex-col:has(button[aria-expanded]) {
+        flex-flow: row wrap;
+        align-items: center;
+        justify-content: space-between;
+      }
     }
     & > .flex-col > .relative {
       isolation: isolate;
@@ -6589,6 +6630,8 @@ html.ql-theme-active[data-ql-tint='paper'] {
         background: var(--ql-paper-sheet);
         pointer-events: none;
       }
+      /* 只在宿主的行槽内居中，带推荐理由的三行文字也按自身高度对齐。 */
+      & > .grid > :has(> .recommendation-song-row) { align-content: center; }
     }
     & h3 + span { font-size: 13px; font-weight: 500; }
     & h3 ~ button[aria-label='播放'] {
@@ -6646,16 +6689,21 @@ html.ql-theme-active[data-ql-tint='paper'] {
     --color-primary-text: var(--ql-paper-on-tint);
     border-radius: 14px !important;
   }
-  & .radio-hero .radio-play { --ql-play-fill: var(--ql-accent); }
   & .radio-mode-switch .custom-tab-slider { border-radius: 11px !important; }
+
+  /* 主播放键与 FM 同色；深色键底和交互态用进度条的同色系高对比色。 */
+  & .radio-hero .radio-play,
+  & .player-bar button.player-toggle { --ql-play-fill: var(--ql-accent); }
+  &.dark .player-bar button.player-toggle,
+  & .player-bar button.player-toggle:is(:hover, :focus-visible, :active) {
+    --ql-play-fill: var(--ql-play-key);
+  }
 
   /* 保留宿主的裁切与边距：投影落在外壳，内层只画一次玻璃。 */
   & .skin-player-panel { background: transparent; backdrop-filter: none; }
   & .player-bar-container { box-shadow: none !important; }
   & .player-bar button.player-toggle {
     --ql-ridge-size: 21px;
-    --ql-play-fill: currentColor;
-    color: var(--ql-text) !important;
     background: var(--ql-paper-player-key) !important;
     border-color: var(--ql-key-rest) !important;
     &:enabled:not(.is-loading, [aria-busy='true']):is(:hover, :focus-visible) {

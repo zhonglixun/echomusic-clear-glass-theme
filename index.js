@@ -302,6 +302,22 @@ function buildIconCss() {
 const ICON_CSS = buildIconCss();
 
 const UPDATE_NOTES = {
+  '3.0.1': {
+    title: '晴岚 · 3.0.1',
+    summary: '三款主题切换深浅色时，文字、背景和阴影现在同步换色。',
+    repo: PLUGIN_REPO_URL,
+    items: [
+      '「留白」的页面标题和分区标题更容易区分，主播放键也跟随主题色。',
+      '首页和推荐歌单滑到底时，最后一张卡片不再紧贴播放栏。',
+      '修正「我最喜爱」页签在悬停和选中时的下划线偏移。',
+    ],
+    tide: {
+      title: '潮汐 · 沉浸播放',
+      summary: '让歌词页里的星河随音乐起伏。也可以换成粒子专辑、纯黑等，共有 5 种场景可选。',
+      availability: '如果在「在线插件」里搜不到，可能还在等待官方审核。',
+      repo: 'https://github.com/zhonglixun/echomusic-tide-player',
+    },
+  },
   '3.0.0': {
     title: '晴岚 · 3.0.0',
     feature: 'paper',
@@ -523,6 +539,37 @@ const UPDATE_NOTICE_CSS = `
   .qle-update-more { margin-top: 8px; color: var(--qle-link); font-size: 13px; }
   .qle-update-more summary { cursor: pointer; width: fit-content; padding: 5px 0; font-weight: 600; }
   .qle-update-more[open] .qle-update-list { margin-top: 6px; color: var(--qle-caption); }
+  .qle-update-tide {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 18px;
+    padding: 14px;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--qle-link) 7%, transparent);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .qle-update-tide h3 {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 2px 10px;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 650;
+  }
+  .qle-update-tide small { color: var(--qle-caption); font-size: 12px; font-weight: 400; }
+  .qle-update-tide p { margin: 4px 0; color: var(--qle-caption); }
+  .qle-update-tide-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--qle-link);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .qle-update-tide-link:hover { text-decoration: underline; text-underline-offset: 3px; }
   .qle-update-footer {
     margin-top: 16px;
     padding-top: 16px;
@@ -1207,6 +1254,15 @@ function observeFmLabels() {
 
 let activeOwner = null;
 
+// 先读完再统一结束；逐项交替读 playState 和写 finish() 会反复触发样式重算。
+function finishModeColors() {
+  const colors = document.getAnimations().filter((motion) =>
+    /(?:^|-)(?:color|shadow|fill|stroke|filter)$/.test(motion.transitionProperty) &&
+    motion.playState === 'running' && motion.playbackRate !== 0
+  );
+  for (const motion of colors) motion.finish();
+}
+
 function createBackdrop(ctx, preset) {
   const { defineComponent, h, watch, onMounted, onBeforeUnmount } = ctx.vue;
   const paper = preset.tint === 'paper';
@@ -1428,6 +1484,7 @@ function createBackdrop(ctx, preset) {
         markRecommendationIcons();
         document.addEventListener('click', handleShortcutDialogClick, true);
       });
+      watch(() => theme.isDark?.value, finishModeColors, { flush: 'post' });
       watch(
         () =>
           JSON.stringify({
@@ -1507,6 +1564,23 @@ function paperPreview() {
     ${player(false)}${player(true)}
   </svg>`;
   return 'data:image/svg+xml,' + encodeURIComponent(svg);
+}
+
+// 内嵌潮汐的小尺寸标识，打开更新说明时不加载远程资源。
+function tideBadge() {
+  return 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+    <defs>
+      <linearGradient id="sky" x1=".22" x2=".7" y2="1"><stop stop-color="#152940"/><stop offset="1" stop-color="#0e1029"/></linearGradient>
+      <linearGradient id="swell" x2=".55" y2="1"><stop stop-color="#b0fffa"/><stop offset="1" stop-color="#168cda"/></linearGradient>
+      <linearGradient id="water" x2=".63" y2="1"><stop stop-color="#90e7ff"/><stop offset="1" stop-color="#5e51ed"/></linearGradient>
+      <radialGradient id="halo"><stop stop-color="#ffcd94" stop-opacity=".57"/><stop offset="1" stop-color="#ff95a1" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="128" height="128" rx="31" fill="url(#sky)"/>
+    <circle cx="88" cy="43" r="34" fill="url(#halo)"/>
+    <circle cx="88" cy="43" r="11.5" fill="#ffe9ca"/>
+    <path fill="url(#swell)" d="M15 62C32 65 37 47 55 47C64 47 71 51 76 57.5Q77.4 59.6 75 58.7C61.5 53.9 54 60 55.7 68Q56.2 69.7 54.4 70.4C38 76.1 23 75.6 13.7 64Q12 61.5 15 62Z"/>
+    <path fill="url(#water)" d="M20 76C56 90 81 47 113 64Q115.5 65.4 112.6 65.7C89 68 83 93 56 93C39.5 93 26 86 18.7 77.7Q16.4 74.6 20 76Z"/>
+  </svg>`);
 }
 
 function createUpdateNotice(ctx, note, explorePaper) {
@@ -1599,6 +1673,15 @@ function createUpdateNotice(ctx, note, explorePaper) {
             note.items.length > 3 ? h('details', { class: 'qle-update-more' }, [
               h('summary', '其他改进（' + (note.items.length - 3) + '）'),
               list(note.items.slice(3)),
+            ]) : null,
+            note.tide ? h('aside', { class: 'qle-update-tide' }, [
+              h('img', { src: tideBadge(), alt: '', width: 40, height: 40 }),
+              h('div', [
+                h('h3', [note.tide.title, h('small', '同作者的独立插件')]),
+                h('p', note.tide.summary),
+                h('p', note.tide.availability),
+                externalLink(h, '查看预览与手动安装说明', note.tide.repo, 'qle-update-tide-link'),
+              ]),
             ]) : null,
             h('footer', { class: 'qle-update-footer' }, [
               externalLink(h, '仓库与反馈', note.repo, 'qle-update-repo'),

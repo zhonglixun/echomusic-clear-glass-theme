@@ -319,6 +319,32 @@ test("an existing user sees only one update notice across reloads", async (t) =>
   assert.deepEqual(app.changes, []);
 });
 
+test("3.0.1 offers Tide as a separate link in the one-time upgrade notice only", async (t) => {
+  const app = host(t, { prior: "3.0.0" });
+  app.ctx.manifest = { ...manifest, version: "3.0.1" };
+  const routes = [];
+  app.ctx.router.push = (route) => routes.push(route);
+  await app.start();
+  const render = app.notices[0].setup();
+  const dialog = render();
+  const card = app.findNode(dialog, (node) => node.props?.class === "qle-update-tide");
+  assert.ok(card);
+  assert.ok(app.findNode(card, (node) => node.tag === "small" && node.children.includes("独立插件")));
+  assert.ok(app.findNode(card, (node) => node.tag === "p" && /在线插件.*搜不到.*可能.*官方审核/.test(node.children)));
+  assert.match(app.findNode(card, (node) => node.tag === "img").props.src, /^data:image\/svg\+xml,/);
+  const link = app.findLink(card, "https://github.com/zhonglixun/echomusic-tide-player");
+  assert.equal(link.props.target, "_blank");
+  assert.equal(link.props.rel, "noopener noreferrer");
+  assert.ok(app.findLink(dialog, "https://github.com/zhonglixun/echomusic-clear-glass-theme"));
+  assert.ok(!app.findButton(dialog, "去看看留白"));
+  app.findButton(dialog, "知道了").props.onClick();
+  assert.equal(render(), null);
+  assert.deepEqual([routes, app.changes, app.patches, app.modes], [[], [], [], []]);
+  deactivate();
+  await app.start();
+  assert.equal(app.notices.length, 1);
+});
+
 test("3.0 locates the paper card after host navigation without selecting it", async (t) => {
   const app = host(t, { prior: "2.3.0" });
   const events = [];
@@ -343,6 +369,7 @@ test("3.0 locates the paper card after host navigation without selecting it", as
   assert.match(app.findNode(dialog, (node) => node.tag === "h2").children, /新增.*主题.*留白/);
   assert.match(app.findNode(dialog, (node) => node.props?.id === "qle-update-summary").children, /推荐.*留白/);
   assert.ok(app.findLink(dialog, "https://github.com/zhonglixun/echomusic-clear-glass-theme"));
+  assert.ok(!app.findLink(dialog, "https://github.com/zhonglixun/echomusic-tide-player"));
   assert.ok(app.findNode(dialog, (node) => node.props?.class === "qle-update-preview"));
   assert.deepEqual(events, []);
   app.findButton(dialog, "去看看留白").props.onClick();
